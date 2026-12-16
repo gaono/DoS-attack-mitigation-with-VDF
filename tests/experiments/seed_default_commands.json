@@ -1,0 +1,116 @@
+{
+ "attack-stateful-count": {
+  "commands": {
+   "attacker-1": [
+    "sleep 10 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 3 --interval 0.0 --split-abandon --initial-delay-max 0.5 --seed 12001 --tag attacker-w1 --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/clients/attacker-1-w1.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/clients/attacker-1-w1.err",
+    "sleep 10 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 3 --interval 0.0 --split-abandon --initial-delay-max 0.5 --seed 12002 --tag attacker-w2 --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/clients/attacker-1-w2.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/clients/attacker-1-w2.err"
+   ],
+   "legit-1": [
+    "sleep 0 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 5 --interval 10.0 --jitter 0.2 --seed 10001 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/clients/legit-1.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/clients/legit-1.err"
+   ],
+   "vdf-server": [
+    "cd /vdf && PYTHONPATH=/vdf VDF_PARAMS_FILE=/vdf/data/vdf_params.txt python3 -u -m src.dos.detection_server --host 0.0.0.0 --port 65432 --growth-model constant --max-conn 1 --window 5 --randomness 0.0 --hold-time 0 --decay-interval 3600 --selector-mode stateful --pending-ttl 15 --base-t 5000 --protocol-mode split --record-lists off --metrics-csv-path /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/metrics.csv --verdicts-jsonl-path /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/phase_b_verdicts.jsonl --metrics-interval 5 --shutdown-after 21 --idle-timeout 60 --drain-timeout 10 --strict-exit > /vdf/experiments/results/exp-pc/seed-attack/stateful/X_r1/server.log 2>&1"
+   ]
+  },
+  "env": {
+   "ATTACKER_COUNT": "3",
+   "LEGIT_COUNT": "5",
+   "RUN_STAMP": "X"
+  },
+  "script": "vdf_seed_attack.py"
+ },
+ "attack-stateless-solve": {
+  "commands": {
+   "attacker-1": [
+    "sleep 10 && cd /vdf && timeout 200 PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 0 --interval 0.0 --initial-delay-max 0.5 --phase-b-delay 1.5 --seed 12001 --tag attacker-w1 --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w1.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w1.err",
+    "sleep 10 && cd /vdf && timeout 200 PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 0 --interval 0.0 --initial-delay-max 0.5 --phase-b-delay 1.5 --seed 12002 --tag attacker-w2 --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w2.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w2.err"
+   ],
+   "legit-1": [
+    "sleep 0 && cd /vdf && timeout 200 PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 0 --interval 10.0 --jitter 0.2 --seed 10001 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/legit-1.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/legit-1.err"
+   ],
+   "vdf-server": [
+    "cd /vdf && PYTHONPATH=/vdf VDF_PARAMS_FILE=/vdf/data/vdf_params.txt python3 -u -m src.dos.detection_server --host 0.0.0.0 --port 65432 --growth-model constant --max-conn 1 --window 5 --randomness 0.0 --hold-time 0 --decay-interval 3600 --selector-mode stateless --master-key-file /vdf/data/master.key --epoch-duration 5 --client-binding-strategy full-ip --pending-ttl 15 --base-t 5000 --protocol-mode split --record-lists off --metrics-csv-path /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/metrics.csv --verdicts-jsonl-path /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/phase_b_verdicts.jsonl --metrics-interval 5 --idle-timeout 60 --drain-timeout 10 --strict-exit > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/server.log 2>&1"
+   ]
+  },
+  "env": {
+   "ATTACKER_ABANDON": "false",
+   "PHASE_B_DELAY": "1.5",
+   "RUN_STAMP": "X",
+   "SELECTOR_MODE": "stateless"
+  },
+  "script": "vdf_seed_attack.py"
+ },
+ "attack-stateless-time": {
+  "commands": {
+   "attacker-1": [
+    "sleep 10 && cd /vdf && timeout 180 PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 0 --interval 0.0 --split-abandon --initial-delay-max 0.5 --seed 12001 --tag attacker-w1 --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w1.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w1.err",
+    "sleep 10 && cd /vdf && timeout 180 PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 0 --interval 0.0 --split-abandon --initial-delay-max 0.5 --seed 12002 --tag attacker-w2 --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w2.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/attacker-1-w2.err"
+   ],
+   "legit-1": [
+    "sleep 0 && cd /vdf && timeout 200 PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 -p 65432 --count 0 --interval 10.0 --jitter 0.2 --seed 10001 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/legit-1.jsonl 2> /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/clients/legit-1.err"
+   ],
+   "vdf-server": [
+    "cd /vdf && PYTHONPATH=/vdf VDF_PARAMS_FILE=/vdf/data/vdf_params.txt python3 -u -m src.dos.detection_server --host 0.0.0.0 --port 65432 --growth-model constant --max-conn 1 --window 5 --randomness 0.0 --hold-time 0 --decay-interval 3600 --selector-mode stateless --master-key-file /vdf/data/master.key --epoch-duration 5 --client-binding-strategy full-ip --pending-ttl 15 --base-t 5000 --protocol-mode split --record-lists off --metrics-csv-path /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/metrics.csv --verdicts-jsonl-path /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/phase_b_verdicts.jsonl --metrics-interval 5 --idle-timeout 60 --drain-timeout 10 --strict-exit > /vdf/experiments/results/exp-pc/seed-attack/stateless/X_r1/server.log 2>&1"
+   ]
+  },
+  "env": {
+   "RUN_STAMP": "X",
+   "SELECTOR_MODE": "stateless"
+  },
+  "script": "vdf_seed_attack.py"
+ },
+ "baseline-stateful": {
+  "commands": {
+   "control-1": [
+    "sleep 90 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 2 --seed 10999 --tag control --protocol-mode split > /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/control-1.jsonl 2> /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/control-1.err"
+   ],
+   "legit-1": [
+    "sleep 92 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10001 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-1.jsonl 2> /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-1.err"
+   ],
+   "legit-2": [
+    "sleep 94 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10002 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-2.jsonl 2> /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-2.err"
+   ],
+   "legit-3": [
+    "sleep 96 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10003 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-3.jsonl 2> /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-3.err"
+   ],
+   "legit-4": [
+    "sleep 98 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10004 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-4.jsonl 2> /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/clients/legit-4.err"
+   ],
+   "vdf-server": [
+    "cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.detection_server --host 0.0.0.0 --max-conn 5 --selector-mode stateful --growth-model logistic --randomness 0.0 --hold-time 0 --base-t 5000 --shutdown-after 100 --idle-timeout 120 --drain-timeout 60 --strict-exit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-no-challenge/stateful/X_r1/server.log 2>&1"
+   ]
+  },
+  "env": {
+   "RUN_STAMP": "X"
+  },
+  "script": "vdf_seed_baseline.py"
+ },
+ "baseline-stateless-min-challenge": {
+  "commands": {
+   "control-1": [
+    "sleep 90 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 2 --seed 10999 --tag control --protocol-mode split > /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/control-1.jsonl 2> /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/control-1.err"
+   ],
+   "legit-1": [
+    "sleep 92 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10001 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-1.jsonl 2> /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-1.err"
+   ],
+   "legit-2": [
+    "sleep 94 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10002 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-2.jsonl 2> /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-2.err"
+   ],
+   "legit-3": [
+    "sleep 96 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10003 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-3.jsonl 2> /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-3.err"
+   ],
+   "legit-4": [
+    "sleep 98 && cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.vdf_client -t 10.150.0.100 --count 20 --interval 20 --jitter 0.1 --seed 10004 --tag legit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-4.jsonl 2> /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/clients/legit-4.err"
+   ],
+   "vdf-server": [
+    "cd /vdf && PYTHONPATH=/vdf python3 -u -m src.dos.detection_server --host 0.0.0.0 --max-conn 0 --selector-mode stateless --master-key-file /vdf/data/master.key --growth-model logistic --randomness 0.0 --hold-time 0 --base-t 5000 --shutdown-after 100 --idle-timeout 600 --drain-timeout 300 --strict-exit --protocol-mode split > /vdf/experiments/results/exp-pc/seed-min-challenge/stateless/X_r1/server.log 2>&1"
+   ]
+  },
+  "env": {
+   "CONDITION": "min-challenge",
+   "RUN_STAMP": "X",
+   "SELECTOR_MODE": "stateless"
+  },
+  "script": "vdf_seed_baseline.py"
+ }
+}

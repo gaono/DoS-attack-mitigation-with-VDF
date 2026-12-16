@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""
+Generate output/docker-compose.override.yml, pinning each container to
+specific CPU cores.
+
+Why this is a separate file and not an edit to docker-compose.yml: SEED
+renders that file with override=True on every run, so any hand edit is
+silently discarded. `docker compose` loads docker-compose.override.yml
+automatically and SEED never touches it.
+
+Why it matters: without pinning, every container competes for every core.
+A client that happens to solve while five others are solving gets a
+fraction of a CPU, and the measured solve time reports the scheduler
+rather than the mechanism. That is the signature already visible in the
+data -- a very tight IQR (144.5-148.2 ms) alongside a long tail (p95 211,
+max 267): most connections ran alone, a few collided.
+
+Allocation on a 6-core host:
+
+    core 0     server + all SEED routers
+               Both are near-idle. Wesolowski verification is O(log T)
+               multiplications -- microseconds -- and the routers only
+               forward a trickle of traffic.
+    cores 1..N one legitimate client each, exclusively
+    last core  control-1, shared with whatever else the machine is doing
+
+control-1 is never part of the measured sample, so contention there is
+harmless. Putting it on the shared core is what makes the machine usable
+during a four-hour run: browsing and editing land on that core and cannot
+touch a measured client.
+
+This does NOT isolate memory bandwidth, L3 cache, or disk. A heavy
+compile or a VM during a run will still perturb results.
+
+Usage (run_baseline.sh calls this after render, before build):
+    python3 experiments/seed/tools/make_cpuset_override.py output 6
+"""
+
+import sys
+import re
+from pathlib import Path
+
+
+def parse_services(compose_text):
+    """
+    Extract (service_key, container_name) from a rendered SEED compose
+    file without requiring PyYAML, which is not guaranteed present in the
+    SEED virtualenv.
+
+    The indent width under `services:` is NOT assumed: SEED indents with
+    four spaces, plain docker-compose files commonly use two, and a fixed
+    guess silently returns zero services. The first key encountered
+    establishes the level, and only keys at exactly that level count as
+    services -- otherwise nested keys such as `build:` and `deploy:`,
+    which also end in a bare colon, would be collected as containers and
+    the generated override would pin things that do not exist.
+    """
+    services = []
+    in_services = False
+    service_indent = None
+
+    for line in compose_text.splitlines():
+        if re.match(r'^services:\s*$', line):
+            in_services = True
+            continue
+        if in_services and line and not line[0].isspace():
+            break  # left the services block
+        if not in_services or not line.strip() or line.lstrip().startswith('#'):
+            continue
+
+        m = re.match(r'^(\s+)([A-Za-z0-9_.-]+):\s*$', line)
+        if m:
+            indent = len(m.group(1).expandtabs(4))
+            if service_indent is None:
+                service_indent = indent
+            if indent == service_indent:
+                services.append([m.group(2), None])
+                continue
+
+        m = re.match(r'^\s+container_name:\s*(\S+)', line)
+        if m and services:
+            services[-1][1] = m.group(1)
+
+    return [(k, n or k) for k, n in services]
+
+
+def classify(name):
+    """server | client | control | infra, from the container name."""
+    low = name.lower()
+    if 'control' in low:
+        return 'control'
+    if 'vdf-server' in low or 'vdf_server' in low:
+        return 'server'
+    if 'legit' in low or 'attacker' in low:
+        return 'client'
+    return 'infra'
+
+
+def main():
+    out_dir = Path(sys.argv[1] if len(sys.argv) > 1 else 'output')
+    ncores = int(sys.argv[2]) if len(sys.argv) > 2 else 6
+
+    compose = out_dir / 'docker-compose.yml'
+    if not compose.exists():
+        sys.exit(f'FATAL: {compose} not found -- render the topology first')
+
+    services = parse_services(compose.read_text())
+    if not services:
+        sys.exit(f'FATAL: no services parsed from {compose}')
+
+    clients = [(k, n) for k, n in services if classify(n) == 'client']
+    shared_core = ncores - 1
+    client_cores = list(range(1, shared_core))  # 1 .. ncores-2
+
+    if len(clients) > len(client_cores):
+        sys.exit(
+            f'FATAL: {len(clients)} measured clients but only '
+            f'{len(client_cores)} dedicated core(s) available on a '
+            f'{ncores}-core host.\n'
+            f'  Pinning two clients to one core would reintroduce exactly the\n'
+            f'  contention this script exists to remove, so it is refused.\n'
+            f'  Reduce N_LEGIT to {len(client_cores)} in the topology (raise\n'
+            f'  LEGIT_COUNT to keep the sample size), or give WSL more cores\n'
+            f'  via processors= in .wslconfig.'
+        )
+
+    lines = ['# Generated by make_cpuset_override.py -- do not edit by hand.',
+             '# Regenerated on every run; SEED never overwrites this file.',
+             'services:']
+    assignment = []
+    next_client = 0
+
+    for key, name in services:
+        kind = classify(name)
+        if kind == 'client':
+            core = client_cores[next_client]
+            next_client += 1
+        elif kind == 'control':
+            core = shared_core
+        else:
+            core = 0  # server and infra
+        lines.append(f'  {key}:')
+        lines.append(f'    cpuset: "{core}"')
+        assignment.append((core, kind, name))
+
+    (out_dir / 'docker-compose.override.yml').write_text('\n'.join(lines) + '\n')
+
+    for core, kind, name in sorted(assignment):
+        print(f'  core {core}  {kind:8} {name}')
+    print(f'[*] {len(services)} services pinned; core {shared_core} shared '
+          f'with control-1 and host activity')
+
+
+if __name__ == '__main__':
+    main()

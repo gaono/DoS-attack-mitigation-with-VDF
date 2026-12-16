@@ -1,0 +1,13 @@
+# Merge commits that check_head_ancestry (validate_record.py) admits on the
+# first-parent path. Every merge not listed here is rejected (default-reject).
+# One line per merge: the full 40-hex hash, a space, a one-line justification.
+# Hashes are those of the history rewritten on 2026-10-11 (attribution removal, commit
+# contents unchanged); each justification names the pre-rewrite hash, still reachable
+# from the local tag pre-rewrite-backup.
+# a81a1c8 approved by the owner on 2026-09-30 (pow-stage2-fixes, task C / F-02).
+a81a1c8eb06f2ac884989f5c743d726f18ebb2e2 Owner-approved 2026-09-30: joins the closed E2-E4 Equi-X branch (tip 9abf9a4, incl. tests/ reorganization 06c1c31) into pow-calibration, 2026-09-28 (pre-rewrite c3c4d3f).
+09092ff6adec0bbea7cf6b1709d523a7d351db82 Owner-approved 2026-10-01: joins docs/reorganize-pow-folders (tip d7cea79, PoW docs consolidation and recalibration routing) into fix/pre-calibration (pre-rewrite 6c4e57f).
+915a6b6219c52a1c43ad6d99079966a9abe20aa6 Owner-approved 2026-10-01: joins fix/pre-calibration (tip 2d3272e) into pow-calibration, branch consolidation (pre-rewrite 507596d).
+f2b97a5f38d1d2adb22c9c8ef3df59894313eca9 Owner-approved 2026-10-01: joins E5-E7-dev (tip 7b6d5ee) into pow-calibration, branch consolidation (pre-rewrite aca2ca8).
+3e7558d2cd3ee2cb92781b38fb35c5d50c96812e Owner-approved 2026-10-01: joins pow-stage2-task-d (tip 9e0b60f) into pow-calibration, branch consolidation (pre-rewrite 21408b8).
+742cad10a236536b08c408fc07fb7da30384e062 Owner-approved 2026-11-04: joins apptainer-backend (tip f4d7173, Apptainer backend, C11 tools, L40 feasibility) into main; merge tree identical to f4d7173.

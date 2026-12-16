@@ -1,0 +1,10 @@
+{
+  "schema_family": "pow-pilot-timeout-policy",
+  "schema_version": 1,
+  "formula": "timeout_s = max(minimum_timeout_s, timeout_multiplier * H / r_hash); a value above cap_s is not run",
+  "timeout_multiplier": 20,
+  "minimum_timeout_s": 10,
+  "cap_s": 600,
+  "same_absolute_timeout_per_group": true,
+  "decisions": ["D-4", "D-5"]
+}

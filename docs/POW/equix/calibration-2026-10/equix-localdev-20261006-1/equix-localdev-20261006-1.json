@@ -1,0 +1,1665 @@
+{
+  "backend": "equix-hashx",
+  "backend_payload": {
+    "abi": {
+      "revision": "tevador/equix@1d3fc1334e531aae2ad893e9caaa393c04437328:include/equix.h#01ab249437a3a77e1b0d0b5f3c2096a97c7be951",
+      "solution_representation": "u16le-x8"
+    },
+    "c_vdf_s_per_squaring": "0.0000096022302184",
+    "challenge_invalid_rate": "0.00002",
+    "construction": "effort-v1",
+    "context_init_ms": "0.0029",
+    "context_reuse_policy": "one-per-worker-persistent",
+    "cpu_features": [
+      "aes",
+      "avx",
+      "avx2",
+      "bmi1",
+      "bmi2",
+      "sse4_1",
+      "sse4_2",
+      "ssse3"
+    ],
+    "effort_bits": 32,
+    "effort_check": {
+      "acceptance": "exact p_E inside the Wilson 95 % interval and half-width <= 0.15 p_E (plan 23.2)",
+      "all_pass": true,
+      "budget_rule": "trials = ceil(400 / p_E) per grid value (plan 23.2)",
+      "csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-effort-check-20261006_effort_check.csv",
+        "sha256": "cbd20b0f328d5ce47660a7335160ca29518638731909ac5fcc88595fa16fe3e9"
+      },
+      "git_commit": "4adc3b9bd793af44221971cd9201dff886fafc9d",
+      "replaces": "the probe record's effort check (kept in its own record)",
+      "result": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-effort-check-20261006_effort_check.json",
+        "sha256": "d170cf646ad06d19c942d9220650fde6be655b1c47ccff479f5eaf481e385ce8"
+      },
+      "results": {
+        "E16": {
+          "budget": 6400,
+          "budget_full": true,
+          "effort": 16,
+          "half_width_rel": 0.09450745687391038,
+          "p_exact": "1/16",
+          "p_exact_float": 0.0625,
+          "p_hat": 0.061875,
+          "pass": true,
+          "passes": 396,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 6400,
+          "wall_s": 50.61946745007299,
+          "wilson95": [
+            0.0562311010617379,
+            0.0680445331709767
+          ],
+          "zero_solution_challenges": 986
+        },
+        "E256": {
+          "budget": 102400,
+          "budget_full": true,
+          "effort": 256,
+          "half_width_rel": 0.09936938282367241,
+          "p_exact": "1/256",
+          "p_exact_float": 0.00390625,
+          "p_hat": 0.0040234375,
+          "pass": true,
+          "passes": 412,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 102400,
+          "wall_s": 813.0531079380307,
+          "wilson95": [
+            0.0036538813372967234,
+            0.004430204640606664
+          ],
+          "zero_solution_challenges": 16099
+        },
+        "E4": {
+          "budget": 1600,
+          "budget_full": true,
+          "effort": 4,
+          "half_width_rel": 0.0848010635186644,
+          "p_exact": "1/4",
+          "p_exact_float": 0.25,
+          "p_hat": 0.25,
+          "pass": true,
+          "passes": 400,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 1600,
+          "wall_s": 12.8078719379846,
+          "wilson95": [
+            0.22939852441839723,
+            0.2717990561777294
+          ],
+          "zero_solution_challenges": 255
+        },
+        "E64": {
+          "budget": 25600,
+          "budget_full": true,
+          "effort": 64,
+          "half_width_rel": 0.09552389950950818,
+          "p_exact": "1/64",
+          "p_exact_float": 0.015625,
+          "p_hat": 0.0150390625,
+          "pass": true,
+          "passes": 385,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 25600,
+          "wall_s": 202.90811793413013,
+          "wilson95": [
+            0.013619262428101903,
+            0.016604384287774034
+          ],
+          "zero_solution_challenges": 4006
+        },
+        "Ebase": {
+          "budget": 5200,
+          "budget_full": true,
+          "effort": 13,
+          "half_width_rel": 0.09344849542920389,
+          "p_exact": "82595525/1073741824",
+          "p_exact_float": 0.07692307699471712,
+          "p_hat": 0.07557692307692308,
+          "pass": true,
+          "passes": 393,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 5200,
+          "wall_s": 40.844902127981186,
+          "wilson95": [
+            0.0687018850014043,
+            0.08307857661928654
+          ],
+          "zero_solution_challenges": 772
+        },
+        "Eplateau": {
+          "budget": 5665997,
+          "effort": 14165,
+          "measured": false,
+          "reason": "not measured: the budget ceil(400 / p_E) = 5665997 trials (one native solve each) needs --measure-plateau"
+        }
+      },
+      "rule": "Tor hspow v1 (owner decision D2): R = ntohl(blake2b_32(C_native || S)), pass iff R * E <= 2^32 - 1",
+      "source": "pow-equix-effort-check/1 run e8-effort-check-20261006 (owner decision on 31.35)",
+      "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order"
+    },
+    "effort_limit": 1048576,
+    "effort_test_us_median": "1.072",
+    "failure_rate": "0",
+    "library": {
+      "abi_revision": "tevador/equix@1d3fc1334e531aae2ad893e9caaa393c04437328:include/equix.h#01ab249437a3a77e1b0d0b5f3c2096a97c7be951",
+      "block_mode": "OFF",
+      "cflags": "-O3 -DNDEBUG -fPIC (CMAKE_BUILD_TYPE=Release)",
+      "commit": "1d3fc1334e531aae2ad893e9caaa393c04437328",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "hashx_commit": "28e3ab20ed44c9bce245be0fc5c1eda0e137266d",
+      "hashx_salt": "",
+      "hashx_size": 8,
+      "library_path": "<HOME>/.local/opt/equix/lib/libequix.so",
+      "library_path_source": "user_default",
+      "name": "equix",
+      "so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee",
+      "tag": "v1.0.0",
+      "upstream": "https://github.com/tevador/equix"
+    },
+    "measured_samples": 30,
+    "memory": {
+      "method": "VmRSS of the probe process (KiB)",
+      "note": "full lifecycle memory accounting is E7",
+      "rss_after_free_kib": 29288,
+      "rss_after_solve_ctx_kib": 24560,
+      "rss_after_solves_kib": 29168,
+      "rss_before_solve_ctx_kib": 24556,
+      "rss_start_kib": 24544
+    },
+    "native_effort_unit": "equix-solution",
+    "native_thread_count": 1,
+    "nonce_bytes": 16,
+    "r_sol_per_s": "295.054964",
+    "r_sol_stats": {
+      "chi2": 2.3933954701634113,
+      "chi2_p": 0.9665167738952012,
+      "dof": 8,
+      "n_points": 10,
+      "probe_in_process": {
+        "cv": "0.056364",
+        "max": "335.546618",
+        "mean": "291.173849",
+        "median": "290.625427",
+        "min": "265.003721",
+        "n": 30,
+        "p10": "271.127894",
+        "p90": "310.068917",
+        "std": "16.411796"
+      },
+      "probe_in_process_r_sol_per_s": "290.625427",
+      "r_sol_per_s": 295.0549636039221,
+      "r_sol_se_per_s": 2.614084670892332,
+      "solve_overhead_s": 0.004803303277852693,
+      "solve_overhead_se_s": 0.0001507203741474835,
+      "source": "time-model fit (owner decision C), section equal_time.time_model"
+    },
+    "runtime": {
+      "ctypes": true,
+      "hashx_mode": "compiled",
+      "hugepages": false,
+      "python": "3.12.3",
+      "start_method": "fork",
+      "worker_count_probe": 1
+    },
+    "solution_bytes": 16,
+    "solutions_per_solve_mean": "1.991833",
+    "solve_ms_median": "6.7916",
+    "solve_ms_p90": "7.0619",
+    "solve_overhead_s": "0.004803303",
+    "timeout_policy": {
+      "status": "not-set-in-pilot"
+    },
+    "vdf_reference": {
+      "base_t": 5000,
+      "c_vdf_estimator": "mean(vdf_eval_s) / T over the measured, verified rows",
+      "policy": "owner decision D1 (generic OPEN DECISION 25.1): equal time; the target is the MEAN client VDF evaluation time at T = 5000 (the sequential evaluation only: no proof generation, network or server verification), measured on one pinned core of this host; c_vdf_s_per_squaring = target / T",
+      "reference_id": "vdf-d1-localdev-20261005-1",
+      "reference_path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/vdf-d1-localdev-20261005-1.json",
+      "reference_sha256": "1b73f23f46217fb684c12caca040cfc7b96318063e73735f2af3abd133028187",
+      "target_mean_s": 0.048011151092
+    },
+    "verify_us_median": "51.7581",
+    "verify_us_p90": "52.0999",
+    "warmup_samples": 5,
+    "zero_solution_rate": "0.133833"
+  },
+  "calibration_id": "equix-localdev-20261006-1",
+  "cpu_affinity": {
+    "cgroup_cpuset_cpus_effective": "0-5",
+    "sched_getaffinity": [
+      5
+    ]
+  },
+  "created_utc": "2026-10-06T07:21:48Z",
+  "experimental": true,
+  "git_commit": "e64259b896dc3aaf25dc3fd1e59766d1dfd10ec8",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "logical_cpus": 6,
+    "machine": "x86_64",
+    "mem_total_kib": 8099952
+  },
+  "implementation_version": {
+    "backend_sha256": "6093eaac8d989e73467066f9da342a5f53e1f40073c157dd22dd85c902adce92",
+    "mapping_sha256": "5c64fa9a6607be3b555eafb6cf4be5f959266efb4685d5250591c66d27a92f8a",
+    "native_sha256": "7762ef7fc6104f040a590620bb6e40c5b2503adf148c8c427c7974fa73c74b95",
+    "python": "3.12.3",
+    "python_build": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python_executable": ".venv/bin/python",
+    "python_implementation": "CPython",
+    "tool": "pow-equix-probe/1"
+  },
+  "integrity_sha256": "400c1d7cb12e09d71ce35b294de786c095ba560923064a1b7061c9fdf491cae6",
+  "label": "frozen experimental calibration",
+  "measurement": {
+    "build_provenance": {
+      "binding": "so_sha256",
+      "bound_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee",
+      "measured": {
+        "elf_comment": [
+          "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        ],
+        "gnu_build_id": "c2d4ecdee8a7ccb28f063bfb6c5aec953b48c1c8",
+        "reason": null
+      },
+      "source": "docs/POW/equix/calibration/build-20260930T0736Z.log",
+      "source_sha256": "86c7a5c61c43a69781ad0a868f8d95a802a46974eda8d5e56f69ee805be36c9f"
+    },
+    "calibration_grade": true,
+    "dirty_tree": false,
+    "effort_stream_note": "one solution stream per grid E (C_native embeds E)",
+    "environment_class": "local-development",
+    "equal_time": {
+      "candidates": {
+        "12": {
+          "abs_deviation": 0.04249334355867892,
+          "bound": 0.05,
+          "ci95_delta": [
+            -0.0964608374619702,
+            0.0114741503446123
+          ],
+          "ci95_half_width_rel_target": 0.05401347093995296,
+          "ci95_target_fixed": [
+            -0.09650681449863187,
+            0.011520127381274038
+          ],
+          "deviation": -0.04249334355867892,
+          "run_id": "e8-cand-20261005T215810Z",
+          "stats": {
+            "ci95_mean": [
+              0.04337774783969857,
+              0.048564245668301434
+            ],
+            "max": 0.295653113,
+            "mean": 0.045970996754,
+            "median": 0.034288837,
+            "min": 0.00686319,
+            "n": 1000,
+            "p10": 0.007243621,
+            "p90": 0.097081798,
+            "p99": 0.198644872,
+            "sem": 0.001321507477502644,
+            "stddev": 0.04178973573852078
+          },
+          "within_bound": true
+        },
+        "13": {
+          "abs_deviation": 0.005794489294099745,
+          "bound": 0.05,
+          "ci95_delta": [
+            -0.06468569506676802,
+            0.053096716478568506
+          ],
+          "ci95_half_width_rel_target": 0.058943389825535694,
+          "ci95_target_fixed": [
+            -0.06473787911963544,
+            0.05314890053143594
+          ],
+          "deviation": -0.005794489294099745,
+          "run_id": "e8-cand-20261005T215810Z",
+          "stats": {
+            "ci95_mean": [
+              0.04490301099621155,
+              0.05056289098578845
+            ],
+            "max": 0.409234363,
+            "mean": 0.047732950991,
+            "median": 0.033550228,
+            "min": 0.006791174,
+            "n": 1000,
+            "p10": 0.007274309,
+            "p90": 0.106284564,
+            "p99": 0.207784131,
+            "sem": 0.001442124141408979,
+            "stddev": 0.04560396955567119
+          },
+          "within_bound": true
+        },
+        "14": {
+          "abs_deviation": 0.02489818245993249,
+          "bound": 0.05,
+          "ci95_delta": [
+            -0.034276080542802734,
+            0.08407244546266779
+          ],
+          "ci95_half_width_rel_target": 0.05922568106230669,
+          "ci95_target_fixed": [
+            -0.034327498602374204,
+            0.08412386352223918
+          ],
+          "deviation": 0.02489818245993249,
+          "run_id": "e8-cand-20261005T215810Z",
+          "stats": {
+            "ci95_mean": [
+              0.04636304836999099,
+              0.05205003461400901
+            ],
+            "max": 0.289847941,
+            "mean": 0.049206541492,
+            "median": 0.034391985,
+            "min": 0.006800237,
+            "n": 1000,
+            "p10": 0.007202476,
+            "p90": 0.110501957,
+            "p99": 0.210529894,
+            "sem": 0.0014490307514404123,
+            "stddev": 0.04582237574177015
+          },
+          "within_bound": true
+        }
+      },
+      "chosen_effort": 13,
+      "half_width_requirement_rel": 0.025,
+      "mapping_effort_at_base_t": 13,
+      "runs": {
+        "candidates": {
+          "loadavg": {
+            "end": [
+              1.0703125,
+              0.7890625,
+              0.52734375
+            ],
+            "start": [
+              0.45068359375,
+              0.52197265625,
+              0.39501953125
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-cand-20261005T215810Z_raw.csv",
+            "sha256": "3b562d46df3dc8785a74dd572a2d51e2ba8402ccee0567bfcf61b2121211db3d"
+          },
+          "run_id": "e8-cand-20261005T215810Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:12": {
+                "distinct": 1020,
+                "rows": 1020
+              },
+              "equix:13": {
+                "distinct": 1020,
+                "rows": 1020
+              },
+              "equix:14": {
+                "distinct": 1020,
+                "rows": 1020
+              },
+              "vdf:5000": {
+                "distinct": 220,
+                "rows": 220
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 1000,
+            "fresh_inputs": true,
+            "measured_rows": 3200,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 200,
+            "warmup_per_point": 20,
+            "warmup_rows": 80
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-cand-20261005T215810Z_summary.json",
+            "sha256": "76b07cd2357cbab0db445a1742ec73af16131fa99824872642fdd064bcabe062"
+          },
+          "vdf_control": {
+            "ci95_mean": [
+              0.04797188376533288,
+              0.048281676104667125
+            ],
+            "max": 0.055111491,
+            "mean": 0.048126779935,
+            "median": 0.047957459,
+            "min": 0.04660942,
+            "n": 200,
+            "p10": 0.047174538,
+            "p90": 0.04904444,
+            "p99": 0.052090364,
+            "sem": 7.8549484327455e-05,
+            "stddev": 0.0011108574605329974
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 3060,
+              "vdf": 220
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-e14-20261005T215810Z": {
+          "loadavg": {
+            "end": [
+              1.12841796875,
+              1.0732421875,
+              0.9853515625
+            ],
+            "start": [
+              0.29443359375,
+              0.80322265625,
+              0.8505859375
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-e14-20261005T215810Z_raw.csv",
+            "sha256": "9bac3b24106393d7e84a33624ac9bcf9a4a6f86e6913456e6c8de3ea55ac3159"
+          },
+          "run_id": "e8-e14-20261005T215810Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:14": {
+                "distinct": 6720,
+                "rows": 6720
+              },
+              "vdf:5000": {
+                "distinct": 320,
+                "rows": 320
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 6700,
+            "fresh_inputs": true,
+            "measured_rows": 7000,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 300,
+            "warmup_per_point": 20,
+            "warmup_rows": 40
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-e14-20261005T215810Z_summary.json",
+            "sha256": "cd65042b8ede06a4866037634c689d6392f37e1e7421293285687cfd2a7837cb"
+          },
+          "vdf_control": {
+            "ci95_mean": [
+              0.04762702429725099,
+              0.04782827729608234
+            ],
+            "max": 0.055093926,
+            "mean": 0.04772765079666667,
+            "median": 0.0476824725,
+            "min": 0.046060596,
+            "n": 300,
+            "p10": 0.046895928,
+            "p90": 0.048298203,
+            "p99": 0.051125493,
+            "sem": 5.113317868897565e-05,
+            "stddev": 0.0008856526344180399
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 6720,
+              "vdf": 320
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-1024-20261006T055821Z": {
+          "loadavg": {
+            "end": [
+              1.01416015625,
+              0.95458984375,
+              0.62353515625
+            ],
+            "start": [
+              0.66064453125,
+              0.8154296875,
+              0.453125
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-1024-20261006T055821Z_raw.csv",
+            "sha256": "e3693275da1636a21f2db32dd980b90ee7e65d5dfe596b3bff475a486d9de40f"
+          },
+          "run_id": "e8-lat-1024-20261006T055821Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:1024": {
+                "distinct": 87,
+                "rows": 87
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 85,
+            "fresh_inputs": true,
+            "measured_rows": 85,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 0,
+            "warmup_per_point": 2,
+            "warmup_rows": 2
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-1024-20261006T055821Z_summary.json",
+            "sha256": "58e2642af9e33041b0e691cc1209eff169ab6590ed09cf6afc4c7385d3999a7e"
+          },
+          "vdf_control": {
+            "ci95_mean": null,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p10": null,
+            "p90": null,
+            "p99": null,
+            "sem": null,
+            "stddev": 0.0
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 87,
+              "vdf": 0
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-256-20261006T055821Z": {
+          "loadavg": {
+            "end": [
+              1.24658203125,
+              0.931640625,
+              0.47314453125
+            ],
+            "start": [
+              0.68310546875,
+              0.40576171875,
+              0.16552734375
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-256-20261006T055821Z_raw.csv",
+            "sha256": "348c0dcff52413af827562a925e906f3c85b025a32554f943d494d535560dd32"
+          },
+          "run_id": "e8-lat-256-20261006T055821Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:256": {
+                "distinct": 360,
+                "rows": 360
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 340,
+            "fresh_inputs": true,
+            "measured_rows": 340,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 0,
+            "warmup_per_point": 20,
+            "warmup_rows": 20
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-256-20261006T055821Z_summary.json",
+            "sha256": "fc8a8c0904d8f4b182e8f3952f4a82716823d264d32afcfb6e4969a2e0995093"
+          },
+          "vdf_control": {
+            "ci95_mean": null,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p10": null,
+            "p90": null,
+            "p99": null,
+            "sem": null,
+            "stddev": 0.0
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 360,
+              "vdf": 0
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-4096-20261006T055821Z": {
+          "loadavg": {
+            "end": [
+              1.19140625,
+              1.029296875,
+              0.75048828125
+            ],
+            "start": [
+              0.5576171875,
+              0.83642578125,
+              0.5986328125
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-4096-20261006T055821Z_raw.csv",
+            "sha256": "1161d77fd0df975aaa478b28bf270a0844db22e1c073a741b37b54a33a3660a7"
+          },
+          "run_id": "e8-lat-4096-20261006T055821Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:4096": {
+                "distinct": 23,
+                "rows": 23
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 21,
+            "fresh_inputs": true,
+            "measured_rows": 21,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 0,
+            "warmup_per_point": 2,
+            "warmup_rows": 2
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-4096-20261006T055821Z_summary.json",
+            "sha256": "07204f8d4d16a330c3d91814c892a996b0c0744aa6fbc492d123270ceaab779c"
+          },
+          "vdf_control": {
+            "ci95_mean": null,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p10": null,
+            "p90": null,
+            "p99": null,
+            "sem": null,
+            "stddev": 0.0
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 23,
+              "vdf": 0
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-small-20261006T055821Z": {
+          "loadavg": {
+            "end": [
+              0.9345703125,
+              0.4248046875,
+              0.16455078125
+            ],
+            "start": [
+              0.01513671875,
+              0.048828125,
+              0.015625
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-small-20261006T055821Z_raw.csv",
+            "sha256": "e53ce7e712f870441533a179462ecee9cfb1d39db4b581647a788a843f4e8c0f"
+          },
+          "run_id": "e8-lat-small-20261006T055821Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:1": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "equix:16": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "equix:4": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "equix:64": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "vdf:5000": {
+                "distinct": 120,
+                "rows": 120
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 350,
+            "fresh_inputs": true,
+            "measured_rows": 1500,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 100,
+            "warmup_per_point": 20,
+            "warmup_rows": 100
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-small-20261006T055821Z_summary.json",
+            "sha256": "cd9dd5bc4b40dddbea45265a73528c382793319fd63d794a2ccb62a53126093d"
+          },
+          "vdf_control": {
+            "ci95_mean": [
+              0.048188285101533786,
+              0.048909610598466206
+            ],
+            "max": 0.057989559,
+            "mean": 0.048548947849999996,
+            "median": 0.048282577,
+            "min": 0.046138609,
+            "n": 100,
+            "p10": 0.047361732,
+            "p90": 0.049756773,
+            "p99": 0.057849807,
+            "sem": 0.0001817657833120778,
+            "stddev": 0.001817657833120778
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 1480,
+              "vdf": 120
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "scouting": {
+          "loadavg": {
+            "end": [
+              0.8984375,
+              0.60107421875,
+              0.41357421875
+            ],
+            "start": [
+              0.6865234375,
+              0.5458984375,
+              0.392578125
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-scout-20261005T215810Z_raw.csv",
+            "sha256": "b224f12849cdba86d8cdb508edaca042e98d903b4e41add91cf9454cc24d63e7"
+          },
+          "run_id": "e8-scout-20261005T215810Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:14": {
+                "distinct": 320,
+                "rows": 320
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 300,
+            "fresh_inputs": true,
+            "measured_rows": 300,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 0,
+            "warmup_per_point": 20,
+            "warmup_rows": 20
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-scout-20261005T215810Z_summary.json",
+            "sha256": "d99b03babda5414f628300d381e9bada9d10915d729a0cca64ff23bd34bd0979"
+          },
+          "vdf_control": {
+            "ci95_mean": null,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p10": null,
+            "p90": null,
+            "p99": null,
+            "sem": null,
+            "stddev": 0.0
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 320,
+              "vdf": 0
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "validation": {
+          "loadavg": {
+            "end": [
+              1.18408203125,
+              1.0478515625,
+              0.7490234375
+            ],
+            "start": [
+              0.4169921875,
+              0.642578125,
+              0.4951171875
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-valid-20261005T215810Z_raw.csv",
+            "sha256": "e6b37332cc5ebe69578c6096e30b70a7231500ed2840342ca6cbab319c31c686"
+          },
+          "run_id": "e8-valid-20261005T215810Z",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:13": {
+                "distinct": 6720,
+                "rows": 6720
+              },
+              "vdf:5000": {
+                "distinct": 320,
+                "rows": 320
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 6700,
+            "fresh_inputs": true,
+            "measured_rows": 7000,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 300,
+            "warmup_per_point": 20,
+            "warmup_rows": 40
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-valid-20261005T215810Z_summary.json",
+            "sha256": "7ada15703c1d22f1a187bb7b9969e733f6b6cfdc2ef941be3b08b389e6f012e2"
+          },
+          "vdf_control": {
+            "ci95_mean": [
+              0.04792332779404819,
+              0.04815230569261847
+            ],
+            "max": 0.054402555,
+            "mean": 0.04803781674333333,
+            "median": 0.047944173,
+            "min": 0.046360522,
+            "n": 300,
+            "p10": 0.047126317,
+            "p90": 0.048571908,
+            "p99": 0.052165023,
+            "sem": 5.817735820787378e-05,
+            "stddev": 0.0010076614026617164
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 6720,
+              "vdf": 320
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        }
+      },
+      "target": {
+        "base_t": 5000,
+        "c_vdf_s_per_squaring": "0.0000096022302184",
+        "ci95_mean": [
+          0.0479383056813004,
+          0.0480839965026996
+        ],
+        "max": 0.053608221,
+        "mean": 0.048011151092,
+        "median": 0.047922247,
+        "min": 0.046411141,
+        "n": 500,
+        "p10": 0.04728964,
+        "p90": 0.048590997,
+        "p99": 0.051664991,
+        "reference_id": "vdf-d1-localdev-20261005-1",
+        "sem": 3.7076561807310744e-05,
+        "stddev": 0.0008290571257311929
+      },
+      "time_model": {
+        "all_inside_ci95": true,
+        "chi2": 2.3933954701634113,
+        "chi2_p": 0.9665167738952012,
+        "cov_overhead_tau": -2.3927594799751814e-09,
+        "dof": 8,
+        "efforts": {
+          "5000": 13,
+          "50000": 140,
+          "500000": 1415,
+          "5000000": 14165
+        },
+        "method": "weighted least squares over the measured means, weights 1/sem^2",
+        "model": "expected_time(E) = solve_overhead_s + E / r_sol_per_s",
+        "n_points": 10,
+        "overhead_s": 0.004803303277852693,
+        "overhead_se_s": 0.0001507203741474835,
+        "per_run_view": {
+          "all_inside_ci95": false,
+          "chi2": 7.9221219567991685,
+          "chi2_p": 0.7202626049317375,
+          "dof": 11,
+          "points": [
+            {
+              "ci95_mean_s": [
+                0.007919714332415017,
+                0.00846608689615641
+              ],
+              "effort": 1,
+              "inside_ci95": true,
+              "mean_s": 0.008192900614285714,
+              "n": 350,
+              "predicted_s": 0.008192615717598412,
+              "residual_s": 2.848966873022357e-07,
+              "run_id": "e8-lat-small-20261006T055821Z",
+              "runs": [
+                "e8-lat-small-20261006T055821Z"
+              ],
+              "sd_s": 0.0025985801701303643,
+              "sem_s": 0.00013889995269560803,
+              "z": 0.0020510927597403284
+            },
+            {
+              "ci95_mean_s": [
+                0.01699419610500363,
+                0.02016869558642494
+              ],
+              "effort": 4,
+              "inside_ci95": true,
+              "mean_s": 0.018581445845714285,
+              "n": 350,
+              "predicted_s": 0.018353283388931246,
+              "residual_s": 0.00022816245678303898,
+              "run_id": "e8-lat-small-20261006T055821Z",
+              "runs": [
+                "e8-lat-small-20261006T055821Z"
+              ],
+              "sd_s": 0.015098106951093197,
+              "sem_s": 0.000807027762855155,
+              "z": 0.2827194642918245
+            },
+            {
+              "ci95_mean_s": [
+                0.04337774783969857,
+                0.048564245668301434
+              ],
+              "effort": 12,
+              "inside_ci95": true,
+              "mean_s": 0.045970996754,
+              "n": 1000,
+              "predicted_s": 0.04544839717915214,
+              "residual_s": 0.0005225995748478623,
+              "run_id": "e8-cand-20261005T215810Z",
+              "runs": [
+                "e8-cand-20261005T215810Z"
+              ],
+              "sd_s": 0.04178973573852078,
+              "sem_s": 0.001321507477502644,
+              "z": 0.3954571455285744
+            },
+            {
+              "ci95_mean_s": [
+                0.04490301099621155,
+                0.05056289098578845
+              ],
+              "effort": 13,
+              "inside_ci95": true,
+              "mean_s": 0.047732950991,
+              "n": 1000,
+              "predicted_s": 0.04883528640292975,
+              "residual_s": -0.0011023354119297502,
+              "run_id": "e8-cand-20261005T215810Z",
+              "runs": [
+                "e8-cand-20261005T215810Z"
+              ],
+              "sd_s": 0.04560396955567119,
+              "sem_s": 0.001442124141408979,
+              "z": -0.7643831625013574
+            },
+            {
+              "ci95_mean_s": [
+                0.04814945579657135,
+                0.05034735409298089
+              ],
+              "effort": 13,
+              "inside_ci95": true,
+              "mean_s": 0.04924840494477612,
+              "n": 6700,
+              "predicted_s": 0.04883528640292975,
+              "residual_s": 0.00041311854184637037,
+              "run_id": "e8-valid-20261005T215810Z",
+              "runs": [
+                "e8-valid-20261005T215810Z"
+              ],
+              "sd_s": 0.04588686974988654,
+              "sem_s": 0.0005605973380593789,
+              "z": 0.7369256216529029
+            },
+            {
+              "ci95_mean_s": [
+                0.04636304836999099,
+                0.05205003461400901
+              ],
+              "effort": 14,
+              "inside_ci95": false,
+              "mean_s": 0.049206541492,
+              "n": 1000,
+              "predicted_s": 0.05222217562670736,
+              "residual_s": -0.0030156341347073595,
+              "run_id": "e8-cand-20261005T215810Z",
+              "runs": [
+                "e8-cand-20261005T215810Z"
+              ],
+              "sd_s": 0.04582237574177015,
+              "sem_s": 0.0014490307514404123,
+              "z": -2.081138810690982
+            },
+            {
+              "ci95_mean_s": [
+                0.05117484611753531,
+                0.0535329194672408
+              ],
+              "effort": 14,
+              "inside_ci95": true,
+              "mean_s": 0.052353882792388055,
+              "n": 6700,
+              "predicted_s": 0.05222217562670736,
+              "residual_s": 0.00013170716568069313,
+              "run_id": "e8-e14-20261005T215810Z",
+              "runs": [
+                "e8-e14-20261005T215810Z"
+              ],
+              "sd_s": 0.049230942503288876,
+              "sem_s": 0.0006014516890764012,
+              "z": 0.21898211954969277
+            },
+            {
+              "ci95_mean_s": [
+                0.045203950396980976,
+                0.05533016970301902
+              ],
+              "effort": 14,
+              "inside_ci95": true,
+              "mean_s": 0.05026706005,
+              "n": 300,
+              "predicted_s": 0.05222217562670736,
+              "residual_s": -0.0019551155767073627,
+              "run_id": "e8-scout-20261005T215810Z",
+              "runs": [
+                "e8-scout-20261005T215810Z"
+              ],
+              "sd_s": 0.04456238096905629,
+              "sem_s": 0.0025728102648215306,
+              "z": -0.7599144031100887
+            },
+            {
+              "ci95_mean_s": [
+                0.05144495154396028,
+                0.06331953431889686
+              ],
+              "effort": 16,
+              "inside_ci95": true,
+              "mean_s": 0.05738224293142857,
+              "n": 350,
+              "predicted_s": 0.058995954074262585,
+              "residual_s": -0.0016137111428340123,
+              "run_id": "e8-lat-small-20261006T055821Z",
+              "runs": [
+                "e8-lat-small-20261006T055821Z"
+              ],
+              "sd_s": 0.05647621673427759,
+              "sem_s": 0.0030187807645836546,
+              "z": -0.5345572496572379
+            },
+            {
+              "ci95_mean_s": [
+                0.21098287992983825,
+                0.25539547839587606
+              ],
+              "effort": 64,
+              "inside_ci95": true,
+              "mean_s": 0.23318917916285714,
+              "n": 350,
+              "predicted_s": 0.22156663681558794,
+              "residual_s": 0.011622542347269199,
+              "run_id": "e8-lat-small-20261006T055821Z",
+              "runs": [
+                "e8-lat-small-20261006T055821Z"
+              ],
+              "sd_s": 0.21122894035439418,
+              "sem_s": 0.01129066178539216,
+              "z": 1.0293942523640578
+            },
+            {
+              "ci95_mean_s": [
+                0.7875652879575009,
+                0.9753426018719108
+              ],
+              "effort": 256,
+              "inside_ci95": true,
+              "mean_s": 0.8814539449147059,
+              "n": 340,
+              "predicted_s": 0.8718493677808894,
+              "residual_s": 0.009604577133816461,
+              "run_id": "e8-lat-256-20261006T055821Z",
+              "runs": [
+                "e8-lat-256-20261006T055821Z"
+              ],
+              "sd_s": 0.880138896820494,
+              "sem_s": 0.047732233457819184,
+              "z": 0.20121784458931707
+            },
+            {
+              "ci95_mean_s": [
+                2.808768257411834,
+                4.281311587129343
+              ],
+              "effort": 1024,
+              "inside_ci95": true,
+              "mean_s": 3.5450399222705884,
+              "n": 85,
+              "predicted_s": 3.472980291642095,
+              "residual_s": 0.0720596306284933,
+              "run_id": "e8-lat-1024-20261006T055821Z",
+              "runs": [
+                "e8-lat-1024-20261006T055821Z"
+              ],
+              "sd_s": 3.4134850390895055,
+              "sem_s": 0.37024443614340996,
+              "z": 0.19462718030037277
+            },
+            {
+              "ci95_mean_s": [
+                7.498696771638589,
+                18.10945349102808
+              ],
+              "effort": 4096,
+              "inside_ci95": true,
+              "mean_s": 12.804075131333335,
+              "n": 21,
+              "predicted_s": 13.877503987086918,
+              "residual_s": -1.0734288557535834,
+              "run_id": "e8-lat-4096-20261006T055821Z",
+              "runs": [
+                "e8-lat-4096-20261006T055821Z"
+              ],
+              "sd_s": 11.655188855561537,
+              "sem_s": 2.543370722362689,
+              "z": -0.42204970211987464
+            }
+          ]
+        },
+        "points": [
+          {
+            "ci95_mean_s": [
+              0.007919714332415017,
+              0.00846608689615641
+            ],
+            "effort": 1,
+            "inside_ci95": true,
+            "mean_s": 0.008192900614285714,
+            "n": 350,
+            "predicted_s": 0.008192502319907742,
+            "residual_s": 3.982943779720638e-07,
+            "run_id": "e8-lat-small-20261006T055821Z",
+            "runs": [
+              "e8-lat-small-20261006T055821Z"
+            ],
+            "sd_s": 0.0025985801701303643,
+            "sem_s": 0.00013889995269560803,
+            "z": 0.0028674910987544037
+          },
+          {
+            "ci95_mean_s": [
+              0.01699419610500363,
+              0.02016869558642494
+            ],
+            "effort": 4,
+            "inside_ci95": true,
+            "mean_s": 0.018581445845714285,
+            "n": 350,
+            "predicted_s": 0.018360099446072888,
+            "residual_s": 0.0002213463996413971,
+            "run_id": "e8-lat-small-20261006T055821Z",
+            "runs": [
+              "e8-lat-small-20261006T055821Z"
+            ],
+            "sd_s": 0.015098106951093197,
+            "sem_s": 0.000807027762855155,
+            "z": 0.27427358738973673
+          },
+          {
+            "ci95_mean_s": [
+              0.04337774783969857,
+              0.048564245668301434
+            ],
+            "effort": 12,
+            "inside_ci95": true,
+            "mean_s": 0.045970996754,
+            "n": 1000,
+            "predicted_s": 0.04547369178251328,
+            "residual_s": 0.0004973049714867214,
+            "run_id": "e8-cand-20261005T215810Z",
+            "runs": [
+              "e8-cand-20261005T215810Z"
+            ],
+            "sd_s": 0.04178973573852078,
+            "sem_s": 0.001321507477502644,
+            "z": 0.37631642646965385
+          },
+          {
+            "ci95_mean_s": [
+              0.04802733000683812,
+              0.0500758554791359
+            ],
+            "effort": 13,
+            "inside_ci95": true,
+            "mean_s": 0.04905159274298701,
+            "n": 7700,
+            "predicted_s": 0.04886289082456833,
+            "residual_s": 0.00018870191841868084,
+            "run_id": "e8-cand-20261005T215810Z+e8-valid-20261005T215810Z",
+            "runs": [
+              "e8-cand-20261005T215810Z",
+              "e8-valid-20261005T215810Z"
+            ],
+            "sd_s": 0.04585010805849691,
+            "sem_s": 0.0005225104745083,
+            "z": 0.3611447571386119
+          },
+          {
+            "ci95_mean_s": [
+              0.05081584122948803,
+              0.05294857732451196
+            ],
+            "effort": 14,
+            "inside_ci95": true,
+            "mean_s": 0.051882209277,
+            "n": 8000,
+            "predicted_s": 0.05225208986662338,
+            "residual_s": -0.0003698805896233809,
+            "run_id": "e8-scout-20261005T215810Z+e8-cand-20261005T215810Z+e8-e14-20261005T215810Z",
+            "runs": [
+              "e8-scout-20261005T215810Z",
+              "e8-cand-20261005T215810Z",
+              "e8-e14-20261005T215810Z"
+            ],
+            "sd_s": 0.048656213234480127,
+            "sem_s": 0.0005439930016001124,
+            "z": -0.6799363016351431
+          },
+          {
+            "ci95_mean_s": [
+              0.05144495154396028,
+              0.06331953431889686
+            ],
+            "effort": 16,
+            "inside_ci95": true,
+            "mean_s": 0.05738224293142857,
+            "n": 350,
+            "predicted_s": 0.05903048795073348,
+            "residual_s": -0.0016482450193049045,
+            "run_id": "e8-lat-small-20261006T055821Z",
+            "runs": [
+              "e8-lat-small-20261006T055821Z"
+            ],
+            "sd_s": 0.05647621673427759,
+            "sem_s": 0.0030187807645836546,
+            "z": -0.5459969265215018
+          },
+          {
+            "ci95_mean_s": [
+              0.21098287992983825,
+              0.25539547839587606
+            ],
+            "effort": 64,
+            "inside_ci95": true,
+            "mean_s": 0.23318917916285714,
+            "n": 350,
+            "predicted_s": 0.22171204196937583,
+            "residual_s": 0.011477137193481313,
+            "run_id": "e8-lat-small-20261006T055821Z",
+            "runs": [
+              "e8-lat-small-20261006T055821Z"
+            ],
+            "sd_s": 0.21122894035439418,
+            "sem_s": 0.01129066178539216,
+            "z": 1.0165158970867778
+          },
+          {
+            "ci95_mean_s": [
+              0.7875652879575009,
+              0.9753426018719108
+            ],
+            "effort": 256,
+            "inside_ci95": true,
+            "mean_s": 0.8814539449147059,
+            "n": 340,
+            "predicted_s": 0.8724382580439453,
+            "residual_s": 0.009015686870760597,
+            "run_id": "e8-lat-256-20261006T055821Z",
+            "runs": [
+              "e8-lat-256-20261006T055821Z"
+            ],
+            "sd_s": 0.880138896820494,
+            "sem_s": 0.047732233457819184,
+            "z": 0.1888804737940396
+          },
+          {
+            "ci95_mean_s": [
+              2.808768257411834,
+              4.281311587129343
+            ],
+            "effort": 1024,
+            "inside_ci95": true,
+            "mean_s": 3.5450399222705884,
+            "n": 85,
+            "predicted_s": 3.4753431223422226,
+            "residual_s": 0.06969679992836575,
+            "run_id": "e8-lat-1024-20261006T055821Z",
+            "runs": [
+              "e8-lat-1024-20261006T055821Z"
+            ],
+            "sd_s": 3.4134850390895055,
+            "sem_s": 0.37024443614340996,
+            "z": 0.1882453674506252
+          },
+          {
+            "ci95_mean_s": [
+              7.498696771638589,
+              18.10945349102808
+            ],
+            "effort": 4096,
+            "inside_ci95": true,
+            "mean_s": 12.804075131333335,
+            "n": 21,
+            "predicted_s": 13.886962579535334,
+            "residual_s": -1.0828874482019994,
+            "run_id": "e8-lat-4096-20261006T055821Z",
+            "runs": [
+              "e8-lat-4096-20261006T055821Z"
+            ],
+            "sd_s": 11.655188855561537,
+            "sem_s": 2.543370722362689,
+            "z": -0.4257686221991423
+          }
+        ],
+        "r_sol_per_s": 295.0549636039221,
+        "r_sol_se_per_s": 2.614084670892332,
+        "tau_s_per_effort": 0.003389199042055049,
+        "tau_se_s_per_effort": 3.0027128349998414e-05
+      },
+      "validation": {
+        "abs_deviation": 0.025770135158918992,
+        "bound": 0.05,
+        "ci95_delta": [
+          0.002832209639596295,
+          0.04870806067824174
+        ],
+        "ci95_half_width_rel_target": 0.022889456370228236,
+        "ci95_target_fixed": [
+          0.002880678788690757,
+          0.04865959152914723
+        ],
+        "deviation": 0.025770135158918992,
+        "run_id": "e8-valid-20261005T215810Z",
+        "stats": {
+          "ci95_mean": [
+            0.04814945579657135,
+            0.05034735409298089
+          ],
+          "max": 0.444871802,
+          "mean": 0.04924840494477612,
+          "median": 0.0344287405,
+          "min": 0.006630385,
+          "n": 6700,
+          "p10": 0.007141804,
+          "p90": 0.108178909,
+          "p99": 0.220074415,
+          "sem": 0.0005605973380593789,
+          "stddev": 0.04588686974988654
+        },
+        "within_bound": true
+      },
+      "validation_n": 6700
+    },
+    "host_class": "local",
+    "native_counters": {
+      "alloc_flags": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "allocations": 13,
+      "frees": 13,
+      "loads": 1,
+      "solve_calls": 76902,
+      "verify_calls": 130006
+    },
+    "owner_decisions": {
+      "D1": "25.1 c_vdf policy: equal time. Target = MEAN client VDF evaluation time at T=5000 (sequential evaluation only; not proof generation, network or server verification), one pinned core. Equi-X side = MEAN client solve time per challenge, one worker on the same core, from the challenge to a solution passing equix_verify and the effort check (not network, not server verification).",
+      "D2": "31.35 effort-check rule: exactly Tor hspow v1 (Equi-X + Blake2b): R = ntohl(blake2b_32(challenge || S)), valid iff R * E <= UINT32_MAX (64-bit), effort test before equix_verify, both must pass.",
+      "D3": "31.8 granularity: E is an integer; the E whose measured mean is nearest the target, accepted only if |mean_E - target| / target <= 5 %.",
+      "D4": "frozen records: a FROZEN.md registry by sha256 (docs/POW/equix/calibration-2026-10/FROZEN.md); the loader refuses unlisted records unless the explicit test flag is given; each record states its host class."
+    },
+    "pinned_core": 5,
+    "promotion": {
+      "promoted_utc": "2026-10-06T07:21:48Z",
+      "source_probe_record": {
+        "calibration_id": "equix-e8probe-20261005-1",
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1.json",
+        "sha256": "125f1b89bdbeccb2f171020f085eda1a862f6adf559a196c126a1f4816c8b148"
+      },
+      "tool": "pow-equix-e8-record/1"
+    },
+    "raw_csv": {
+      "challenge_invalid": {
+        "path": "/home/gaono/DoS-VDF/experiments/results/pow-equix/e8-calibration-20261005T215810Z/probe/equix-e8probe-20261005-1/equix-e8probe-20261005-1_challenge_invalid.csv",
+        "sha256": "1d8a2f976285b4c5f0b2cfb07d071907dd4e85279aa788b698c39ea99a381478"
+      },
+      "context_init": {
+        "path": "/home/gaono/DoS-VDF/experiments/results/pow-equix/e8-calibration-20261005T215810Z/probe/equix-e8probe-20261005-1/equix-e8probe-20261005-1_context_init.csv",
+        "sha256": "1e0d57ece5872e8ff26275cb22df0988722dc70419c93c3398e407b85b313195"
+      },
+      "effort_check": {
+        "path": "/home/gaono/DoS-VDF/experiments/results/pow-equix/e8-calibration-20261005T215810Z/probe/equix-e8probe-20261005-1/equix-e8probe-20261005-1_effort_check.csv",
+        "sha256": "47cde88f7b788a609d4da4d0ac16ce002b322fcbf8a006b877ccdc0f88f24bca"
+      },
+      "latency": {
+        "path": "/home/gaono/DoS-VDF/experiments/results/pow-equix/e8-calibration-20261005T215810Z/probe/equix-e8probe-20261005-1/equix-e8probe-20261005-1_latency.csv",
+        "sha256": "bb9baada17bfc6ed8a5356d8d6815fb40c550bbbc5f7fc357754698b7224fba9"
+      },
+      "samples": {
+        "path": "/home/gaono/DoS-VDF/experiments/results/pow-equix/e8-calibration-20261005T215810Z/probe/equix-e8probe-20261005-1/equix-e8probe-20261005-1_samples.csv",
+        "sha256": "ae69b1d2c9b4c718f470e0901167b56376a452248023e6d6fb53c863af00bc25"
+      },
+      "verify": {
+        "path": "/home/gaono/DoS-VDF/experiments/results/pow-equix/e8-calibration-20261005T215810Z/probe/equix-e8probe-20261005-1/equix-e8probe-20261005-1_verify.csv",
+        "sha256": "11b5389f2ee3727c043f697fb2f589d4d764fc5c23e42a4bc4935aad7f9ce4d7"
+      }
+    },
+    "raw_files": {
+      "attachment_0": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/time-model-fit.json",
+        "sha256": "223155441002bb653485175ebdf21f80a5125fb68e1f247c8301c87e7e3f31aa"
+      },
+      "candidates_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-cand-20261005T215810Z_raw.csv",
+        "sha256": "3b562d46df3dc8785a74dd572a2d51e2ba8402ccee0567bfcf61b2121211db3d"
+      },
+      "candidates_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-cand-20261005T215810Z_summary.json",
+        "sha256": "76b07cd2357cbab0db445a1742ec73af16131fa99824872642fdd064bcabe062"
+      },
+      "effort_check_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-effort-check-20261006_effort_check.csv",
+        "sha256": "cbd20b0f328d5ce47660a7335160ca29518638731909ac5fcc88595fa16fe3e9"
+      },
+      "effort_check_result": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-effort-check-20261006_effort_check.json",
+        "sha256": "d170cf646ad06d19c942d9220650fde6be655b1c47ccff479f5eaf481e385ce8"
+      },
+      "fit:e8-e14-20261005T215810Z_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-e14-20261005T215810Z_raw.csv",
+        "sha256": "9bac3b24106393d7e84a33624ac9bcf9a4a6f86e6913456e6c8de3ea55ac3159"
+      },
+      "fit:e8-e14-20261005T215810Z_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-e14-20261005T215810Z_summary.json",
+        "sha256": "cd65042b8ede06a4866037634c689d6392f37e1e7421293285687cfd2a7837cb"
+      },
+      "fit:e8-lat-1024-20261006T055821Z_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-1024-20261006T055821Z_raw.csv",
+        "sha256": "e3693275da1636a21f2db32dd980b90ee7e65d5dfe596b3bff475a486d9de40f"
+      },
+      "fit:e8-lat-1024-20261006T055821Z_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-1024-20261006T055821Z_summary.json",
+        "sha256": "58e2642af9e33041b0e691cc1209eff169ab6590ed09cf6afc4c7385d3999a7e"
+      },
+      "fit:e8-lat-256-20261006T055821Z_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-256-20261006T055821Z_raw.csv",
+        "sha256": "348c0dcff52413af827562a925e906f3c85b025a32554f943d494d535560dd32"
+      },
+      "fit:e8-lat-256-20261006T055821Z_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-256-20261006T055821Z_summary.json",
+        "sha256": "fc8a8c0904d8f4b182e8f3952f4a82716823d264d32afcfb6e4969a2e0995093"
+      },
+      "fit:e8-lat-4096-20261006T055821Z_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-4096-20261006T055821Z_raw.csv",
+        "sha256": "1161d77fd0df975aaa478b28bf270a0844db22e1c073a741b37b54a33a3660a7"
+      },
+      "fit:e8-lat-4096-20261006T055821Z_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-4096-20261006T055821Z_summary.json",
+        "sha256": "07204f8d4d16a330c3d91814c892a996b0c0744aa6fbc492d123270ceaab779c"
+      },
+      "fit:e8-lat-small-20261006T055821Z_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-small-20261006T055821Z_raw.csv",
+        "sha256": "e53ce7e712f870441533a179462ecee9cfb1d39db4b581647a788a843f4e8c0f"
+      },
+      "fit:e8-lat-small-20261006T055821Z_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-lat-small-20261006T055821Z_summary.json",
+        "sha256": "cd9dd5bc4b40dddbea45265a73528c382793319fd63d794a2ccb62a53126093d"
+      },
+      "probe_challenge_invalid_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_challenge_invalid.csv",
+        "sha256": "1d8a2f976285b4c5f0b2cfb07d071907dd4e85279aa788b698c39ea99a381478"
+      },
+      "probe_context_init_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_context_init.csv",
+        "sha256": "1e0d57ece5872e8ff26275cb22df0988722dc70419c93c3398e407b85b313195"
+      },
+      "probe_effort_check_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_effort_check.csv",
+        "sha256": "47cde88f7b788a609d4da4d0ac16ce002b322fcbf8a006b877ccdc0f88f24bca"
+      },
+      "probe_latency_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_latency.csv",
+        "sha256": "bb9baada17bfc6ed8a5356d8d6815fb40c550bbbc5f7fc357754698b7224fba9"
+      },
+      "probe_record": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1.json",
+        "sha256": "125f1b89bdbeccb2f171020f085eda1a862f6adf559a196c126a1f4816c8b148"
+      },
+      "probe_report": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_probe_report.json",
+        "sha256": "16b329a8c4b41ad5dfd9d2efb9c10d83792a087fa587cbc26b64bff733bb8e1e"
+      },
+      "probe_samples_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_samples.csv",
+        "sha256": "ae69b1d2c9b4c718f470e0901167b56376a452248023e6d6fb53c863af00bc25"
+      },
+      "probe_verify_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_verify.csv",
+        "sha256": "11b5389f2ee3727c043f697fb2f589d4d764fc5c23e42a4bc4935aad7f9ce4d7"
+      },
+      "scouting_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-scout-20261005T215810Z_raw.csv",
+        "sha256": "b224f12849cdba86d8cdb508edaca042e98d903b4e41add91cf9454cc24d63e7"
+      },
+      "scouting_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-scout-20261005T215810Z_summary.json",
+        "sha256": "d99b03babda5414f628300d381e9bada9d10915d729a0cca64ff23bd34bd0979"
+      },
+      "validation_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-valid-20261005T215810Z_raw.csv",
+        "sha256": "e6b37332cc5ebe69578c6096e30b70a7231500ed2840342ca6cbab319c31c686"
+      },
+      "validation_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-valid-20261005T215810Z_summary.json",
+        "sha256": "7ada15703c1d22f1a187bb7b9969e733f6b6cfdc2ef941be3b08b389e6f012e2"
+      },
+      "vdf_reference": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/vdf-d1-localdev-20261005-1.json",
+        "sha256": "1b73f23f46217fb684c12caca040cfc7b96318063e73735f2af3abd133028187"
+      },
+      "vdf_reference_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-vdfref-20261005T215810Z_raw.csv",
+        "sha256": "a29d71f349275fccc81ce367e4ec8aaa7ab0561ecfaaeb1e9c56e97719837cbd"
+      },
+      "vdf_reference_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/e8-vdfref-20261005T215810Z_summary.json",
+        "sha256": "42c5e95832189569301dca6e170f176d9040949817ee7d8d0c1076f61641ee4f"
+      }
+    },
+    "samples": 30,
+    "solves_per_sample": 200,
+    "tool": "pow-equix-probe/1",
+    "unmeasured_rates": {},
+    "verify_calls": 1000,
+    "verify_samples": 30,
+    "wall_s": 819.284515430918
+  },
+  "raw_samples_path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-e8probe-20261005-1_samples.csv",
+  "raw_samples_sha256": "ae69b1d2c9b4c718f470e0901167b56376a452248023e6d6fb53c863af00bc25",
+  "schema": "pow-calibration/v1"
+}

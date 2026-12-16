@@ -1,0 +1,154 @@
+{
+  "schema": "seed-campaign-manifest",
+  "schema_version": 6,
+  "manifest_version": 10,
+  "campaign_id": "seed-comparison-vdf-hashcash-equix",
+  "description": "The pinned settings of the SEED comparison campaign (COMPARISON=1). vdf_seed_attack.py refuses to render a run whose effective value differs; validate_seed_run.py checks every run against this file. Changing a value is a campaign change: bump manifest_version; runs rendered under another version or sha256 no longer validate.",
+  "pinned": {
+    "comparison": {"value": 1, "run_manifest_key": "comparison", "scope": "all"},
+    "base_t": {"value": 5000, "run_manifest_key": "base_t", "scope": "all"},
+    "modulus_bits": {"value": 2048, "run_manifest_key": "modulus_bits", "scope": "all"},
+    "params_sha256": {"value": "96666d5cd0a23e9d5a84d8342c70737d215968680a0d1c0e4c16c2063d3694e7", "run_manifest_key": "params_sha256", "scope": "all"},
+    "pycryptodome_pin": {"value": "3.22.0", "run_manifest_key": "pycryptodome_pin", "scope": "all"},
+    "server_core": {"value": "0", "run_manifest_key": "server_core", "scope": "all"},
+    "shared_core": {"value": "1", "run_manifest_key": "shared_core", "scope": "all"},
+    "monitor_core": {"value": 1, "run_manifest_key": "monitor_core", "scope": "all"},
+    "monitor_interval_s": {"value": 1, "run_manifest_key": "monitor_interval_s", "scope": "all"},
+    "bgp_warmup_sec": {"value": 20, "run_manifest_key": "bgp_warmup_sec", "scope": "all"},
+    "scenario": {"value": "attack", "run_manifest_key": "scenario", "scope": "run"},
+    "selector_mode": {"value": "stateless", "run_manifest_key": "selector_mode", "scope": "run"},
+    "growth_model": {"value": "constant", "run_manifest_key": "growth_model", "scope": "run"},
+    "randomness": {"value": 0.0, "run_manifest_key": "randomness", "scope": "run"},
+    "max_conn": {"value": 1, "run_manifest_key": "max_conn", "scope": "defended"},
+    "defense": {"value": "on", "run_manifest_key": "defense", "scope": "defended"},
+    "max_conn_defense_off": {"value": 1000000000, "run_manifest_key": "max_conn", "scope": "defense_off"},
+    "defense_off": {"value": "off", "run_manifest_key": "defense", "scope": "defense_off"},
+    "window": {"value": 5, "run_manifest_key": "window", "scope": "run"},
+    "hold_time": {"value": 0, "run_manifest_key": "hold_time", "scope": "run"},
+    "decay_interval": {"value": 3600, "run_manifest_key": "decay_interval", "scope": "run"},
+    "epoch_duration": {"value": 5, "run_manifest_key": "epoch_duration", "scope": "run"},
+    "client_binding": {"value": "full-ip", "run_manifest_key": "client_binding", "scope": "run"},
+    "pending_ttl": {"value": 15, "run_manifest_key": "pending_ttl", "scope": "vdf"},
+    "metrics_interval": {"value": 5, "run_manifest_key": "metrics_interval", "scope": "run"},
+    "client_impl": {"value": "unified", "run_manifest_key": "client_impl", "scope": "run"},
+    "count_based": {"value": true, "run_manifest_key": "count_based", "scope": "run"},
+    "legit_count": {"value": 10, "run_manifest_key": "legit_count", "scope": "run"},
+    "legit_interval": {"value": 2.0, "run_manifest_key": "legit_interval", "scope": "run"},
+    "legit_jitter": {"value": 0.2, "run_manifest_key": "legit_jitter", "scope": "run"},
+    "attacker_count": {"value": 400, "run_manifest_key": "attacker_count", "scope": "run"},
+    "attacker_interval": {"value": 0.0, "run_manifest_key": "attacker_interval", "scope": "run"},
+    "attacker_abandon": {"value": false, "run_manifest_key": "attacker_abandon", "scope": "run"},
+    "solve_timeout": {"value": 180.0, "run_manifest_key": "solve_timeout", "scope": "run"},
+    "phase_b_delay": {"value": 0.0, "run_manifest_key": "phase_b_delay", "scope": "run"},
+    "idle_timeout_sec": {"value": 600, "run_manifest_key": "idle_timeout_sec", "scope": "run"},
+    "drain_timeout_sec": {"value": 10, "run_manifest_key": "drain_timeout_sec", "scope": "run"},
+    "shutdown_after": {"value": "driver", "run_manifest_key": "shutdown_after", "scope": "run"},
+    "window_a_sec": {"value": 10, "run_manifest_key": "window_a_sec", "scope": "run"},
+    "window_b_sec": {"value": 180, "run_manifest_key": "window_b_sec", "scope": "run"},
+    "window_c_sec": {"value": 10, "run_manifest_key": "window_c_sec", "scope": "run"}
+  },
+  "effective_t_policy": {
+    "rule": "every challenge is issued at exactly base_t: VDF T == base_t and PoW work_param W == base_t on every challenged client row and on every verdict row that carries the value",
+    "vdf_t": 5000,
+    "pow_work_param": 5000
+  },
+  "arms": {
+    "vdf": {
+      "calibration_id": null,
+      "reference_id": "vdf-d1-localdev-20261005-1",
+      "reference_path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/vdf-d1-localdev-20261005-1.json",
+      "reference_sha256": "1b73f23f46217fb684c12caca040cfc7b96318063e73735f2af3abd133028187"
+    },
+    "hashcash": {
+      "calibration_id": "hashcash-localdev-20261006-1",
+      "record_path": "docs/POW/hashcash/calibration-2026-10/hashcash-localdev-20261006-1.json",
+      "record_sha256": "aa3f4eeb3d95b9de6c944eae31d9b847fdf44cb68986d5d788112ad5bffb561e",
+      "frozen_md": "docs/POW/hashcash/calibration-2026-10/FROZEN.md",
+      "intended_expected_hashes": 49588
+    },
+    "equix": {
+      "calibration_id": "equix-localdev-20261006-1",
+      "record_path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-localdev-20261006-1.json",
+      "record_sha256": "45d41ba823f00e736b2a5c41c602a477737264369d53b22a0cfebd928ace7acc",
+      "frozen_md": "docs/POW/equix/calibration-2026-10/FROZEN.md",
+      "effort": 13,
+      "hashx_mode": "compiled",
+      "libequix_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+    }
+  },
+  "calibration_selection_policy": "a PoW arm loads only the record named under arms.<arm>: its calibration_id is the latest 'frozen' row of frozen_md, with the same record path and sha256. F-02: arms is the only source of record identity (the render, the driver, the calibration check and the validator read it; no record id is written in the code); arms.vdf names the VDF reference (the recalibration anchor's vdf_reference). A run is bound (calibration_binding.py) to a passing calibration check of the same host (salted hostname hash, host_fingerprint), commit (git_head, clean tree), topology and campaign manifest, whose records and reference were made on that host and topology. Changing records for a host is a new manifest version naming them.",
+  "workers": {
+    "attacker_k_allowed": [1, 2, 4],
+    "vdf": {"attacker_processes": "k", "attacker_solver_workers": 1},
+    "pow": {"attacker_processes": 1, "attacker_solver_workers": "k"},
+    "legit_processes": 1,
+    "legit_solver_workers": 1
+  },
+  "worker_policy": {
+    "solver_lifecycle": "persistent",
+    "observed_affinity_required": true
+  },
+  "hosts": {
+    "server": {"name": "vdf-server", "asn": 150, "ip": "10.150.0.100"},
+    "legit": [{"name": "legit-1", "asn": 151, "ip": "10.151.0.101"}],
+    "attacker": [{"name": "attacker-1", "asn": 152, "ip": "10.152.0.101"}]
+  },
+  "cpu_map": {
+    "server": "0",
+    "infra": "1",
+    "monitor": "1",
+    "driver": null,
+    "legit": {"legit-1": "1"},
+    "attacker": {"attacker-1": {"1": "2", "2": "2-3", "4": "2-5"}},
+    "allowed_overlaps": [["legit-1", "infra"], ["legit-1", "monitor"], ["infra", "monitor"]]
+  },
+  "cpu_map_policy": "OD-1 (schema_version 6): hosts names every host of the topology, one SEED host and one source IP each (the server keys its rate limit and its tokens on the source IP): vdf-server, then legit-1..L and attacker-1..A in order; an IP lies in its AS's first network 10.<asn>.0.0/24 at host 100..199 and is unique, and no client is in the server's AS. cpu_map gives every role its cpus: server, infra (the routers and the IX route server), monitor (the host-side sampler, one cpu), driver (run_comparison.sh and its host tools; null: not pinned), every legit host, and every attacker host for every k of workers.attacker_k_allowed (exactly k cpus). Roles share no cpu at any k except the pairs of allowed_overlaps, which never name the server. The pinned server_core, shared_core and monitor_core are this map's server, infra and monitor. manifest_version 10 is manifest_version 9's D-2 layout: server 0; legit-1, the routers, the IX and the monitor 1; attacker 2..1+k.",
+  "cpu_topology_policy": {
+    "policy": "distinct-physical-cores",
+    "allow_smt_siblings": false,
+    "require_single_numa_node": true
+  },
+  "memory_attribution_policy": {
+    "metric": "anon_bytes",
+    "baseline_margin_s": 1.0,
+    "min_baseline_samples": 5,
+    "max_baseline_spread_bytes": 65536,
+    "window_end_grace_s": 1.0,
+    "max_clock_step_s": 0.05
+  },
+  "memory_attribution_rule": "F-20: the server container's anon_bytes (no page cache, no kernel memory) above the baseline is reported as load-window growth, max(anon in the load window) - baseline; the load window holds the legitimate clients' load as well as the attack's, so it is never attributed to the attack alone (P-B18, owner round 2). Baseline: median_low of the samples at or before (first connection - baseline_margin_s), at least min_baseline_samples, spread (max - min) at most max_baseline_spread_bytes (64 KiB = a quarter of a 256 KiB minimum effect of interest; chosen from that effect, not from the pilots, whose spread was <= 8 KiB). Load window: first connection (server_logs/connections_start.csv) to the last connection end (server_logs/connections_end_sorted.csv) + window_end_grace_s, inclusive. The wall clock of the samples must not step against their monotonic clock by more than max_clock_step_s. memory.current and memory.peak stay reported as diagnostics with their old meaning.",
+  "seed_policy": {
+    "legit_seed": "seed_base * run_idx + legit_offset",
+    "attacker_seed": "seed_base * run_idx + attacker_offset + w, w = 1 .. attacker processes",
+    "seed_base": 10000,
+    "legit_offset": 1,
+    "attacker_offset": 2000
+  },
+  "profiles": {
+    "campaign": {"campaign_eligible": true, "repetitions_per_cell": 5, "attacker_k_allowed": [1, 2, 4], "virtualized_host_policy": "refuse"},
+    "smoke": {"campaign_eligible": false, "repetitions_per_cell": 1, "attacker_k_allowed": [4], "virtualized_host_policy": "refuse"}
+  },
+  "defense_policy": "D-A3: a comparison run is defended (DEFENSE=on, the default; scope defended: max_conn 1) or, on the VDF arm only, defense-off (DEFENSE=off; scope defense_off: max_conn 1000000000, far above the 400 x k requests one attacker source sends, so no request is ever challenged). Every other pinned value, the profiles and the seeds are the same. A defense-off run lives in experiments/results/<EXPERIMENT>/stateless-defense-off/<stamp>_r<idx>/ and is indexed as arm vdf-defense-off (runs_index seed-comparison-runs/2). It is VALID only when the server issued exactly zero challenges (server counters, client rows, verdict rows and the connection stream all show none) and at least one attacker request was granted. The Reduction Factor (reduction_factor.py) divides the attacker's measured successful throughput in a VALID defense-off run by the one in a VALID defended run of the same k, campaign manifest, profile and pinned timeline; no request count is hard-coded.",
+  "profile_policy": "a run is rendered under one profile (CAMPAIGN_PROFILE, default campaign; recorded as campaign_profile) and validated against one profile (validate_seed_run.py --profile, default campaign). A profile changes only which runs belong to it: run_idx must be 1 .. repetitions_per_cell and attacker_k one of attacker_k_allowed; every pinned value is the same for every profile. Only a VALID run of an eligible profile (campaign_eligible true) on a host that is not virtualized is campaign data. virtualized_host_policy refuse: a host whose CPU reports a hypervisor, or whose hypervisor flag is unknown, is refused before anything starts unless ALLOW_VIRTUALIZED_HOST=1, which is recorded (virtualized_host_opt_in) and makes the run ineligible.",
+  "free_run_fields": ["experiment", "run_idx", "run_stamp", "run_dir", "run_id", "attacker_k", "arm"],
+  "owner_decisions": [
+    "D-A1 (owner, 2026-10-09, verbatim): 'Keep the pinned campaign values: 10 legit requests at 2.0 s, 400 attacker requests at 0.0 s. Add a separate SMOKE profile in the manifest: identical to the campaign in every scientific value except the repetition count (k=4 per arm), and marked campaign_eligible: false. Smoke runs must validate against the smoke profile and must never be accepted as campaign data. Do NOT add a 100-attacker variant.' The smoke profile's k and repetition values are the reading P-B1.",
+    "D-A2 (owner, 2026-10-09, verbatim): 'Campaign repetition count = 5 per arm. Pin it.' Pinned as profiles.campaign.repetitions_per_cell = 5 (run_idx 1 .. 5 per arm and k).",
+    "D-A3 (owner, 2026-10-09, verbatim excerpt): 'The campaign must include a measured baseline for the Reduction Factor ... If it does not exist, or would require touching src/vdf/, src/vdf_selector/, or the PoW search code: do NOT build it. Mark it BLOCKED ... Never compute or hardcode a Reduction Factor baseline value.' Owner round 2 (2026-10-09, verbatim): 'Implement the smallest change you described in logs/C2/001 (b): A comparison-only DEFENSE=off switch on the VDF arm that sets --max-conn far above 400 x k. It is recorded and pinned in the manifest, with its own scope/profile and its own run-dir label, plus a runs_index arm label. Validator: in a baseline run, liveness means attacker grants > 0, AND the run is VOID unless the server issued exactly zero challenges. This proves the defense never engaged. Reduction Factor: implement it from measured values on both sides: RF = attacker successful throughput (grants/s) in the baseline arm divided by attacker successful throughput in the defended arm, at the same k and the same run duration. No hard-coded request counts. Test it on synthetic run data. Report no RF value: every current run is VOID. Only experiments/seed/* and tests may change.' Implemented as defense_policy (scopes defended / defense_off).",
+    "D-A4 (owner, 2026-10-09, verbatim): 'RUN_LABEL refused in comparison mode. Accepted as is.' Label a batch with EXPERIMENT.",
+    "D-A5 (owner, 2026-10-09, verbatim): 'Keep: distinct physical core per role, no shared hyperthreads, single NUMA node. Change the WSL/VM rule: add a manifest field virtualized_host_policy with value refuse for the campaign and smoke profiles. Running on a virtualized host is allowed only with an explicit opt-in flag that is recorded in run metadata and makes the run campaign_eligible: false in the validator. This laptop (WSL2) must still be able to run tests and local dry-runs under that opt-in.' The opt-in flag is ALLOW_VIRTUALIZED_HOST=1 (recorded as virtualized_host_opt_in).",
+    "OD-1 (owner, 2026-10-14, answer to 'The plan is complete. The next step is commit C1: campaign manifest schema 6 plus its readers, with manifest v10 carrying exactly v9's values (OD-1). How should I proceed?'): 'Implement C1 (Recommended)'. Schema 6 states the hosts and the per-host cpu_map (docs/plan_multihost.md 9.2 and 17, C1); manifest_version 10 keeps every value of manifest_version 9."
+  ],
+  "provisional_decisions": [
+    "P-B1 (Part B, needs owner review): the smoke profile allows only attacker_k=4 and one repetition (run_idx 1): 'k' read as the attacker core count, as in the Part B brief's 'the first k=4 smoke run per arm on the server (O-7)'. Other readings (4 repetitions per arm at every k; 4 repetitions per arm at k=4 only) would change only profiles.smoke and need a new manifest_version.",
+    "P-B2 (Part B, needs owner review): a host whose hypervisor flag is unknown (no cpuinfo flags line) counts as virtualized: it cannot be shown to be bare metal.",
+    "P-B5 (Part B, needs owner review): validating an opted-in virtualized run as the campaign profile gives VOID CAMPAIGN_INELIGIBLE (not only campaign_eligible false); a development dry-run on a virtualized host is VALID only under CAMPAIGN_PROFILE=smoke. run_idx and attacker_k remain free_run_fields in the sense that no pinned value names them, but every profile bounds them (run_idx 1 .. repetitions_per_cell, attacker_k in attacker_k_allowed). Seeds follow seed_policy from run_idx, so repetition r uses the same seeds in every cell.",
+    "P-B11 (Part B, changed by the owner 2026-10-09, round 2): a calibration check binds a run on the check's CPU topology, campaign manifest, records and reference, virtualized-host opt-in, host fingerprint and commit (F-02), and on the host kernel release (uname -r, proc/sys/kernel/osrelease) and CPU microcode revision (proc/cpuinfo microcode), both recorded by the topology check (cpu_topology.py) of the check and of the run; a check or a run that does not record them does not bind (CALIBRATION_KERNEL_UNKNOWN, CALIBRATION_MICROCODE_UNKNOWN; a different value is CALIBRATION_KERNEL_MISMATCH, CALIBRATION_MICROCODE_MISMATCH). The check's attacker k, profile and time are not compared.",
+    "P-B13 (Part B, F-02, needs owner review): the host identity is the pow_pilot salted hostname hash (sha256 of 'pow-environment/v1|' + hostname); a record, its calibration check and the run must name the same host and the check the run's commit on a clean tree. A record or reference without a host fingerprint is refused (the frozen laptop records name none in measurement, so they cannot bind).",
+    "P-B17 (Part B, F-20, needs owner review): the memory attribution policy values (margin 1 s, at least 5 baseline samples, 64 KiB spread, 1 s grace, 50 ms clock step) and the metric anon_bytes (kernel memory such as sockets and slab is not attributed; adding it needs new monitor columns).",
+    "P-B19 (Part B, D-A3, needs owner review): 'the same run duration' of the Reduction Factor is read as the same pinned timeline (window_a_sec, window_b_sec, window_c_sec, bgp_warmup_sec, count_based, legit and attacker counts and intervals, solve_timeout: one campaign manifest, so every pinned value is equal); a count-based defense-off run grants its requests much faster than a defended run solves them, so the measured spans cannot be equal. Each run's own measured attacker span (last attacker request end - first attacker request start, wall clock) is its throughput denominator.",
+    "P-B20 (Part B, D-A3, needs owner review): defense-off max_conn is 1000000000; the loader requires a defense-off max_conn above 1000 x attacker_count x the largest allowed k ('far above 400 x k').",
+    "P-B21 (Part B, D-A3, needs owner review): a defense-off run keeps the legit liveness condition (at least one legit request completed) besides the owner's attacker-grant condition; successful attacker requests are completed_granted plus completed_redeemed on both sides (a defended run's in-window grants are real service).",
+    "P-B22 (Part B, D-A3, needs owner review): zero challenges is proven from four sources, all required: the server's metrics counters (phase_a_challenge_required, phase_a_challenge_issued, phase_a_issue_send_failures, phase_a_issue_ambiguous_delivery, phase_a_capacity_rejections, phase_b_attempts all 0 in every row; final phase_a_unchallenged_grants == phase_a_attempts == client rows), every client row granted without a challenge handle, an empty published verdict file, and every connection-end row 'Access Granted' with Challenge_T 0. A challenge in any source is VOID (DEFENSE_ENGAGED); a missing, unreadable or malformed source, counters that do not cover every request, a request that was not granted or a connection that did not end 'Access Granted' is VOID (DEFENSE_OFF_UNPROVEN)."
+  ]
+}

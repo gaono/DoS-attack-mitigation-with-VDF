@@ -1,0 +1,76 @@
+{
+  "base_t": 5000,
+  "c_vdf_estimator": "mean(vdf_eval_s) / T over the measured, verified rows",
+  "c_vdf_s_per_squaring": "0.0000096022302184",
+  "created_utc": "2026-10-05T22:00:02Z",
+  "policy": "owner decision D1 (generic OPEN DECISION 25.1): equal time; the target is the MEAN client VDF evaluation time at T = 5000 (the sequential evaluation only: no proof generation, network or server verification), measured on one pinned core of this host; c_vdf_s_per_squaring = target / T",
+  "reference_id": "vdf-d1-localdev-20261005-1",
+  "schema_family": "pow-equix-vdf-reference",
+  "schema_version": 1,
+  "source": {
+    "git_commit": "e64259b896dc3aaf25dc3fd1e59766d1dfd10ec8",
+    "git_dirty": false,
+    "loadavg": {
+      "end": [
+        0.8564453125,
+        0.56640625,
+        0.396484375
+      ],
+      "start": [
+        0.24609375,
+        0.408203125,
+        0.33251953125
+      ]
+    },
+    "pinned_core": 5,
+    "raw_csv": {
+      "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/vdf-reference/e8-vdfref-20261005T215810Z_raw.csv",
+      "sha256": "a29d71f349275fccc81ce367e4ec8aaa7ab0561ecfaaeb1e9c56e97719837cbd"
+    },
+    "run_id": "e8-vdfref-20261005T215810Z",
+    "sampling": {
+      "distinct_inputs": {
+        "vdf:5000": {
+          "distinct": 520,
+          "rows": 520
+        }
+      },
+      "equix_challenge_id": "secrets.token_bytes(16) per sample",
+      "equix_n_per_effort": 0,
+      "fresh_inputs": true,
+      "measured_rows": 500,
+      "statistics_over": "measured rows that passed verification",
+      "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+      "vdf_n": 500,
+      "warmup_per_point": 20,
+      "warmup_rows": 20
+    },
+    "summary": {
+      "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/vdf-reference/e8-vdfref-20261005T215810Z_summary.json",
+      "sha256": "42c5e95832189569301dca6e170f176d9040949817ee7d8d0c1076f61641ee4f"
+    },
+    "timed_regions": {
+      "clock": "time.perf_counter (monotonic)",
+      "equix_value_s": "EquixBackend.solve(ctx, work, workers=1), from the built challenge to the returned solution; the verification is outside it",
+      "vdf_eval_s": "evaluate_vdf(N, x, T) only; deriving x, the proof and the verification are outside it"
+    },
+    "vdf_params_sha256": "96666d5cd0a23e9d5a84d8342c70737d215968680a0d1c0e4c16c2063d3694e7"
+  },
+  "statistics": {
+    "ci95_mean": [
+      0.0479383056813004,
+      0.0480839965026996
+    ],
+    "max": 0.053608221,
+    "mean": 0.048011151092,
+    "median": 0.047922247,
+    "min": 0.046411141,
+    "n": 500,
+    "p10": 0.04728964,
+    "p90": 0.048590997,
+    "p99": 0.051664991,
+    "sem": 3.7076561807310744e-05,
+    "stddev": 0.0008290571257311929
+  },
+  "target_mean_s": 0.048011151092
+}

@@ -1,0 +1,284 @@
+services:
+    ad739b7b201eccafa592110d2bf214a7:
+        build:
+            context: .
+            dockerfile: dummies/ad739b7b201eccafa592110d2bf214a7
+        image: ad739b7b201eccafa592110d2bf214a7
+
+    072d7840db6a44d06e5c5fd4d7ea8a7d:
+        build:
+            context: .
+            dockerfile: dummies/072d7840db6a44d06e5c5fd4d7ea8a7d
+        image: 072d7840db6a44d06e5c5fd4d7ea8a7d
+
+
+    hnode_150_vdf-server:
+        build: ./hnode_150_vdf-server
+        container_name: as150h-vdf-server-10.150.0.100
+        depends_on:
+            - ad739b7b201eccafa592110d2bf214a7
+        cap_add:
+            - ALL
+
+        privileged: true
+        networks:
+            net_150_net0:
+                ipv4_address: 10.150.0.100
+
+        volumes:
+        - type: bind
+          source: /srv/checkout/DoS-VDF
+          target: /vdf
+          read_only: false
+        
+        labels:
+            org.seedsecuritylabs.seedemu.meta.asn: "150"
+            org.seedsecuritylabs.seedemu.meta.nodename: "vdf-server"
+            org.seedsecuritylabs.seedemu.meta.role: "Host"
+            org.seedsecuritylabs.seedemu.meta.net.0.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.net.0.address: "10.150.0.100/24"
+
+        environment:
+            - CONTAINER_NAME=as150h-vdf-server-10.150.0.100
+            
+    brdnode_150_router0:
+        build: ./brdnode_150_router0
+        container_name: as150brd-router0-10.150.0.254
+        depends_on:
+            - 072d7840db6a44d06e5c5fd4d7ea8a7d
+        cap_add:
+            - ALL
+
+        privileged: true
+        networks:
+            net_150_net0:
+                ipv4_address: 10.150.0.254
+
+            net_ix_ix100:
+                ipv4_address: 10.100.0.150
+
+
+        labels:
+            org.seedsecuritylabs.seedemu.meta.asn: "150"
+            org.seedsecuritylabs.seedemu.meta.nodename: "router0"
+            org.seedsecuritylabs.seedemu.meta.role: "BorderRouter"
+            org.seedsecuritylabs.seedemu.meta.seedemu_routing_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.seedemu_bgp_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.loopback_addr: "10.0.0.1"
+            org.seedsecuritylabs.seedemu.meta.net.0.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.net.0.address: "10.150.0.254/24"
+            org.seedsecuritylabs.seedemu.meta.net.1.name: "ix100"
+            org.seedsecuritylabs.seedemu.meta.net.1.address: "10.100.0.150/24"
+
+        environment:
+            - CONTAINER_NAME=as150brd-router0-10.150.0.254
+            
+    hnode_151_legit-1:
+        build: ./hnode_151_legit-1
+        container_name: as151h-legit-1-10.151.0.101
+        depends_on:
+            - ad739b7b201eccafa592110d2bf214a7
+        cap_add:
+            - ALL
+
+        privileged: true
+        networks:
+            net_151_net0:
+                ipv4_address: 10.151.0.101
+
+        volumes:
+        - type: bind
+          source: /srv/checkout/DoS-VDF
+          target: /vdf
+          read_only: false
+        - type: bind
+          source: /dev/null
+          target: /vdf/data/master.key
+          read_only: true
+        
+        labels:
+            org.seedsecuritylabs.seedemu.meta.asn: "151"
+            org.seedsecuritylabs.seedemu.meta.nodename: "legit-1"
+            org.seedsecuritylabs.seedemu.meta.role: "Host"
+            org.seedsecuritylabs.seedemu.meta.net.0.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.net.0.address: "10.151.0.101/24"
+
+        environment:
+            - CONTAINER_NAME=as151h-legit-1-10.151.0.101
+            
+    brdnode_151_router0:
+        build: ./brdnode_151_router0
+        container_name: as151brd-router0-10.151.0.254
+        depends_on:
+            - 072d7840db6a44d06e5c5fd4d7ea8a7d
+        cap_add:
+            - ALL
+
+        privileged: true
+        networks:
+            net_151_net0:
+                ipv4_address: 10.151.0.254
+
+            net_ix_ix100:
+                ipv4_address: 10.100.0.151
+
+
+        labels:
+            org.seedsecuritylabs.seedemu.meta.asn: "151"
+            org.seedsecuritylabs.seedemu.meta.nodename: "router0"
+            org.seedsecuritylabs.seedemu.meta.role: "BorderRouter"
+            org.seedsecuritylabs.seedemu.meta.seedemu_routing_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.seedemu_bgp_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.loopback_addr: "10.0.0.2"
+            org.seedsecuritylabs.seedemu.meta.net.0.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.net.0.address: "10.151.0.254/24"
+            org.seedsecuritylabs.seedemu.meta.net.1.name: "ix100"
+            org.seedsecuritylabs.seedemu.meta.net.1.address: "10.100.0.151/24"
+
+        environment:
+            - CONTAINER_NAME=as151brd-router0-10.151.0.254
+            
+    hnode_152_attacker-1:
+        build: ./hnode_152_attacker-1
+        container_name: as152h-attacker-1-10.152.0.101
+        depends_on:
+            - ad739b7b201eccafa592110d2bf214a7
+        cap_add:
+            - ALL
+
+        privileged: true
+        networks:
+            net_152_net0:
+                ipv4_address: 10.152.0.101
+
+        volumes:
+        - type: bind
+          source: /srv/checkout/DoS-VDF
+          target: /vdf
+          read_only: false
+        - type: bind
+          source: /dev/null
+          target: /vdf/data/master.key
+          read_only: true
+        
+        labels:
+            org.seedsecuritylabs.seedemu.meta.asn: "152"
+            org.seedsecuritylabs.seedemu.meta.nodename: "attacker-1"
+            org.seedsecuritylabs.seedemu.meta.role: "Host"
+            org.seedsecuritylabs.seedemu.meta.net.0.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.net.0.address: "10.152.0.101/24"
+
+        environment:
+            - CONTAINER_NAME=as152h-attacker-1-10.152.0.101
+            
+    brdnode_152_router0:
+        build: ./brdnode_152_router0
+        container_name: as152brd-router0-10.152.0.254
+        depends_on:
+            - 072d7840db6a44d06e5c5fd4d7ea8a7d
+        cap_add:
+            - ALL
+
+        privileged: true
+        networks:
+            net_152_net0:
+                ipv4_address: 10.152.0.254
+
+            net_ix_ix100:
+                ipv4_address: 10.100.0.152
+
+
+        labels:
+            org.seedsecuritylabs.seedemu.meta.asn: "152"
+            org.seedsecuritylabs.seedemu.meta.nodename: "router0"
+            org.seedsecuritylabs.seedemu.meta.role: "BorderRouter"
+            org.seedsecuritylabs.seedemu.meta.seedemu_routing_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.seedemu_bgp_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.loopback_addr: "10.0.0.3"
+            org.seedsecuritylabs.seedemu.meta.net.0.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.net.0.address: "10.152.0.254/24"
+            org.seedsecuritylabs.seedemu.meta.net.1.name: "ix100"
+            org.seedsecuritylabs.seedemu.meta.net.1.address: "10.100.0.152/24"
+
+        environment:
+            - CONTAINER_NAME=as152brd-router0-10.152.0.254
+            
+    rs_ix_ix100:
+        build: ./rs_ix_ix100
+        container_name: as100brd-ix100-10.100.0.100
+        depends_on:
+            - 072d7840db6a44d06e5c5fd4d7ea8a7d
+        cap_add:
+            - ALL
+
+        privileged: true
+        networks:
+            net_ix_ix100:
+                ipv4_address: 10.100.0.100
+
+
+        labels:
+            org.seedsecuritylabs.seedemu.meta.asn: "100"
+            org.seedsecuritylabs.seedemu.meta.nodename: "ix100"
+            org.seedsecuritylabs.seedemu.meta.role: "Route Server"
+            org.seedsecuritylabs.seedemu.meta.seedemu_routing_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.seedemu_bgp_backend: "bird"
+            org.seedsecuritylabs.seedemu.meta.net.0.name: "ix100"
+            org.seedsecuritylabs.seedemu.meta.net.0.address: "10.100.0.100/24"
+
+        environment:
+            - CONTAINER_NAME=as100brd-ix100-10.100.0.100
+            
+
+networks:
+    net_150_net0:
+        driver_opts:
+            com.docker.network.driver.mtu: 1500
+        ipam:
+            config:
+                - subnet: 10.150.0.0/24
+        labels:
+            org.seedsecuritylabs.seedemu.meta.type: "local"
+            org.seedsecuritylabs.seedemu.meta.scope: "150"
+            org.seedsecuritylabs.seedemu.meta.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.prefix: "10.150.0.0/24"
+
+    net_151_net0:
+        driver_opts:
+            com.docker.network.driver.mtu: 1500
+        ipam:
+            config:
+                - subnet: 10.151.0.0/24
+        labels:
+            org.seedsecuritylabs.seedemu.meta.type: "local"
+            org.seedsecuritylabs.seedemu.meta.scope: "151"
+            org.seedsecuritylabs.seedemu.meta.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.prefix: "10.151.0.0/24"
+
+    net_152_net0:
+        driver_opts:
+            com.docker.network.driver.mtu: 1500
+        ipam:
+            config:
+                - subnet: 10.152.0.0/24
+        labels:
+            org.seedsecuritylabs.seedemu.meta.type: "local"
+            org.seedsecuritylabs.seedemu.meta.scope: "152"
+            org.seedsecuritylabs.seedemu.meta.name: "net0"
+            org.seedsecuritylabs.seedemu.meta.prefix: "10.152.0.0/24"
+
+    net_ix_ix100:
+        driver_opts:
+            com.docker.network.driver.mtu: 1500
+        ipam:
+            config:
+                - subnet: 10.100.0.0/24
+        labels:
+            org.seedsecuritylabs.seedemu.meta.type: "global"
+            org.seedsecuritylabs.seedemu.meta.scope: "ix"
+            org.seedsecuritylabs.seedemu.meta.name: "ix100"
+            org.seedsecuritylabs.seedemu.meta.prefix: "10.100.0.0/24"
+
+
+
+

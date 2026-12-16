@@ -1,0 +1,38 @@
+{
+ "schema": "cores-vs-time-cells",
+ "schema_version": 1,
+ "description": "C1 (W6): the cores-vs-time grid that cores_vs_time.py runs. Sources: the C1 contract; PLAN W6 and D10; the owner's decision of 2026-10-27, which replaces override 8 (one gmpy2.powmod is the default c_ref candidate; VDF n = 5 at L1-L3 with k in {1, max k}; PoW rate windows at L1-L3 with real solves at L1 only); PLAN W4 and B1's gate for the L2 equal-time point (VDF n = 20, PoW rate estimator n = 30, the same core); the owner's decision of 2026-11-10: Equi-X is the only PoW arm (Hashcash dropped from calibration and the campaign).",
+ "seed": 42,
+ "k_grid": [1, 2, 4, 8, 16],
+ "levels": ["L0", "L1", "L2", "L3"],
+ "c_ref_candidates": ["gmpy2-powmod"],
+ "c_client_evaluator": "library",
+ "t_series": {
+  "evaluators": ["library", "gmpy2-loop", "gmpy2-powmod"],
+  "t_values": [5000, 50000, 200000, 500000],
+  "n": 20,
+  "warmup": 1
+ },
+ "vdf": {
+  "L0": {"evaluators": ["library", "gmpy2-loop", "gmpy2-powmod"], "k": [1, 2, 4, 8, 16], "n": 20, "warmup": 1},
+  "high": {"evaluators": ["library", "gmpy2-powmod"], "k": [1, 16], "n": 5, "warmup": 0}
+ },
+ "equal_time": {"level": "L2", "evaluator": "library", "n": 20, "warmup": 0, "pow_k": 1},
+ "pow": {
+  "arms": ["equix"],
+  "L0": {"k": [1, 2, 4, 8, 16], "n": 1500, "warmup": 10},
+  "rate": {"levels": ["L1", "L2", "L3"], "k": [1, 2, 4, 8, 16], "window_s": 2, "windows": 30, "warmup": 1, "min_total_s": 30},
+  "validation": {"levels": ["L1"], "k": [1, 4, 16], "n": 30, "warmup": 0, "deadline_factor": 20}
+ },
+ "time_estimate": {
+  "basis": "cores_vs_time.estimate_seconds over this grid, with the laptop's per-squaring times (B-522: laptop estimate, cpu 3, T = 1,000,000) and the levels they give. The PoW at k = 1 takes the client's eval time at W = T (D-1), and a rate window its full length. The fixed costs are cores_vs_time.py's PROOF_FIXED_S, VERIFY_S, TOOL_START_S, POW_L0_S and POW_HIGH_EFFICIENCY.",
+  "inputs": {
+   "c_s_per_squaring": {"library": 9.6064e-06, "gmpy2-loop": 3.6576e-06, "gmpy2-powmod": 9.581e-07},
+   "levels": {"L0": 10000, "L1": 5218662, "L2": 10437324, "L3": 20874648}
+  },
+  "stages_s": {"t-series": 422.9, "vdf-L0": 72.7, "pow-L0": 163.6, "vdf-high": 7722.1, "pow-rate": 930.0, "equal-time": 4011.9, "pow-validation": 1988.5, "tool-starts": 50.0},
+  "total_s": 15361.6,
+  "total_h": 4.27,
+  "target_h": 10
+ }
+}

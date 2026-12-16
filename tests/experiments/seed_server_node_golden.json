@@ -1,0 +1,41 @@
+{
+ "vdf": {
+  "shared_folders": [
+   [
+    "/vdf",
+    "<ROOT>",
+    {}
+   ]
+  ],
+  "start_commands": [
+   "mkdir -p /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/nodes && cd /vdf && python3 /vdf/experiments/seed/tools/node_info.py vdf-server > /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/nodes/vdf-server.json 2> /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/nodes/vdf-server.err",
+   "( cd /vdf || exit 97; PYTHONPATH=/vdf VDF_PARAMS_FILE=/vdf/data/vdf_params.txt python3 -u -m src.dos.detection_server --host 0.0.0.0 --port 65432 --growth-model constant --max-conn 1 --window 5 --randomness 0.0 --hold-time 0 --decay-interval 3600 --selector-mode stateless --master-key-file /vdf/data/master.key --epoch-duration 5 --client-binding-strategy full-ip --pending-ttl 15 --base-t 5000 --protocol-mode split --record-lists off --metrics-csv-path /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/metrics.csv --verdicts-jsonl-path /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/phase_b_verdicts.jsonl --metrics-interval 5 --idle-timeout 600 --drain-timeout 10 --strict-exit --logs-dir /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/server_logs --run-id 20261006T170000Z_r1 --verdict-evidence run-local > /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/server.log 2>&1 & SP=$!; echo $SP > /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/ctrl/server.pid; grep Cpus_allowed_list /proc/$SP/status > /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/ctrl/server.affinity 2>&1; read _ < /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/ctrl/server.stop; kill -TERM $SP 2>/dev/null; wait $SP; echo $? > /vdf/experiments/results/exp-pc/seed-comparison/stateless/20261006T170000Z_r1/ctrl/server.exit )"
+  ]
+ },
+ "hashcash": {
+  "shared_folders": [
+   [
+    "/vdf",
+    "<ROOT>",
+    {}
+   ]
+  ],
+  "start_commands": [
+   "mkdir -p /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/nodes && cd /vdf && python3 /vdf/experiments/seed/tools/node_info.py vdf-server > /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/nodes/vdf-server.json 2> /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/nodes/vdf-server.err",
+   "( cd /vdf || exit 97; PYTHONPATH=/vdf python3 -u -m src.pow.server --backend hashcash --calibration-file /vdf/docs/POW/hashcash/calibration-2026-10/hashcash-localdev-20261006-1.json --host 0.0.0.0 --port 65432 --growth-model constant --max-conn 1 --window 5 --randomness 0.0 --hold-time 0 --decay-interval 3600 --master-key-file /vdf/data/master.key --epoch-duration 5 --client-binding-strategy full-ip --base-t 5000 --record-lists off --metrics-csv-path /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/metrics.csv --verdicts-jsonl-path /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/phase_b_verdicts.jsonl --metrics-interval 5 --idle-timeout 600 --drain-timeout 10 --strict-exit --logs-dir /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/server_logs --run-id 20261006T170000Z_r1 --pow-selector-metrics-path /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/pow_selector_metrics.json > /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/server.log 2>&1 & SP=$!; echo $SP > /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.pid; grep Cpus_allowed_list /proc/$SP/status > /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.affinity 2>&1; read _ < /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.stop; kill -TERM $SP 2>/dev/null; wait $SP; echo $? > /vdf/experiments/results/pow-hashcash/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.exit )"
+  ]
+ },
+ "equix": {
+  "shared_folders": [
+   [
+    "/vdf",
+    "<ROOT>",
+    {}
+   ]
+  ],
+  "start_commands": [
+   "mkdir -p /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/nodes && cd /vdf && python3 /vdf/experiments/seed/tools/node_info.py vdf-server > /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/nodes/vdf-server.json 2> /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/nodes/vdf-server.err",
+   "( cd /vdf || exit 97; PYTHONPATH=/vdf python3 -u -m src.pow.server --backend equix --calibration-file /vdf/docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-localdev-20261006-1.json --backend-option hashx_mode=compiled --host 0.0.0.0 --port 65432 --growth-model constant --max-conn 1 --window 5 --randomness 0.0 --hold-time 0 --decay-interval 3600 --master-key-file /vdf/data/master.key --epoch-duration 5 --client-binding-strategy full-ip --base-t 5000 --record-lists off --metrics-csv-path /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/metrics.csv --verdicts-jsonl-path /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/phase_b_verdicts.jsonl --metrics-interval 5 --idle-timeout 600 --drain-timeout 10 --strict-exit --logs-dir /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/server_logs --run-id 20261006T170000Z_r1 --pow-selector-metrics-path /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/pow_selector_metrics.json > /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/server.log 2>&1 & SP=$!; echo $SP > /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.pid; grep Cpus_allowed_list /proc/$SP/status > /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.affinity 2>&1; read _ < /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.stop; kill -TERM $SP 2>/dev/null; wait $SP; echo $? > /vdf/experiments/results/pow-equix/seed-comparison/seed-comparison/20261006T170000Z_r1/ctrl/server.exit )"
+  ]
+ }
+}

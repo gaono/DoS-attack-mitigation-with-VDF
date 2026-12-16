@@ -1,0 +1,2064 @@
+{
+  "schema": "seed-campaign-manifest",
+  "schema_version": 7,
+  "manifest_version": 13,
+  "campaign_id": "seed-comparison-vdf-hashcash-equix",
+  "description": "Campaign manifest v13 DRAFT (schema 7; campaign fixes stage 1, F-06; owner 2026-11-07): the cluster-l40 campaign manifest. Time-bounded runs at four T levels on v12's L40 hosts (one legit host, one attacker host) and a cpu map that keeps A2 condition 4 (every client process has a core beside its solver workers: legit-1 8-9, attacker-1 10..10+k). Every run setting the audit's campaign-config-proposal marked IMPLICIT is pinned, and the environment (images, seed-emulator commit). Stage 8 (F-26): the clock regime is cold (clock_regime; the T-level record must be measured cold, the calibration tools idle 2 s before each timed sample) and the per-core MHz sampler runs every second (mhz_sample_interval_s). Values not measured yet (the R6 records, the R7 T-level record and the levels it derives, per-level timings, image digests) are placeholders listed in pending_values: a manifest with pending values renders nothing. experiments/seed/campaign_manifest.json stays v12 until R6/R7; this draft is then filled and installed there.",
+  "pinned": {
+    "comparison": {
+      "value": 1,
+      "run_manifest_key": "comparison",
+      "scope": "all"
+    },
+    "modulus_bits": {
+      "value": 2048,
+      "run_manifest_key": "modulus_bits",
+      "scope": "all"
+    },
+    "params_sha256": {
+      "value": "96666d5cd0a23e9d5a84d8342c70737d215968680a0d1c0e4c16c2063d3694e7",
+      "run_manifest_key": "params_sha256",
+      "scope": "all"
+    },
+    "pycryptodome_pin": {
+      "value": "3.22.0",
+      "run_manifest_key": "pycryptodome_pin",
+      "scope": "all"
+    },
+    "server_core": {
+      "value": "7",
+      "run_manifest_key": "server_core",
+      "scope": "all"
+    },
+    "shared_core": {
+      "value": "6",
+      "run_manifest_key": "shared_core",
+      "scope": "all"
+    },
+    "monitor_core": {
+      "value": 1,
+      "run_manifest_key": "monitor_core",
+      "scope": "all"
+    },
+    "monitor_interval_s": {
+      "value": 1,
+      "run_manifest_key": "monitor_interval_s",
+      "scope": "all"
+    },
+    "bgp_warmup_sec": {
+      "value": 20,
+      "run_manifest_key": "bgp_warmup_sec",
+      "scope": "all"
+    },
+    "scenario": {
+      "value": "attack",
+      "run_manifest_key": "scenario",
+      "scope": "run"
+    },
+    "selector_mode": {
+      "value": "stateless",
+      "run_manifest_key": "selector_mode",
+      "scope": "run"
+    },
+    "growth_model": {
+      "value": "constant",
+      "run_manifest_key": "growth_model",
+      "scope": "run"
+    },
+    "randomness": {
+      "value": 0.0,
+      "run_manifest_key": "randomness",
+      "scope": "run"
+    },
+    "max_conn": {
+      "value": 1,
+      "run_manifest_key": "max_conn",
+      "scope": "defended"
+    },
+    "defense": {
+      "value": "on",
+      "run_manifest_key": "defense",
+      "scope": "defended"
+    },
+    "max_conn_defense_off": {
+      "value": 1000000000,
+      "run_manifest_key": "max_conn",
+      "scope": "defense_off"
+    },
+    "defense_off": {
+      "value": "off",
+      "run_manifest_key": "defense",
+      "scope": "defense_off"
+    },
+    "window": {
+      "value": 5,
+      "run_manifest_key": "window",
+      "scope": "run"
+    },
+    "hold_time": {
+      "value": 0,
+      "run_manifest_key": "hold_time",
+      "scope": "run"
+    },
+    "decay_interval": {
+      "value": 3600,
+      "run_manifest_key": "decay_interval",
+      "scope": "run"
+    },
+    "client_binding": {
+      "value": "full-ip",
+      "run_manifest_key": "client_binding",
+      "scope": "run"
+    },
+    "pending_ttl": {
+      "value": 15,
+      "run_manifest_key": "pending_ttl",
+      "scope": "vdf"
+    },
+    "metrics_interval": {
+      "value": 5,
+      "run_manifest_key": "metrics_interval",
+      "scope": "run"
+    },
+    "client_impl": {
+      "value": "unified",
+      "run_manifest_key": "client_impl",
+      "scope": "run"
+    },
+    "count_based": {
+      "value": false,
+      "run_manifest_key": "count_based",
+      "scope": "run"
+    },
+    "legit_interval": {
+      "value": 2.0,
+      "run_manifest_key": "legit_interval",
+      "scope": "run"
+    },
+    "legit_jitter": {
+      "value": 0.2,
+      "run_manifest_key": "legit_jitter",
+      "scope": "run"
+    },
+    "attacker_interval": {
+      "value": 0.0,
+      "run_manifest_key": "attacker_interval",
+      "scope": "run"
+    },
+    "attacker_abandon": {
+      "value": false,
+      "run_manifest_key": "attacker_abandon",
+      "scope": "run"
+    },
+    "phase_b_delay": {
+      "value": 0.0,
+      "run_manifest_key": "phase_b_delay",
+      "scope": "run"
+    },
+    "drain_timeout_sec": {
+      "value": 10,
+      "run_manifest_key": "drain_timeout_sec",
+      "scope": "run"
+    },
+    "shutdown_after": {
+      "value": "driver",
+      "run_manifest_key": "shutdown_after",
+      "scope": "run"
+    },
+    "execution_backend": {
+      "value": "apptainer",
+      "run_manifest_key": "execution_backend",
+      "scope": "all"
+    },
+    "pinning_method": {
+      "value": "affinity",
+      "run_manifest_key": "pinning_method",
+      "scope": "all"
+    },
+    "isolation_mode": {
+      "value": "slurm-step",
+      "run_manifest_key": "isolation_mode",
+      "scope": "all"
+    },
+    "protocol_mode": {
+      "value": "split",
+      "run_manifest_key": "protocol_mode",
+      "scope": "vdf"
+    },
+    "record_lists": {
+      "value": "off",
+      "run_manifest_key": "record_lists",
+      "scope": "run"
+    },
+    "split_read_timeout": {
+      "value": 5.0,
+      "run_manifest_key": "split_read_timeout",
+      "scope": "vdf"
+    },
+    "escalation_ttl": {
+      "value": 300,
+      "run_manifest_key": "escalation_ttl",
+      "scope": "run"
+    },
+    "accepted_epoch_count": {
+      "value": 3,
+      "run_manifest_key": "accepted_epoch_count",
+      "scope": "run"
+    },
+    "socket_timeout": {
+      "value": 300,
+      "run_manifest_key": "socket_timeout",
+      "scope": "run"
+    },
+    "attacker_initial_delay_max": {
+      "value": 0.5,
+      "run_manifest_key": "attacker_initial_delay_max",
+      "scope": "run"
+    },
+    "hashcash_batch_size": {
+      "value": 512,
+      "run_manifest_key": "hashcash_batch_size",
+      "scope": "run"
+    },
+    "server_verifier": {
+      "value": "gmpy2",
+      "run_manifest_key": "server_verifier",
+      "scope": "vdf"
+    },
+    "gmpy2_pin": {
+      "value": "2.2.1",
+      "run_manifest_key": "gmpy2_pin",
+      "scope": "vdf"
+    },
+    "max_tracked_sources": {
+      "value": 10000,
+      "run_manifest_key": "max_tracked_sources",
+      "scope": "run"
+    },
+    "sticky_flag": {
+      "value": "off",
+      "run_manifest_key": "sticky_flag",
+      "scope": "run"
+    },
+    "scope_id": {
+      "value": "default",
+      "run_manifest_key": "scope_id",
+      "scope": "run"
+    },
+    "policy_version": {
+      "value": 1,
+      "run_manifest_key": "policy_version",
+      "scope": "run"
+    },
+    "parameter_version": {
+      "value": 1,
+      "run_manifest_key": "parameter_version",
+      "scope": "vdf"
+    },
+    "replay_cache_per_epoch": {
+      "value": 100000,
+      "run_manifest_key": "replay_cache_per_epoch",
+      "scope": "run"
+    },
+    "max_time_parameter": {
+      "value": 5000000,
+      "run_manifest_key": "max_time_parameter",
+      "scope": "all"
+    },
+    "max_base_t": {
+      "value": 50000000,
+      "run_manifest_key": "max_base_t",
+      "scope": "all"
+    },
+    "client_split_read_timeout": {
+      "value": 5.0,
+      "run_manifest_key": "client_split_read_timeout",
+      "scope": "run"
+    },
+    "server_listen_wait_sec": {
+      "value": 15,
+      "run_manifest_key": "server_listen_wait_sec",
+      "scope": "all"
+    },
+    "fabric_method": {
+      "value": "fakeroot",
+      "run_manifest_key": "fabric_method",
+      "scope": "all"
+    },
+    "node_memory_limit": {
+      "value": "none",
+      "run_manifest_key": "node_memory_limit",
+      "scope": "all"
+    },
+    "clock_regime": {
+      "value": "cold",
+      "run_manifest_key": "clock_regime",
+      "scope": "all"
+    },
+    "mhz_sample_interval_s": {
+      "value": 1,
+      "run_manifest_key": "mhz_sample_interval_s",
+      "scope": "all"
+    }
+  },
+  "arms": {
+    "vdf": {
+      "calibration_id": null,
+      "reference_id": "vdf-d1-localdev-20261005-1",
+      "reference_path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/vdf-d1-localdev-20261005-1.json",
+      "reference_sha256": "1b73f23f46217fb684c12caca040cfc7b96318063e73735f2af3abd133028187"
+    },
+    "equix": {
+      "calibration_id": "equix-localdev-20261006-1",
+      "record_path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/equix-localdev-20261006-1.json",
+      "record_sha256": "45d41ba823f00e736b2a5c41c602a477737264369d53b22a0cfebd928ace7acc",
+      "frozen_md": "docs/POW/equix/calibration-2026-10/FROZEN.md",
+      "effort": 13,
+      "hashx_mode": "compiled",
+      "libequix_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee",
+      "effort_by_level": {
+        "L0": 13,
+        "L1": 15788,
+        "L2": 31577,
+        "L3": 63155
+      }
+    }
+  },
+  "calibration_selection_policy": "a PoW arm loads only the record named under arms.<arm>: its calibration_id is the latest 'frozen' row of frozen_md, with the same record path and sha256. F-02: arms is the only source of record identity (the render, the driver, the calibration check and the validator read it; no record id is written in the code); arms.vdf names the VDF reference (the recalibration anchor's vdf_reference). A run is bound (calibration_binding.py) to a passing calibration check of the same host (salted hostname hash, host_fingerprint), commit (git_head, clean tree), topology and campaign manifest, whose records and reference were made on that host and topology. Changing records for a host is a new manifest version naming them.",
+  "workers": {
+    "attacker_k_allowed": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "vdf": {
+      "attacker_processes": "k",
+      "attacker_solver_workers": 1
+    },
+    "pow": {
+      "attacker_processes": 1,
+      "attacker_solver_workers": "k"
+    },
+    "legit_processes": 1,
+    "legit_solver_workers": 1
+  },
+  "worker_policy": {
+    "solver_lifecycle": "persistent",
+    "observed_affinity_required": true
+  },
+  "hosts": {
+    "server": {
+      "name": "vdf-server",
+      "asn": 150,
+      "ip": "10.150.0.100"
+    },
+    "legit": [
+      {
+        "name": "legit-1",
+        "asn": 151,
+        "ip": "10.151.0.101"
+      }
+    ],
+    "attacker": [
+      {
+        "name": "attacker-1",
+        "asn": 152,
+        "ip": "10.152.0.101"
+      }
+    ]
+  },
+  "cpu_map": {
+    "server": "7",
+    "infra": "6",
+    "monitor": "1",
+    "driver": "2-5",
+    "legit": {
+      "legit-1": "8-9"
+    },
+    "attacker": {
+      "attacker-1": {
+        "1": "10-11",
+        "2": "10-12",
+        "4": "10-14",
+        "8": "10-18"
+      }
+    },
+    "allowed_overlaps": []
+  },
+  "cpu_map_policy": "schema 7 (A2 condition 4, kept unchanged by the owner on 2026-11-07): as v12's L40 map (primary threads of NUMA node 0, cpu 0 left to the system, SMT siblings allocated and idle), but every client process has a core beside its solver workers: legit-1 has 2 cpus (8-9) and attacker-1 k + 1 at k (10-11, 10-12, 10-14 and, at L1-L3 only, 10-18 for k = 8: stage 3). The allocation therefore needs NUMA-0 primary threads 0-18 (19; cpu 0 for the system), with their SMT siblings allocated and idle; check-allocation and the runner's allocation check require every cpu of the map at every k. The F-01 diagnosis's Run D and the Phase 11 pilots ran each client process on its workers' cores (shared): they are not campaign data.",
+  "cpu_topology_policy": {
+    "policy": "distinct-physical-cores",
+    "allow_smt_siblings": false,
+    "require_single_numa_node": true
+  },
+  "memory_attribution_policy": {
+    "metric": "anon_bytes",
+    "baseline_margin_s": 1.0,
+    "min_baseline_samples": 5,
+    "max_baseline_spread_bytes": 65536,
+    "window_end_grace_s": 1.0,
+    "max_clock_step_s": 0.05
+  },
+  "memory_attribution_rule": "F-20: the server container's anon_bytes (no page cache, no kernel memory) above the baseline is reported as load-window growth, max(anon in the load window) - baseline; the load window holds the legitimate clients' load as well as the attack's, so it is never attributed to the attack alone (P-B18, owner round 2). Baseline: median_low of the samples at or before (first connection - baseline_margin_s), at least min_baseline_samples, spread (max - min) at most max_baseline_spread_bytes (64 KiB = a quarter of a 256 KiB minimum effect of interest; chosen from that effect, not from the pilots, whose spread was <= 8 KiB). Load window: first connection (server_logs/connections_start.csv) to the last connection end (server_logs/connections_end_sorted.csv) + window_end_grace_s, inclusive. The wall clock of the samples must not step against their monotonic clock by more than max_clock_step_s. memory.current and memory.peak stay reported as diagnostics with their old meaning.",
+  "seed_policy": {
+    "legit_seed": "seed_base * run_idx + legit_offset",
+    "attacker_seed": "seed_base * run_idx + attacker_offset + w, w = 1 .. attacker processes",
+    "seed_base": 10000,
+    "legit_offset": 1,
+    "attacker_offset": 2000
+  },
+  "profiles": {
+    "campaign": {
+      "campaign_eligible": true,
+      "repetitions_per_cell": 5,
+      "attacker_k_allowed": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "virtualized_host_policy": "refuse"
+    },
+    "smoke": {
+      "campaign_eligible": false,
+      "repetitions_per_cell": 1,
+      "attacker_k_allowed": [
+        4
+      ],
+      "virtualized_host_policy": "refuse"
+    },
+    "pilot": {
+      "campaign_eligible": false,
+      "repetitions_per_cell": 1,
+      "attacker_k_allowed": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "virtualized_host_policy": "refuse"
+    }
+  },
+  "defense_policy": "D-A3: a comparison run is defended (DEFENSE=on, the default; scope defended: max_conn 1) or, on the VDF arm only, defense-off (DEFENSE=off; scope defense_off: max_conn 1000000000, far above the 400 x k requests one attacker source sends, so no request is ever challenged). Every other pinned value, the profiles and the seeds are the same. A defense-off run lives in experiments/results/<EXPERIMENT>/stateless-defense-off/<stamp>_r<idx>/ and is indexed as arm vdf-defense-off (runs_index seed-comparison-runs/2). It is VALID only when the server issued exactly zero challenges (server counters, client rows, verdict rows and the connection stream all show none) and at least one attacker request was granted. The Reduction Factor (reduction_factor.py) divides the attacker's measured successful throughput in a VALID defense-off run by the one in a VALID defended run of the same k, campaign manifest, profile and pinned timeline; no request count is hard-coded.",
+  "profile_policy": "a run is rendered under one profile (CAMPAIGN_PROFILE, default campaign; recorded as campaign_profile) and validated against one profile (validate_seed_run.py --profile, default campaign). A profile changes only which runs belong to it: run_idx must be 1 .. repetitions_per_cell and attacker_k one of attacker_k_allowed; every pinned value is the same for every profile. Only a VALID run of an eligible profile (campaign_eligible true) on a host that is not virtualized is campaign data. virtualized_host_policy refuse: a host whose CPU reports a hypervisor, or whose hypervisor flag is unknown, is refused before anything starts unless ALLOW_VIRTUALIZED_HOST=1, which is recorded (virtualized_host_opt_in) and makes the run ineligible.",
+  "free_run_fields": [
+    "experiment",
+    "run_idx",
+    "run_stamp",
+    "run_dir",
+    "run_id",
+    "attacker_k",
+    "arm"
+  ],
+  "owner_decisions": [
+    "D-A1 (owner, 2026-10-09, verbatim): 'Keep the pinned campaign values: 10 legit requests at 2.0 s, 400 attacker requests at 0.0 s. Add a separate SMOKE profile in the manifest: identical to the campaign in every scientific value except the repetition count (k=4 per arm), and marked campaign_eligible: false. Smoke runs must validate against the smoke profile and must never be accepted as campaign data. Do NOT add a 100-attacker variant.' The smoke profile's k and repetition values are the reading P-B1.",
+    "D-A2 (owner, 2026-10-09, verbatim): 'Campaign repetition count = 5 per arm. Pin it.' Pinned as profiles.campaign.repetitions_per_cell = 5 (run_idx 1 .. 5 per arm and k).",
+    "D-A3 (owner, 2026-10-09, verbatim excerpt): 'The campaign must include a measured baseline for the Reduction Factor ... If it does not exist, or would require touching src/vdf/, src/vdf_selector/, or the PoW search code: do NOT build it. Mark it BLOCKED ... Never compute or hardcode a Reduction Factor baseline value.' Owner round 2 (2026-10-09, verbatim): 'Implement the smallest change you described in logs/C2/001 (b): A comparison-only DEFENSE=off switch on the VDF arm that sets --max-conn far above 400 x k. It is recorded and pinned in the manifest, with its own scope/profile and its own run-dir label, plus a runs_index arm label. Validator: in a baseline run, liveness means attacker grants > 0, AND the run is VOID unless the server issued exactly zero challenges. This proves the defense never engaged. Reduction Factor: implement it from measured values on both sides: RF = attacker successful throughput (grants/s) in the baseline arm divided by attacker successful throughput in the defended arm, at the same k and the same run duration. No hard-coded request counts. Test it on synthetic run data. Report no RF value: every current run is VOID. Only experiments/seed/* and tests may change.' Implemented as defense_policy (scopes defended / defense_off).",
+    "D-A4 (owner, 2026-10-09, verbatim): 'RUN_LABEL refused in comparison mode. Accepted as is.' Label a batch with EXPERIMENT.",
+    "D-A5 (owner, 2026-10-09, verbatim): 'Keep: distinct physical core per role, no shared hyperthreads, single NUMA node. Change the WSL/VM rule: add a manifest field virtualized_host_policy with value refuse for the campaign and smoke profiles. Running on a virtualized host is allowed only with an explicit opt-in flag that is recorded in run metadata and makes the run campaign_eligible: false in the validator. This laptop (WSL2) must still be able to run tests and local dry-runs under that opt-in.' The opt-in flag is ALLOW_VIRTUALIZED_HOST=1 (recorded as virtualized_host_opt_in).",
+    "OD-1 (owner, 2026-10-14, answer to 'The plan is complete. The next step is commit C1: campaign manifest schema 6 plus its readers, with manifest v10 carrying exactly v9's values (OD-1). How should I proceed?'): 'Implement C1 (Recommended)'. Schema 6 states the hosts and the per-host cpu_map (docs/plan_multihost.md 9.2 and 17, C1); manifest_version 10 keeps every value of manifest_version 9.",
+    "Campaign fixes (owner, 2026-11-07): Problem 1 'keep A2 condition 4 unchanged; no code change. Use the shifted map: legit 8-9; attackers 10-11 (k=1), 10-12 (k=2), 10-14 (k=4); at stage 3, k=8 on 10-18, with the allocation check at 19 primary threads (0-18).' Problem 2: v13 is this draft with pending_values; campaign_manifest.json stays v12 until R6/R7. Problem 3: every run setting is a schema-7 pin, and the environment is pinned (images with tree_sha256 pending until the stage-5 rebuild, seedemu commit 61acdf4c, per-run pip-freeze sha256). Readings: one legit and one attacker host; k = 8 at stage 3; order seed 20261107; the defense-off baseline at L0, warm-up 10 s (SR-D4), one PoW process."
+  ],
+  "provisional_decisions": [
+    "P-B1 (Part B, needs owner review): the smoke profile allows only attacker_k=4 and one repetition (run_idx 1): 'k' read as the attacker core count, as in the Part B brief's 'the first k=4 smoke run per arm on the server (O-7)'. Other readings (4 repetitions per arm at every k; 4 repetitions per arm at k=4 only) would change only profiles.smoke and need a new manifest_version.",
+    "P-B2 (Part B, needs owner review): a host whose hypervisor flag is unknown (no cpuinfo flags line) counts as virtualized: it cannot be shown to be bare metal.",
+    "P-B5 (Part B, needs owner review): validating an opted-in virtualized run as the campaign profile gives VOID CAMPAIGN_INELIGIBLE (not only campaign_eligible false); a development dry-run on a virtualized host is VALID only under CAMPAIGN_PROFILE=smoke. run_idx and attacker_k remain free_run_fields in the sense that no pinned value names them, but every profile bounds them (run_idx 1 .. repetitions_per_cell, attacker_k in attacker_k_allowed). Seeds follow seed_policy from run_idx, so repetition r uses the same seeds in every cell.",
+    "P-B11 (Part B, changed by the owner 2026-10-09, round 2): a calibration check binds a run on the check's CPU topology, campaign manifest, records and reference, virtualized-host opt-in, host fingerprint and commit (F-02), and on the host kernel release (uname -r, proc/sys/kernel/osrelease) and CPU microcode revision (proc/cpuinfo microcode), both recorded by the topology check (cpu_topology.py) of the check and of the run; a check or a run that does not record them does not bind (CALIBRATION_KERNEL_UNKNOWN, CALIBRATION_MICROCODE_UNKNOWN; a different value is CALIBRATION_KERNEL_MISMATCH, CALIBRATION_MICROCODE_MISMATCH). The check's attacker k, profile and time are not compared.",
+    "P-B13 (Part B, F-02, needs owner review): the host identity is the pow_pilot salted hostname hash (sha256 of 'pow-environment/v1|' + hostname); a record, its calibration check and the run must name the same host and the check the run's commit on a clean tree. A record or reference without a host fingerprint is refused (the frozen laptop records name none in measurement, so they cannot bind).",
+    "P-B17 (Part B, F-20, needs owner review): the memory attribution policy values (margin 1 s, at least 5 baseline samples, 64 KiB spread, 1 s grace, 50 ms clock step) and the metric anon_bytes (kernel memory such as sockets and slab is not attributed; adding it needs new monitor columns).",
+    "P-B19 (Part B, D-A3, needs owner review): 'the same run duration' of the Reduction Factor is read as the same pinned timeline (window_a_sec, window_b_sec, window_c_sec, bgp_warmup_sec, count_based, legit and attacker counts and intervals, solve_timeout: one campaign manifest, so every pinned value is equal); a count-based defense-off run grants its requests much faster than a defended run solves them, so the measured spans cannot be equal. Each run's own measured attacker span (last attacker request end - first attacker request start, wall clock) is its throughput denominator.",
+    "P-B20 (Part B, D-A3, needs owner review): defense-off max_conn is 1000000000; the loader requires a defense-off max_conn above 1000 x attacker_count x the largest allowed k ('far above 400 x k').",
+    "P-B21 (Part B, D-A3, needs owner review): a defense-off run keeps the legit liveness condition (at least one legit request completed) besides the owner's attacker-grant condition; successful attacker requests are completed_granted plus completed_redeemed on both sides (a defended run's in-window grants are real service).",
+    "P-B22 (Part B, D-A3, needs owner review): zero challenges is proven from four sources, all required: the server's metrics counters (phase_a_challenge_required, phase_a_challenge_issued, phase_a_issue_send_failures, phase_a_issue_ambiguous_delivery, phase_a_capacity_rejections, phase_b_attempts all 0 in every row; final phase_a_unchallenged_grants == phase_a_attempts == client rows), every client row granted without a challenge handle, an empty published verdict file, and every connection-end row 'Access Granted' with Challenge_T 0. A challenge in any source is VOID (DEFENSE_ENGAGED); a missing, unreadable or malformed source, counters that do not cover every request, a request that was not granted or a connection that did not end 'Access Granted' is VOID (DEFENSE_OFF_UNPROVEN)."
+  ],
+  "foreign_load_policy": {
+    "flag_above": 0.01,
+    "void_above": 0.05,
+    "rule": "V-4 (owner mandate 2026-10-30, §9.3, §12; experiments/seed/lib/foreign_load.py): per measured host (the server, every legit host, every attacker host) its node set's foreign seconds over F-20's load window (busy - irq - softirq - steal of its cpus minus the node's cgroup usage) as a share of the planned load window (legit_duration_s); strictly above flag_above FLAGGED (FOREIGN_LOAD_FLAGGED), strictly above void_above VOID (FOREIGN_LOAD); not measurable VOID (FOREIGN_LOAD_UNMEASURED). The campaign runner aborts a run once a node set's live foreign seconds exceed void_above x the planned window plus 2 jiffies per cpu plus 0.01 x its cpus x the rest of the window (the sampling margin; it only delays an abort)."
+  },
+  "t_level_record": {
+    "path": "docs/calibration-2026-10/t-levels/tl-l40-pending/tl-l40-pending_t_level_record.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "t_levels": {
+    "L0": 10000,
+    "L1": 5572947,
+    "L2": 11145894,
+    "L3": 22291787
+  },
+  "levels": {
+    "L0": {
+      "attacker_k_allowed": [
+        1,
+        2,
+        4
+      ],
+      "warmup_s": 10,
+      "attack_duration_s": 90,
+      "solve_timeout_s": {
+        "legit": 180.0,
+        "attacker": 180.0
+      },
+      "attacker_abandon_at_token_expiry": false,
+      "drift_block_s": 10,
+      "epoch_duration_s": 5,
+      "idle_timeout_s": 600
+    },
+    "L1": {
+      "attacker_k_allowed": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "warmup_s": 60,
+      "attack_duration_s": 1410,
+      "solve_timeout_s": {
+        "legit": 300.0,
+        "attacker": 450.0
+      },
+      "attacker_abandon_at_token_expiry": true,
+      "drift_block_s": 30,
+      "epoch_duration_s": 150,
+      "idle_timeout_s": 3600
+    },
+    "L2": {
+      "attacker_k_allowed": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "warmup_s": 60,
+      "attack_duration_s": 2850,
+      "solve_timeout_s": {
+        "legit": 600.0,
+        "attacker": 900.0
+      },
+      "attacker_abandon_at_token_expiry": true,
+      "drift_block_s": 30,
+      "epoch_duration_s": 300,
+      "idle_timeout_s": 3600
+    },
+    "L3": {
+      "attacker_k_allowed": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "warmup_s": 60,
+      "attack_duration_s": 5670,
+      "solve_timeout_s": {
+        "legit": 1200.0,
+        "attacker": 1800.0
+      },
+      "attacker_abandon_at_token_expiry": true,
+      "drift_block_s": 30,
+      "epoch_duration_s": 600,
+      "idle_timeout_s": 3600
+    }
+  },
+  "timeline": {
+    "legit_start_s": 20,
+    "attack_start_s": 30,
+    "legit_tail_s": 10
+  },
+  "defense_off": {
+    "level": "L0",
+    "warmup_s": 10,
+    "attack_duration_s": 90,
+    "pow_attacker_k": 1
+  },
+  "saturation_policy": {
+    "flag_above": 0.4,
+    "void_above": 0.5
+  },
+  "drift_policy": {
+    "max_relative_change": 0.05,
+    "max_block_sigma": 4,
+    "false_void_per_host": 0.01,
+    "max_block_relative": 0.05
+  },
+  "drift_policy_rule": "X4 (owner, 2026-10-28; design decision D-14): per attacker host a run is VOID ATTACK_DRIFT when its relative change (the OLS slope over the blocks x their number / the mean) exceeds max(max_relative_change, t x SE), SE the slope's standard error from the host's own block residuals (n - 2 degrees of freedom) and t the two-sided quantile of false_void_per_host, or when a block lies beyond both max_block_sigma x sqrt(mean) and max_block_relative x the mean (X8, owner, 2026-10-28: the floor binds only above (4 / 0.05)^2 = 6,400 counts per block, i.e. on defense-off baselines; the validator records each host's block_cv). Nominal false-VOID rate of the change test: 1 % per host, 1 - 0.99^2 = 1.99 % per two-host run. The simulated rates (seed 20261028, 20,000 runs per cell, the laptop rehearsal's per-block means and variances; 10-s blocks at L0, 30-s at L1-L3): false VOID 0.0-1.2 % per host and 0.0-2.5 % per run for VDF k = 1-4, PoW k = 1-4 and every modelled L1-L3 cell (PoW k = 1 at L0: 1.0 % per host, 2.1 % per run; 2.5 % per run if its variance/mean is 1.3). Power for a 10 % ramp on one host: VDF L0 88 % at k = 1 and >= 99.6 % at k >= 2, PoW L0 6/17/37 % at k = 1/2/4, L1-L3 about 0-2 % (the counted attempts follow the token clock). Baselines (X8): after X1 a baseline runs at about 33,000 (laptop) to 45,000 (server, expected) counts per 10-s block and its blocks vary by throughput, not by Poisson noise; with the 0.05 floor a two-host baseline run is falsely VOID in 0.01 / 14 / 75 % of runs at a block CV of 1 / 2 / 3 % (55 / 99.8 / 100 % without the floor), and a one-block -10 % dip is caught in 100 / 98 / 96 % (D-14's table). The server pilot measures the baselines' block_cv and sets max_block_relative from that table before C12 freezes v11.",
+  "coverage_policy": {
+    "minimum": 0.9
+  },
+  "monitor_stall_policy": {
+    "max_gap_s": 3.0
+  },
+  "timing_policy": {
+    "margin": 1.5,
+    "proof_ratio": 1.19,
+    "pow_tail_factor": 4.61,
+    "min_challenged_legit": 10
+  },
+  "timing_policy_rule": "Stage 2 (F-01, F-12; owner 2026-11-07, a design change: the token epoch and the server's idle timeout are per level). Read with the T-level record (seed_arms.token_life_problems): at every level the token's guaranteed life, (accepted epochs - 1) x epoch_duration_s, covers the legit VDF client's c_client x T x (1 + proof_ratio) x margin and the PoW tail pow_tail_factor x c_client x T x margin (the mean PoW solve is equal-time to the eval, D-1; 4.61 = -ln(0.01), the 99th percentile of an exponential solve); warmup_s + attack_duration_s holds min_challenged_legit challenged legit requests when challenges alternate (one cycle = the eval + proof with the margin + 2 x legit_interval x (1 + legit_jitter)); the client socket timeout exceeds both split read timeouts. The validator flags a defended run with fewer challenged legit requests (LEGIT_CHALLENGED_FEW). margin, proof_ratio and pow_tail_factor are placeholders until the L40 R7 record; min_challenged_legit 10 is the owner's.",
+  "images": {
+    "host": {
+      "tree_sha256": null
+    },
+    "router": {
+      "tree_sha256": null
+    },
+    "vdf-server-tb": {
+      "tree_sha256": null
+    },
+    "fabric": {
+      "tree_sha256": null
+    }
+  },
+  "environment": {
+    "seedemu_commit": "61acdf4c9699b25b06843ec4aad747108b05924e"
+  },
+  "pending_values": [
+    "arms.vdf.reference_id",
+    "arms.vdf.reference_path",
+    "arms.vdf.reference_sha256",
+    "arms.equix.calibration_id",
+    "arms.equix.record_path",
+    "arms.equix.record_sha256",
+    "arms.equix.frozen_md",
+    "arms.equix.effort",
+    "arms.equix.effort_by_level",
+    "t_level_record.path",
+    "t_level_record.sha256",
+    "t_levels.L1",
+    "t_levels.L2",
+    "t_levels.L3",
+    "levels.L0.attack_duration_s",
+    "levels.L0.solve_timeout_s",
+    "levels.L1.attack_duration_s",
+    "levels.L1.solve_timeout_s",
+    "levels.L2.attack_duration_s",
+    "levels.L2.solve_timeout_s",
+    "levels.L3.attack_duration_s",
+    "levels.L3.solve_timeout_s",
+    "levels.L1.epoch_duration_s",
+    "levels.L1.idle_timeout_s",
+    "levels.L2.epoch_duration_s",
+    "levels.L2.idle_timeout_s",
+    "levels.L3.epoch_duration_s",
+    "levels.L3.idle_timeout_s",
+    "timing_policy.margin",
+    "timing_policy.proof_ratio",
+    "timing_policy.pow_tail_factor",
+    "drift_policy.max_block_relative",
+    "images.host.tree_sha256",
+    "images.router.tree_sha256",
+    "images.vdf-server-tb.tree_sha256",
+    "images.fabric.tree_sha256"
+  ],
+  "pending_values_rule": "Each path names a placeholder, not a measured value: the R6 records (arms), the R7 T-level record and the levels it derives (t_level_record, t_levels; the placeholders are the audit's 541e4d3 c_ref levels, as the F-01 diagnosis's Run D used them; PoW per-level work from the laptop records' mappings), the per-level timings (stage 2), the drift floor the server pilot sets (D-14, X8) and the image digests of the stage-5 rebuild. The render, the calibration check and the validator refuse a manifest with pending values.",
+  "campaign_order": {
+    "schema": "seed-campaign-order/1",
+    "generator": "sha256-fisher-yates/1",
+    "seed": 20261107,
+    "serialization": "json.dumps(entries, sort_keys=True, separators=(',', ':'), ensure_ascii=True), UTF-8",
+    "entry_count": 175,
+    "sha256": "4341e7289c4d55a3aefc3a2a41292f3d1551813e5446e094cc8ea1ac59152690",
+    "entries": [
+      {
+        "id": "L2-vdf-k4-on-r3",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-equix-k1-off-r4",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 4
+      },
+      {
+        "id": "L1-equix-k1-on-r5",
+        "level": "L1",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-equix-k1-off-r5",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 5
+      },
+      {
+        "id": "L3-vdf-k4-on-r5",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L2-equix-k8-on-r3",
+        "level": "L2",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-vdf-k8-on-r3",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-equix-k1-on-r1",
+        "level": "L2",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-equix-k4-on-r3",
+        "level": "L0",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-vdf-k4-on-r4",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-equix-k2-on-r4",
+        "level": "L3",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-vdf-k4-on-r1",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-vdf-k4-on-r4",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-equix-k8-on-r3",
+        "level": "L3",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k8-off-r4",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "off",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-equix-k2-on-r3",
+        "level": "L2",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-vdf-k4-on-r1",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-equix-k8-on-r1",
+        "level": "L1",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-vdf-k1-on-r1",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-equix-k2-on-r3",
+        "level": "L1",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-equix-k2-on-r5",
+        "level": "L1",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-equix-k1-on-r3",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-vdf-k1-on-r2",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k4-off-r5",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "off",
+        "run_idx": 5
+      },
+      {
+        "id": "L2-vdf-k1-on-r4",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L1-vdf-k2-on-r5",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-equix-k2-on-r2",
+        "level": "L0",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-equix-k1-on-r2",
+        "level": "L3",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-equix-k4-on-r5",
+        "level": "L2",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-equix-k2-on-r3",
+        "level": "L0",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L3-equix-k8-on-r1",
+        "level": "L3",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L2-equix-k1-on-r5",
+        "level": "L2",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-vdf-k1-on-r1",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L2-equix-k4-on-r1",
+        "level": "L2",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-equix-k2-on-r2",
+        "level": "L3",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-vdf-k1-on-r3",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-vdf-k1-on-r2",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-vdf-k8-on-r5",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-equix-k2-on-r2",
+        "level": "L1",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-equix-k1-on-r2",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-equix-k4-on-r3",
+        "level": "L2",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-vdf-k2-on-r1",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L2-vdf-k1-on-r3",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-equix-k4-on-r4",
+        "level": "L0",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-vdf-k1-off-r1",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-vdf-k8-on-r4",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-vdf-k2-on-r4",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-equix-k1-on-r4",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-equix-k4-on-r1",
+        "level": "L3",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-equix-k1-on-r5",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L2-equix-k8-on-r4",
+        "level": "L2",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-vdf-k8-on-r1",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L2-equix-k4-on-r2",
+        "level": "L2",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-vdf-k1-on-r1",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-vdf-k8-on-r2",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-vdf-k8-on-r1",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L2-equix-k2-on-r5",
+        "level": "L2",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-equix-k4-on-r2",
+        "level": "L0",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-equix-k1-on-r4",
+        "level": "L1",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-vdf-k1-on-r3",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k4-on-r2",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-equix-k2-on-r3",
+        "level": "L3",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-vdf-k1-on-r5",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-vdf-k1-off-r2",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k2-on-r5",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-vdf-k2-on-r2",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k1-off-r4",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 4
+      },
+      {
+        "id": "L1-equix-k1-on-r2",
+        "level": "L1",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k4-off-r4",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "off",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-equix-k1-on-r3",
+        "level": "L3",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k8-off-r3",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "off",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k1-on-r4",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-vdf-k1-on-r2",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-vdf-k8-on-r2",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-equix-k4-on-r4",
+        "level": "L1",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-equix-k4-on-r3",
+        "level": "L3",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-equix-k1-on-r3",
+        "level": "L1",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L3-equix-k4-on-r2",
+        "level": "L3",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-equix-k1-on-r5",
+        "level": "L3",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-equix-k2-on-r1",
+        "level": "L0",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-vdf-k1-on-r4",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-vdf-k8-off-r2",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "off",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k2-on-r1",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-equix-k2-on-r1",
+        "level": "L3",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-equix-k4-on-r1",
+        "level": "L1",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-equix-k8-on-r4",
+        "level": "L3",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L1-equix-k1-on-r1",
+        "level": "L1",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-vdf-k8-on-r1",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-equix-k1-off-r1",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-equix-k1-on-r1",
+        "level": "L3",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-vdf-k1-on-r3",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L3-equix-k4-on-r5",
+        "level": "L3",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-vdf-k4-on-r2",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-vdf-k2-on-r3",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k2-off-r4",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "off",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-vdf-k4-on-r2",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-vdf-k1-on-r1",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-equix-k4-on-r1",
+        "level": "L0",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-vdf-k8-off-r1",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "off",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-vdf-k2-off-r3",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "off",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-equix-k1-on-r1",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-vdf-k2-on-r3",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-equix-k1-off-r2",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-vdf-k1-on-r5",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L2-equix-k1-on-r4",
+        "level": "L2",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-vdf-k2-on-r1",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-equix-k2-on-r5",
+        "level": "L0",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-vdf-k8-on-r3",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-vdf-k4-on-r1",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-vdf-k2-on-r4",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-vdf-k8-on-r3",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-equix-k8-on-r5",
+        "level": "L2",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L3-equix-k4-on-r4",
+        "level": "L3",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-vdf-k8-on-r4",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-vdf-k2-on-r5",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-vdf-k4-off-r1",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "off",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-equix-k2-on-r1",
+        "level": "L1",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L1-equix-k4-on-r2",
+        "level": "L1",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-vdf-k2-on-r2",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-vdf-k2-on-r3",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k1-on-r2",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-vdf-k4-on-r5",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-equix-k8-on-r2",
+        "level": "L1",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k1-on-r5",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-equix-k4-on-r5",
+        "level": "L0",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-vdf-k2-on-r4",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-equix-k2-on-r1",
+        "level": "L2",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-vdf-k4-off-r3",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "off",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k8-off-r5",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "off",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-vdf-k8-on-r5",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L1-equix-k4-on-r5",
+        "level": "L1",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L3-equix-k2-on-r5",
+        "level": "L3",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L3-vdf-k1-on-r4",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-vdf-k2-on-r4",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-vdf-k2-off-r1",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "off",
+        "run_idx": 1
+      },
+      {
+        "id": "L3-equix-k1-on-r4",
+        "level": "L3",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-vdf-k2-on-r2",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k4-on-r5",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L2-equix-k8-on-r2",
+        "level": "L2",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-equix-k8-on-r5",
+        "level": "L1",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L2-vdf-k8-on-r5",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-vdf-k2-on-r2",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k2-off-r5",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "off",
+        "run_idx": 5
+      },
+      {
+        "id": "L3-equix-k8-on-r2",
+        "level": "L3",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-vdf-k8-on-r4",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L1-equix-k8-on-r4",
+        "level": "L1",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L0-equix-k2-on-r4",
+        "level": "L0",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-vdf-k8-on-r2",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-vdf-k4-on-r5",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L2-vdf-k1-on-r5",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-vdf-k2-off-r2",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "off",
+        "run_idx": 2
+      },
+      {
+        "id": "L3-vdf-k4-on-r3",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L3-vdf-k4-on-r2",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-equix-k8-on-r1",
+        "level": "L2",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L2-equix-k1-on-r2",
+        "level": "L2",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L2-equix-k2-on-r4",
+        "level": "L2",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L1-equix-k4-on-r3",
+        "level": "L1",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-vdf-k2-on-r3",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L1-vdf-k4-on-r3",
+        "level": "L1",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-equix-k4-on-r4",
+        "level": "L2",
+        "arm": "equix",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-equix-k1-on-r3",
+        "level": "L2",
+        "arm": "equix",
+        "k": 1,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L3-vdf-k4-on-r4",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L3-equix-k8-on-r5",
+        "level": "L3",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-vdf-k1-off-r5",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 5
+      },
+      {
+        "id": "L0-vdf-k4-off-r2",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "off",
+        "run_idx": 2
+      },
+      {
+        "id": "L0-vdf-k1-off-r3",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-equix-k1-off-r3",
+        "level": "L0",
+        "arm": "equix",
+        "k": 1,
+        "defense": "off",
+        "run_idx": 3
+      },
+      {
+        "id": "L0-vdf-k4-on-r4",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L1-equix-k8-on-r3",
+        "level": "L1",
+        "arm": "equix",
+        "k": 8,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L2-equix-k2-on-r2",
+        "level": "L2",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 2
+      },
+      {
+        "id": "L1-equix-k2-on-r4",
+        "level": "L1",
+        "arm": "equix",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 4
+      },
+      {
+        "id": "L2-vdf-k2-on-r1",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L0-vdf-k4-on-r3",
+        "level": "L0",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 3
+      },
+      {
+        "id": "L3-vdf-k4-on-r1",
+        "level": "L3",
+        "arm": "vdf",
+        "k": 4,
+        "defense": "on",
+        "run_idx": 1
+      },
+      {
+        "id": "L2-vdf-k2-on-r5",
+        "level": "L2",
+        "arm": "vdf",
+        "k": 2,
+        "defense": "on",
+        "run_idx": 5
+      }
+    ]
+  }
+}

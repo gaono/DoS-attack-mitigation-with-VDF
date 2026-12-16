@@ -1,0 +1,64 @@
+# libequix.so build log (E5, host build on the development machine)
+date_utc: 2026-09-30T07:36Z (build); log written 2026-09-30T07:51Z
+upstream: https://github.com/tevador/equix (submodule https://github.com/tevador/hashx)
+tag: v1.0.0
+equix_commit: 1d3fc1334e531aae2ad893e9caaa393c04437328
+hashx_commit: 28e3ab20ed44c9bce245be0fc5c1eda0e137266d
+include/equix.h blob: 01ab249437a3a77e1b0d0b5f3c2096a97c7be951
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+ld: GNU ld (GNU Binutils for Ubuntu) 2.42
+cmake: cmake version 4.4.3 (pip wheel 'cmake' in a scratch venv; system cmake absent)
+host: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz
+
+## commands
+git clone https://github.com/tevador/equix && cd equix
+git checkout 1d3fc1334e531aae2ad893e9caaa393c04437328 && git submodule update --init
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5   # cmake 4.x rejects cmake_minimum_required(2.8.8) without the policy floor
+make -j6
+
+## effective flags (CMakeCache.txt)
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_C_FLAGS:STRING=
+CMAKE_C_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+HASHX_BLOCK_MODE:BOOL=OFF
+HASHX_SALT:STRING=
+HASHX_SIZE:STRING=
+compile definitions (equix): -DHASHX_SIZE=8 -DHASHX_STATIC -DEQUIX_SHARED; flags: -O3 -DNDEBUG -fPIC; no -march=native
+
+## artifact
+file: libequix.so.1.0.0 (SONAME libequix.so.1), installed as a regular file at /home/gaono/.local/opt/equix/lib/libequix.so
+so_sha256: 18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee
+size_bytes: 51648
+exported symbols:
+00000000000012b0 T equix_alloc
+0000000000001260 T equix_free
+0000000000001350 T equix_solve
+00000000000013a0 T equix_verify
+dynamic deps:
+	linux-vdso.so.1 (0x0000762b73878000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000762b73600000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000762b7387a000)
+
+## ./equix-tests (official self-test)
+[ 1] test_alloc                               ... PASSED
+[ 2] test_solve                               ... PASSED
+[ 3] test_verify1                             ... PASSED
+[ 4] test_verify2                             ... PASSED
+[ 5] test_verify3                             ... PASSED
+[ 6] test_verify4                             ... PASSED
+[ 7] test_permutations                        ... PASSED
+[ 8] test_free                                ... PASSED
+
+All tests were successful
+
+## ./equix-bench --nonces 500 (compiled, then --interpret)
+Solving nonces 0-499 (interpret: 0, hugepages: 0, threads: 1) ...
+1.910000 solutions/nonce
+271.240626 solutions/sec. (1 thread)
+19681.793825 verifications/sec. (1 thread)
+Solving nonces 0-499 (interpret: 1, hugepages: 0, threads: 1) ...
+1.910000 solutions/nonce
+13.327248 solutions/sec. (1 thread)
+16831.159676 verifications/sec. (1 thread)
+(bench run concurrently with the E6 pilot on another core; indicative only)

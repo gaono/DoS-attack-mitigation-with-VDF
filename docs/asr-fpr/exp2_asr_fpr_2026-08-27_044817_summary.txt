@@ -1,0 +1,61 @@
+Experiment 2 — ASR+FPR: Growth-Model Comparison
+Date: 2026-08-27_044817
+Base T: 5,000  |  Epoch: 5s  |  Pending TTL: 15s  |  Attacker: 30 reqs
+Expiry window: 15s (both modes)
+================================================================================
+
+ASR (lower = better defense):
+---------------------------------------------------------------------------
+Model          Mode       Reps    ASR mean        ±σ    Passed/Total
+---------------------------------------------------------------------------
+exponential    stateful      5      61.00%     2.53%     183/300   
+exponential    stateless     5      57.33%     3.03%     172/300   
+linear         stateful      5     100.00%     0.00%     300/300   
+linear         stateless     5     100.00%     0.00%     300/300   
+logarithmic    stateful      5     100.00%     0.00%     300/300   
+logarithmic    stateless     5     100.00%     0.00%     300/300   
+logistic       stateful      5      54.67%     4.47%     164/300   
+logistic       stateless     5      48.33%     8.74%     145/300   
+
+FPR (should be 0.00%):
+---------------------------------------------------------------------------
+Model          Mode         FPR mean   Blocked/Total
+---------------------------------------------------------------------------
+exponential    stateful        0.00%       0/100   
+exponential    stateless       0.00%       0/100   
+linear         stateful        0.00%       0/51    
+linear         stateless       0.00%       0/55    
+logarithmic    stateful        0.00%       0/55    
+logarithmic    stateless       0.00%       0/60    
+logistic       stateful        0.00%       0/100   
+logistic       stateless       0.00%       0/100   
+
+Throughput (attacker passed requests per second):
+---------------------------------------------------------------------------
+Model          Mode       Reps  mean req/s        ±σ   Reduction
+---------------------------------------------------------------------------
+exponential    stateful      5        0.05      0.00        1152x
+exponential    stateless     5        0.05      0.00        1248x
+linear         stateful      5        0.67      0.02          89x
+linear         stateless     5        0.63      0.02          96x
+logarithmic    stateful      5        0.64      0.01          94x
+logarithmic    stateless     5        0.58      0.01         103x
+logistic       stateful      5        0.03      0.00        2094x
+logistic       stateless     5        0.03      0.00        2242x
+
+Stateful ≡ Stateless comparison (ASR):
+---------------------------------------------------------------------------
+Model              ASR SF      ASR SL         Δ  Verdict
+---------------------------------------------------------------------------
+exponential        61.00%      57.33%     3.67%  ≈ equivalent
+linear            100.00%     100.00%     0.00%  ≈ equivalent
+logarithmic       100.00%     100.00%     0.00%  ≈ equivalent
+logistic           54.67%      48.33%     6.33%  DIFFERS
+
+Model ranking (by mean ASR across both modes, lower = better):
+---------------------------------------------------------------------------
+  1. logistic        ASR = 51.50%  throughput = 0.03 req/s  ← WINNER
+  2. exponential     ASR = 59.17%  throughput = 0.05 req/s
+  3. linear          ASR = 100.00%  throughput = 0.65 req/s
+  4. logarithmic     ASR = 100.00%  throughput = 0.61 req/s
+

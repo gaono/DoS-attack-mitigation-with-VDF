@@ -1,0 +1,3680 @@
+{
+  "backend": "equix-hashx",
+  "backend_payload": {
+    "abi": {
+      "revision": "tevador/equix@1d3fc1334e531aae2ad893e9caaa393c04437328:include/equix.h#01ab249437a3a77e1b0d0b5f3c2096a97c7be951",
+      "solution_representation": "u16le-x8"
+    },
+    "c_vdf_s_per_squaring": "0.0000115845188124",
+    "challenge_invalid_rate": "0.00002",
+    "construction": "effort-v1",
+    "context_init_ms": "0.0056",
+    "context_reuse_policy": "one-per-worker-persistent",
+    "cpu_features": [
+      "aes",
+      "avx",
+      "avx2",
+      "avx512f",
+      "bmi1",
+      "bmi2",
+      "sse4_1",
+      "sse4_2",
+      "ssse3"
+    ],
+    "effort_bits": 32,
+    "effort_check": {
+      "acceptance": "exact p_E inside the Wilson 95 % interval and half-width <= 0.15 p_E (plan 23.2)",
+      "all_pass": true,
+      "budget_rule": "trials = ceil(400 / p_E) per grid value (plan 23.2)",
+      "csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-effort-check-l40-20261110-1_effort_check.csv",
+        "sha256": "40353244200bb62bc3a4c9d83874b803223b1a015aefefb9ddc021369b165640"
+      },
+      "git_commit": "9b81523e2e5ffabfe6701592a13485abb5370182",
+      "replaces": "the probe record's effort check (kept in its own record)",
+      "result": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-effort-check-l40-20261110-1_effort_check.json",
+        "sha256": "0e3c8f7f678803a074d8739c0ba3d44d0bfe0c09865156ef59bee6a96c5f13c3"
+      },
+      "results": {
+        "E16": {
+          "budget": 6400,
+          "budget_full": true,
+          "effort": 16,
+          "half_width_rel": 0.09213435361781724,
+          "p_exact": "1/16",
+          "p_exact_float": 0.0625,
+          "p_hat": 0.05859375,
+          "pass": true,
+          "passes": 375,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 6400,
+          "wall_s": 42.5020692399703,
+          "wilson95": [
+            0.05310013833173569,
+            0.06461693253396285
+          ],
+          "zero_solution_challenges": 936
+        },
+        "E256": {
+          "budget": 102400,
+          "budget_full": true,
+          "effort": 256,
+          "half_width_rel": 0.09432656416000007,
+          "p_exact": "1/256",
+          "p_exact_float": 0.00390625,
+          "p_hat": 0.003623046875,
+          "pass": true,
+          "passes": 371,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 102400,
+          "wall_s": 686.7861522050807,
+          "wilson95": [
+            0.0032732042424907593,
+            0.00401013052499076
+          ],
+          "zero_solution_challenges": 16120
+        },
+        "E4": {
+          "budget": 1600,
+          "budget_full": true,
+          "effort": 4,
+          "half_width_rel": 0.08422996870671301,
+          "p_exact": "1/4",
+          "p_exact_float": 0.25,
+          "p_hat": 0.245,
+          "pass": true,
+          "passes": 392,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 1600,
+          "wall_s": 10.701996630989015,
+          "wilson95": [
+            0.22455327392734634,
+            0.26666825828070284
+          ],
+          "zero_solution_challenges": 246
+        },
+        "E64": {
+          "budget": 25600,
+          "budget_full": true,
+          "effort": 64,
+          "half_width_rel": 0.09840220974975633,
+          "p_exact": "1/64",
+          "p_exact_float": 0.015625,
+          "p_hat": 0.0159765625,
+          "pass": true,
+          "passes": 409,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 25600,
+          "wall_s": 171.61777238594368,
+          "wilson95": [
+            0.014511648173281027,
+            0.017586717227960912
+          ],
+          "zero_solution_challenges": 4019
+        },
+        "Ebase": {
+          "budget": 4800,
+          "budget_full": true,
+          "effort": 12,
+          "half_width_rel": 0.09471945538797535,
+          "p_exact": "178956971/2147483648",
+          "p_exact_float": 0.08333333348855376,
+          "p_hat": 0.085,
+          "pass": true,
+          "passes": 408,
+          "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+          "trials": 4800,
+          "wall_s": 32.13819486205466,
+          "wilson95": [
+            0.0774385725742158,
+            0.09322514850161648
+          ],
+          "zero_solution_challenges": 749
+        },
+        "Eplateau": {
+          "budget": 3785597,
+          "effort": 9464,
+          "measured": false,
+          "reason": "not measured: the budget ceil(400 / p_E) = 3785597 trials (one native solve each) needs --measure-plateau"
+        }
+      },
+      "rule": "Tor hspow v1 (owner decision D2): R = ntohl(blake2b_32(C_native || S)), pass iff R * E <= 2^32 - 1",
+      "source": "pow-equix-effort-check/1 run e8-effort-check-l40-20261110-1 (owner decision on 31.35)",
+      "stream": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order"
+    },
+    "effort_limit": 1048576,
+    "effort_test_us_median": "0.747",
+    "failure_rate": "0.123333",
+    "library": {
+      "abi_revision": "tevador/equix@1d3fc1334e531aae2ad893e9caaa393c04437328:include/equix.h#01ab249437a3a77e1b0d0b5f3c2096a97c7be951",
+      "block_mode": "OFF",
+      "cflags": "-O3 -DNDEBUG -fPIC (CMAKE_BUILD_TYPE=Release)",
+      "commit": "1d3fc1334e531aae2ad893e9caaa393c04437328",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "hashx_commit": "28e3ab20ed44c9bce245be0fc5c1eda0e137266d",
+      "hashx_salt": "",
+      "hashx_size": 8,
+      "library_path": "/home/gaonorya/.local/opt/equix/lib/libequix.so",
+      "library_path_source": "backend_option",
+      "name": "equix",
+      "so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee",
+      "tag": "v1.0.0",
+      "upstream": "https://github.com/tevador/equix"
+    },
+    "measured_samples": 30,
+    "memory": {
+      "method": "VmRSS of the probe process (KiB)",
+      "note": "full lifecycle memory accounting is E7",
+      "rss_after_free_kib": 30468,
+      "rss_after_solve_ctx_kib": 25992,
+      "rss_after_solves_kib": 29828,
+      "rss_before_solve_ctx_kib": 25992,
+      "rss_start_kib": 25988
+    },
+    "native_effort_unit": "equix-solution",
+    "native_thread_count": 1,
+    "nonce_bytes": 16,
+    "r_sol_per_s": "151.163186",
+    "r_sol_stats": {
+      "chi2": 64.514697191803,
+      "chi2_p": 5.419375321206696e-12,
+      "dof": 6,
+      "n_points": 8,
+      "probe_in_process": {
+        "cv": "0.08066",
+        "max": "237.05986",
+        "mean": "205.412569",
+        "median": "210.495184",
+        "min": "157.909646",
+        "n": 30,
+        "p10": "187.951284",
+        "p90": "221.80545",
+        "std": "16.568603"
+      },
+      "probe_in_process_r_sol_per_s": "210.495184",
+      "r_sol_per_s": 151.16318563986525,
+      "r_sol_se_per_s": 3.0512955250625278,
+      "solve_overhead_rule": "base_t x c_vdf - E / r_sol",
+      "solve_overhead_s": 0.03646078033571747,
+      "source": "time-model fit (owner decision C), section equal_time.time_model; the overhead anchored so the model maps W = base_t to the chosen E (C6)",
+      "wls_overhead_s": 0.026877113828679623,
+      "wls_overhead_se_s": 0.0005213643892267926
+    },
+    "runtime": {
+      "ctypes": true,
+      "hashx_mode": "compiled",
+      "hugepages": false,
+      "python": "3.12.3",
+      "start_method": "fork",
+      "worker_count_probe": 1
+    },
+    "solution_bytes": 16,
+    "solutions_per_solve_mean": "2.025167",
+    "solve_ms_median": "11.0326",
+    "solve_ms_p90": "11.17",
+    "solve_overhead_s": "0.03646078",
+    "timeout_policy": {
+      "status": "not-set-in-pilot"
+    },
+    "vdf_reference": {
+      "base_t": 10000,
+      "c_vdf_estimator": "mean(vdf_eval_s) / T over the measured, verified rows",
+      "policy": "owner decision D1 (generic OPEN DECISION 25.1): equal time; the target is the MEAN client VDF evaluation time at T = 10000 (the sequential evaluation only: no proof generation, network or server verification), measured on one pinned core of this host; c_vdf_s_per_squaring = target / T",
+      "reference_id": "vdf-d1-target-20261110-1",
+      "reference_path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/vdf-d1-target-20261110-1.json",
+      "reference_sha256": "73edb80a2aedada5b9372fd190e5102c8ef1dc17cd06e19be8925da7b7b95cea",
+      "target_mean_s": 0.115845188124
+    },
+    "verify_us_median": "33.1703",
+    "verify_us_p90": "33.2436",
+    "warmup_samples": 5,
+    "zero_solution_rate": "0.123333"
+  },
+  "calibration_id": "equix-target-20261110-1",
+  "cpu_affinity": {
+    "cgroup_cpuset_cpus_effective": "0-127",
+    "sched_getaffinity": [
+      10
+    ]
+  },
+  "created_utc": "2026-11-10T17:07:23Z",
+  "experimental": true,
+  "git_commit": "9b81523e2e5ffabfe6701592a13485abb5370182",
+  "hardware": {
+    "cpu_model": "INTEL(R) XEON(R) GOLD 6530",
+    "kernel": "6.8.0-147-generic",
+    "logical_cpus": 128,
+    "machine": "x86_64",
+    "mem_total_kib": 528043276
+  },
+  "implementation_version": {
+    "backend_sha256": "c43273e3211bdc9bd07aec00f4d7da128614de6d63bc74377e7f9f5d79bf01fe",
+    "mapping_sha256": "c5273aa92fcec7fd93e005f691da2f9dd69c228bb62e00e5fbd1bd840fd1295e",
+    "native_sha256": "7762ef7fc6104f040a590620bb6e40c5b2503adf148c8c427c7974fa73c74b95",
+    "python": "3.12.3",
+    "python_build": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python_executable": "/usr/bin/python3",
+    "python_implementation": "CPython",
+    "tool": "pow-equix-probe/1"
+  },
+  "integrity_sha256": "98816ad652f46b7832dd2ead44b18bb74e7a636b66da821363b85269f3be6e4a",
+  "label": "frozen experimental calibration",
+  "measurement": {
+    "build_provenance": {
+      "binding": "so_sha256",
+      "bound_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee",
+      "measured": {
+        "elf_comment": [
+          "GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+        ],
+        "gnu_build_id": "c2d4ecdee8a7ccb28f063bfb6c5aec953b48c1c8",
+        "reason": null
+      },
+      "source": "docs/POW/equix/calibration/build-20260930T0736Z.log",
+      "source_sha256": "86c7a5c61c43a69781ad0a868f8d95a802a46974eda8d5e56f69ee805be36c9f"
+    },
+    "calibration_grade": true,
+    "cpu_topology": {
+      "schema": "cpu-topology/2",
+      "sha256": "0bb5a6001dcf28e3f141c7ea06025c6f9899156a5bdede3a0dc6519fd95cc5b6",
+      "snapshot": {
+        "cpus": {
+          "0": {
+            "core_id": 0,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              0,
+              64
+            ]
+          },
+          "1": {
+            "core_id": 1,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              1,
+              65
+            ]
+          },
+          "10": {
+            "core_id": 10,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              10,
+              74
+            ]
+          },
+          "100": {
+            "core_id": 4,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              36,
+              100
+            ]
+          },
+          "101": {
+            "core_id": 5,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              37,
+              101
+            ]
+          },
+          "102": {
+            "core_id": 6,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              38,
+              102
+            ]
+          },
+          "103": {
+            "core_id": 7,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              39,
+              103
+            ]
+          },
+          "104": {
+            "core_id": 8,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              40,
+              104
+            ]
+          },
+          "105": {
+            "core_id": 9,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              41,
+              105
+            ]
+          },
+          "106": {
+            "core_id": 10,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              42,
+              106
+            ]
+          },
+          "107": {
+            "core_id": 11,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              43,
+              107
+            ]
+          },
+          "108": {
+            "core_id": 12,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              44,
+              108
+            ]
+          },
+          "109": {
+            "core_id": 13,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              45,
+              109
+            ]
+          },
+          "11": {
+            "core_id": 11,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              11,
+              75
+            ]
+          },
+          "110": {
+            "core_id": 14,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              46,
+              110
+            ]
+          },
+          "111": {
+            "core_id": 15,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              47,
+              111
+            ]
+          },
+          "112": {
+            "core_id": 16,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              48,
+              112
+            ]
+          },
+          "113": {
+            "core_id": 17,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              49,
+              113
+            ]
+          },
+          "114": {
+            "core_id": 18,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              50,
+              114
+            ]
+          },
+          "115": {
+            "core_id": 19,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              51,
+              115
+            ]
+          },
+          "116": {
+            "core_id": 20,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              52,
+              116
+            ]
+          },
+          "117": {
+            "core_id": 21,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              53,
+              117
+            ]
+          },
+          "118": {
+            "core_id": 22,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              54,
+              118
+            ]
+          },
+          "119": {
+            "core_id": 23,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              55,
+              119
+            ]
+          },
+          "12": {
+            "core_id": 12,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              12,
+              76
+            ]
+          },
+          "120": {
+            "core_id": 24,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              56,
+              120
+            ]
+          },
+          "121": {
+            "core_id": 25,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              57,
+              121
+            ]
+          },
+          "122": {
+            "core_id": 26,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              58,
+              122
+            ]
+          },
+          "123": {
+            "core_id": 27,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              59,
+              123
+            ]
+          },
+          "124": {
+            "core_id": 28,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              60,
+              124
+            ]
+          },
+          "125": {
+            "core_id": 29,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              61,
+              125
+            ]
+          },
+          "126": {
+            "core_id": 30,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              62,
+              126
+            ]
+          },
+          "127": {
+            "core_id": 31,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              63,
+              127
+            ]
+          },
+          "13": {
+            "core_id": 13,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              13,
+              77
+            ]
+          },
+          "14": {
+            "core_id": 14,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              14,
+              78
+            ]
+          },
+          "15": {
+            "core_id": 15,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              15,
+              79
+            ]
+          },
+          "16": {
+            "core_id": 16,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              16,
+              80
+            ]
+          },
+          "17": {
+            "core_id": 17,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              17,
+              81
+            ]
+          },
+          "18": {
+            "core_id": 18,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              18,
+              82
+            ]
+          },
+          "19": {
+            "core_id": 19,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              19,
+              83
+            ]
+          },
+          "2": {
+            "core_id": 2,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              2,
+              66
+            ]
+          },
+          "20": {
+            "core_id": 20,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              20,
+              84
+            ]
+          },
+          "21": {
+            "core_id": 21,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              21,
+              85
+            ]
+          },
+          "22": {
+            "core_id": 22,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              22,
+              86
+            ]
+          },
+          "23": {
+            "core_id": 23,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              23,
+              87
+            ]
+          },
+          "24": {
+            "core_id": 24,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              24,
+              88
+            ]
+          },
+          "25": {
+            "core_id": 25,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              25,
+              89
+            ]
+          },
+          "26": {
+            "core_id": 26,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              26,
+              90
+            ]
+          },
+          "27": {
+            "core_id": 27,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              27,
+              91
+            ]
+          },
+          "28": {
+            "core_id": 28,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              28,
+              92
+            ]
+          },
+          "29": {
+            "core_id": 29,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              29,
+              93
+            ]
+          },
+          "3": {
+            "core_id": 3,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              3,
+              67
+            ]
+          },
+          "30": {
+            "core_id": 30,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              30,
+              94
+            ]
+          },
+          "31": {
+            "core_id": 31,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              31,
+              95
+            ]
+          },
+          "32": {
+            "core_id": 0,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              32,
+              96
+            ]
+          },
+          "33": {
+            "core_id": 1,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              33,
+              97
+            ]
+          },
+          "34": {
+            "core_id": 2,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              34,
+              98
+            ]
+          },
+          "35": {
+            "core_id": 3,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              35,
+              99
+            ]
+          },
+          "36": {
+            "core_id": 4,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              36,
+              100
+            ]
+          },
+          "37": {
+            "core_id": 5,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              37,
+              101
+            ]
+          },
+          "38": {
+            "core_id": 6,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              38,
+              102
+            ]
+          },
+          "39": {
+            "core_id": 7,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              39,
+              103
+            ]
+          },
+          "4": {
+            "core_id": 4,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              4,
+              68
+            ]
+          },
+          "40": {
+            "core_id": 8,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              40,
+              104
+            ]
+          },
+          "41": {
+            "core_id": 9,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              41,
+              105
+            ]
+          },
+          "42": {
+            "core_id": 10,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              42,
+              106
+            ]
+          },
+          "43": {
+            "core_id": 11,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              43,
+              107
+            ]
+          },
+          "44": {
+            "core_id": 12,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              44,
+              108
+            ]
+          },
+          "45": {
+            "core_id": 13,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              45,
+              109
+            ]
+          },
+          "46": {
+            "core_id": 14,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              46,
+              110
+            ]
+          },
+          "47": {
+            "core_id": 15,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              47,
+              111
+            ]
+          },
+          "48": {
+            "core_id": 16,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              48,
+              112
+            ]
+          },
+          "49": {
+            "core_id": 17,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              49,
+              113
+            ]
+          },
+          "5": {
+            "core_id": 5,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              5,
+              69
+            ]
+          },
+          "50": {
+            "core_id": 18,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              50,
+              114
+            ]
+          },
+          "51": {
+            "core_id": 19,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              51,
+              115
+            ]
+          },
+          "52": {
+            "core_id": 20,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              52,
+              116
+            ]
+          },
+          "53": {
+            "core_id": 21,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              53,
+              117
+            ]
+          },
+          "54": {
+            "core_id": 22,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              54,
+              118
+            ]
+          },
+          "55": {
+            "core_id": 23,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              55,
+              119
+            ]
+          },
+          "56": {
+            "core_id": 24,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              56,
+              120
+            ]
+          },
+          "57": {
+            "core_id": 25,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              57,
+              121
+            ]
+          },
+          "58": {
+            "core_id": 26,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              58,
+              122
+            ]
+          },
+          "59": {
+            "core_id": 27,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              59,
+              123
+            ]
+          },
+          "6": {
+            "core_id": 6,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              6,
+              70
+            ]
+          },
+          "60": {
+            "core_id": 28,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              60,
+              124
+            ]
+          },
+          "61": {
+            "core_id": 29,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              61,
+              125
+            ]
+          },
+          "62": {
+            "core_id": 30,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              62,
+              126
+            ]
+          },
+          "63": {
+            "core_id": 31,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              63,
+              127
+            ]
+          },
+          "64": {
+            "core_id": 0,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              0,
+              64
+            ]
+          },
+          "65": {
+            "core_id": 1,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              1,
+              65
+            ]
+          },
+          "66": {
+            "core_id": 2,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              2,
+              66
+            ]
+          },
+          "67": {
+            "core_id": 3,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              3,
+              67
+            ]
+          },
+          "68": {
+            "core_id": 4,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              4,
+              68
+            ]
+          },
+          "69": {
+            "core_id": 5,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              5,
+              69
+            ]
+          },
+          "7": {
+            "core_id": 7,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              7,
+              71
+            ]
+          },
+          "70": {
+            "core_id": 6,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              6,
+              70
+            ]
+          },
+          "71": {
+            "core_id": 7,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              7,
+              71
+            ]
+          },
+          "72": {
+            "core_id": 8,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              8,
+              72
+            ]
+          },
+          "73": {
+            "core_id": 9,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              9,
+              73
+            ]
+          },
+          "74": {
+            "core_id": 10,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              10,
+              74
+            ]
+          },
+          "75": {
+            "core_id": 11,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              11,
+              75
+            ]
+          },
+          "76": {
+            "core_id": 12,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              12,
+              76
+            ]
+          },
+          "77": {
+            "core_id": 13,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              13,
+              77
+            ]
+          },
+          "78": {
+            "core_id": 14,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              14,
+              78
+            ]
+          },
+          "79": {
+            "core_id": 15,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              15,
+              79
+            ]
+          },
+          "8": {
+            "core_id": 8,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              8,
+              72
+            ]
+          },
+          "80": {
+            "core_id": 16,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              16,
+              80
+            ]
+          },
+          "81": {
+            "core_id": 17,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              17,
+              81
+            ]
+          },
+          "82": {
+            "core_id": 18,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              18,
+              82
+            ]
+          },
+          "83": {
+            "core_id": 19,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              19,
+              83
+            ]
+          },
+          "84": {
+            "core_id": 20,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              20,
+              84
+            ]
+          },
+          "85": {
+            "core_id": 21,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              21,
+              85
+            ]
+          },
+          "86": {
+            "core_id": 22,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              22,
+              86
+            ]
+          },
+          "87": {
+            "core_id": 23,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              23,
+              87
+            ]
+          },
+          "88": {
+            "core_id": 24,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              24,
+              88
+            ]
+          },
+          "89": {
+            "core_id": 25,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              25,
+              89
+            ]
+          },
+          "9": {
+            "core_id": 9,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              9,
+              73
+            ]
+          },
+          "90": {
+            "core_id": 26,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              26,
+              90
+            ]
+          },
+          "91": {
+            "core_id": 27,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              27,
+              91
+            ]
+          },
+          "92": {
+            "core_id": 28,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              28,
+              92
+            ]
+          },
+          "93": {
+            "core_id": 29,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              29,
+              93
+            ]
+          },
+          "94": {
+            "core_id": 30,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              30,
+              94
+            ]
+          },
+          "95": {
+            "core_id": 31,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 0,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              31,
+              95
+            ]
+          },
+          "96": {
+            "core_id": 0,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              32,
+              96
+            ]
+          },
+          "97": {
+            "core_id": 1,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              33,
+              97
+            ]
+          },
+          "98": {
+            "core_id": 2,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              34,
+              98
+            ]
+          },
+          "99": {
+            "core_id": 3,
+            "cpuinfo_max_freq": null,
+            "die": 0,
+            "package": 1,
+            "scaling_driver": null,
+            "scaling_governor": null,
+            "siblings": [
+              35,
+              99
+            ]
+          }
+        },
+        "cpuset_effective": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "hypervisor": false,
+        "numa_nodes": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "1": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ]
+        },
+        "online": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ],
+        "schema": "cpu-topology/2",
+        "turbo": {
+          "cpufreq_boost": null,
+          "intel_pstate_no_turbo": null
+        }
+      }
+    },
+    "dirty_tree": false,
+    "effort_stream_note": "fresh challenge id per trial (secrets.token_bytes(16)), nonce 0; the trial is the first solution of that challenge in u16le-x8 order",
+    "environment_class": "target",
+    "equal_time": {
+      "acceptance": {
+        "bound": 0.05,
+        "candidates": {
+          "accepted": true,
+          "bound": 0.05,
+          "ci95_deviation": [
+            -0.009750419305346925,
+            0.03248999815852427
+          ],
+          "deviation": 0.011369789426588728,
+          "estimator": "count-normalized ratio: (sum wall / sum attempts) x 1/p_E (owner decision 3)",
+          "expected_attempts": 11.999999977648258,
+          "mean_attempts": 11.876,
+          "mean_s": 0.11716232351905345,
+          "n": 1250,
+          "per_attempt_s": 0.009763526978107107,
+          "rule": "95 % CI of the deviation inside +-5 % (owner decision 4)",
+          "se_s": 0.0012314113854359637,
+          "target_mean_s": 0.115845188124,
+          "target_sem_s": 0.00020250118391201575,
+          "verdict": "PASS"
+        },
+        "d3_nearest_raw_mean_effort": 12,
+        "rule": "owner decisions 3 and 4 (C6): the 95 % CI of the count-normalized deviation inside +-5 %",
+        "same_run": true,
+        "validation": {
+          "accepted": true,
+          "bound": 0.05,
+          "ci95_deviation": [
+            -0.009750419305346925,
+            0.03248999815852427
+          ],
+          "deviation": 0.011369789426588728,
+          "estimator": "count-normalized ratio: (sum wall / sum attempts) x 1/p_E (owner decision 3)",
+          "expected_attempts": 11.999999977648258,
+          "mean_attempts": 11.876,
+          "mean_s": 0.11716232351905345,
+          "n": 1250,
+          "per_attempt_s": 0.009763526978107107,
+          "rule": "95 % CI of the deviation inside +-5 % (owner decision 4)",
+          "se_s": 0.0012314113854359637,
+          "target_mean_s": 0.115845188124,
+          "target_sem_s": 0.00020250118391201575,
+          "verdict": "PASS"
+        }
+      },
+      "candidates": {
+        "12": {
+          "abs_deviation": 0.0009189701335374823,
+          "bound": 0.05,
+          "ci95_delta": [
+            -0.03918176989775435,
+            0.041019710164829304
+          ],
+          "ci95_half_width_rel_target": 0.039992599916514195,
+          "ci95_target_fixed": [
+            -0.03907362978297672,
+            0.04091157005005168
+          ],
+          "deviation": 0.0009189701335374823,
+          "primary": {
+            "accepted": true,
+            "bound": 0.05,
+            "ci95_deviation": [
+              -0.009750419305346925,
+              0.03248999815852427
+            ],
+            "deviation": 0.011369789426588728,
+            "estimator": "count-normalized ratio: (sum wall / sum attempts) x 1/p_E (owner decision 3)",
+            "expected_attempts": 11.999999977648258,
+            "mean_attempts": 11.876,
+            "mean_s": 0.11716232351905345,
+            "n": 1250,
+            "per_attempt_s": 0.009763526978107107,
+            "rule": "95 % CI of the deviation inside +-5 % (owner decision 4)",
+            "se_s": 0.0012314113854359637,
+            "target_mean_s": 0.115845188124,
+            "target_sem_s": 0.00020250118391201575,
+            "verdict": "PASS"
+          },
+          "run_id": "cal-t10k-s3-20261110-1",
+          "stats": {
+            "ci95_mean": [
+              0.11131869613110354,
+              0.12058459665289645
+            ],
+            "max": 0.582327026,
+            "mean": 0.115951646392,
+            "median": 0.1013132225,
+            "min": 0.024439988,
+            "n": 1250,
+            "p10": 0.029569018,
+            "p90": 0.220694494,
+            "p99": 0.411964594,
+            "sem": 0.0023615029322228134,
+            "stddev": 0.08349173685833336
+          },
+          "within_bound": true
+        }
+      },
+      "chosen_effort": 12,
+      "mapping_effort_at_base_t": 12,
+      "runs": {
+        "candidates": {
+          "loadavg": {
+            "end": [
+              0.0859375,
+              0.1201171875,
+              0.11181640625
+            ],
+            "start": [
+              0.00146484375,
+              0.03515625,
+              0.0087890625
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_raw.csv",
+            "sha256": "bc6ce2a3aaa7c8b9c0e65ba4ed1fc369d563761381b29f7010cb872a2f6935f4"
+          },
+          "run_id": "cal-t10k-s3-20261110-1",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:12": {
+                "distinct": 1255,
+                "rows": 1255
+              },
+              "vdf:10000": {
+                "distinct": 255,
+                "rows": 255
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 1250,
+            "fresh_inputs": true,
+            "measured_rows": 1500,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 250,
+            "warmup_per_point": 5,
+            "warmup_rows": 10
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_summary.json",
+            "sha256": "d4616ad67ad3cac9ccffbd9115b40d07c894b070eddb6a9d0d37a53b9b2f49ff"
+          },
+          "vdf_control": {
+            "ci95_mean": [
+              0.11544635457654447,
+              0.11624402167145555
+            ],
+            "max": 0.120231496,
+            "mean": 0.115845188124,
+            "median": 0.116132349,
+            "min": 0.085492219,
+            "n": 250,
+            "p10": 0.113491927,
+            "p90": 0.118672628,
+            "p99": 0.120039741,
+            "sem": 0.00020250118391201575,
+            "stddev": 0.003201824850213079
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 1255,
+              "vdf": 255
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-1024-l40-20261110-1": {
+          "loadavg": {
+            "end": [
+              0.8056640625,
+              0.7373046875,
+              0.74072265625
+            ],
+            "start": [
+              0.0029296875,
+              0.34765625,
+              0.70166015625
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-1024-l40-20261110-1_raw.csv",
+            "sha256": "d276323d1e8d5cbdbb7d0e7c33a7a041fbb45db41a3db1d815cf8ff209986cef"
+          },
+          "run_id": "e8-lat-1024-l40-20261110-1",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:1024": {
+                "distinct": 87,
+                "rows": 87
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 85,
+            "fresh_inputs": true,
+            "measured_rows": 85,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 0,
+            "warmup_per_point": 2,
+            "warmup_rows": 2
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-1024-l40-20261110-1_summary.json",
+            "sha256": "948b7611afd8b78e557cc841070c4be14a130069d2f22ca117007c1ae8462769"
+          },
+          "vdf_control": {
+            "ci95_mean": null,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p10": null,
+            "p90": null,
+            "p99": null,
+            "sem": null,
+            "stddev": 0.0
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 87,
+              "vdf": 0
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-256-l40-20261110-1": {
+          "loadavg": {
+            "end": [
+              0.61181640625,
+              0.9541015625,
+              0.97900390625
+            ],
+            "start": [
+              0.0,
+              0.0283203125,
+              0.05517578125
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-256-l40-20261110-1_raw.csv",
+            "sha256": "65845493f93b38e11c6ea021df0d43a08fe15a853f40ce0af4d474625dc1ef6c"
+          },
+          "run_id": "e8-lat-256-l40-20261110-1",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:256": {
+                "distinct": 360,
+                "rows": 360
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 340,
+            "fresh_inputs": true,
+            "measured_rows": 340,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 0,
+            "warmup_per_point": 20,
+            "warmup_rows": 20
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-256-l40-20261110-1_summary.json",
+            "sha256": "1665cbc03f8a3e63d1164b82adfd507627cafa276d0f2f0b0b47aaa6dd538588"
+          },
+          "vdf_control": {
+            "ci95_mean": null,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p10": null,
+            "p90": null,
+            "p99": null,
+            "sem": null,
+            "stddev": 0.0
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 360,
+              "vdf": 0
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-4096-l40-20261110-1": {
+          "loadavg": {
+            "end": [
+              0.7998046875,
+              0.7158203125,
+              0.65771484375
+            ],
+            "start": [
+              0.0078125,
+              0.279296875,
+              0.5341796875
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-4096-l40-20261110-1_raw.csv",
+            "sha256": "38bfd7b31c5799a6346ee1741ee18b195cf0fc15960c15f8707ba769fbc8f879"
+          },
+          "run_id": "e8-lat-4096-l40-20261110-1",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:4096": {
+                "distinct": 23,
+                "rows": 23
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 21,
+            "fresh_inputs": true,
+            "measured_rows": 21,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 0,
+            "warmup_per_point": 2,
+            "warmup_rows": 2
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-4096-l40-20261110-1_summary.json",
+            "sha256": "1abfce133f6fa4f40fb013cac812376cd1c9917c90337d1b2b19791da44eef13"
+          },
+          "vdf_control": {
+            "ci95_mean": null,
+            "max": null,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "n": 0,
+            "p10": null,
+            "p90": null,
+            "p99": null,
+            "sem": null,
+            "stddev": 0.0
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 23,
+              "vdf": 0
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "fit:e8-lat-small-l40-20261110-1": {
+          "loadavg": {
+            "end": [
+              0.0771484375,
+              0.072265625,
+              0.07373046875
+            ],
+            "start": [
+              0.00146484375,
+              0.32373046875,
+              0.5947265625
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-small-l40-20261110-1_raw.csv",
+            "sha256": "3d03c7150aa16f6eb1df8f47f2ca76bba17493323f6685d53209321f550af3fc"
+          },
+          "run_id": "e8-lat-small-l40-20261110-1",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:1": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "equix:16": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "equix:4": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "equix:64": {
+                "distinct": 370,
+                "rows": 370
+              },
+              "vdf:10000": {
+                "distinct": 120,
+                "rows": 120
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 350,
+            "fresh_inputs": true,
+            "measured_rows": 1500,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 100,
+            "warmup_per_point": 20,
+            "warmup_rows": 100
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-small-l40-20261110-1_summary.json",
+            "sha256": "c241573a0cab7d5072e098c6c16c75346919fb36bfe5ee37b6596c728cbb04ba"
+          },
+          "vdf_control": {
+            "ci95_mean": [
+              0.11469337055263178,
+              0.11530930372736824
+            ],
+            "max": 0.118206868,
+            "mean": 0.11500133714,
+            "median": 0.11499517000000001,
+            "min": 0.112196953,
+            "n": 100,
+            "p10": 0.112891916,
+            "p90": 0.117047972,
+            "p99": 0.117857911,
+            "sem": 0.00015520812233864404,
+            "stddev": 0.0015520812233864405
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 1480,
+              "vdf": 120
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        },
+        "validation": {
+          "loadavg": {
+            "end": [
+              0.0859375,
+              0.1201171875,
+              0.11181640625
+            ],
+            "start": [
+              0.00146484375,
+              0.03515625,
+              0.0087890625
+            ]
+          },
+          "raw_csv": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_raw.csv",
+            "sha256": "bc6ce2a3aaa7c8b9c0e65ba4ed1fc369d563761381b29f7010cb872a2f6935f4"
+          },
+          "run_id": "cal-t10k-s3-20261110-1",
+          "sampling": {
+            "distinct_inputs": {
+              "equix:12": {
+                "distinct": 1255,
+                "rows": 1255
+              },
+              "vdf:10000": {
+                "distinct": 255,
+                "rows": 255
+              }
+            },
+            "equix_challenge_id": "secrets.token_bytes(16) per sample",
+            "equix_n_per_effort": 1250,
+            "fresh_inputs": true,
+            "measured_rows": 1500,
+            "statistics_over": "measured rows that passed verification",
+            "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+            "vdf_n": 250,
+            "warmup_per_point": 5,
+            "warmup_rows": 10
+          },
+          "summary": {
+            "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_summary.json",
+            "sha256": "d4616ad67ad3cac9ccffbd9115b40d07c894b070eddb6a9d0d37a53b9b2f49ff"
+          },
+          "vdf_control": {
+            "ci95_mean": [
+              0.11544635457654447,
+              0.11624402167145555
+            ],
+            "max": 0.120231496,
+            "mean": 0.115845188124,
+            "median": 0.116132349,
+            "min": 0.085492219,
+            "n": 250,
+            "p10": 0.113491927,
+            "p90": 0.118672628,
+            "p99": 0.120039741,
+            "sem": 0.00020250118391201575,
+            "stddev": 0.003201824850213079
+          },
+          "verification": {
+            "equix_verifier": "EquixBackend(role=server).verify",
+            "failed": 0,
+            "inside_timed_region": false,
+            "vdf_verifier": "src.vdf.wesolowski_library.verify_wesolowski_proof",
+            "verified": {
+              "equix": 1255,
+              "vdf": 255
+            },
+            "verifier_library_so_sha256": "18623f29f722072501494f2e2515d8b7db5a6c1944f7672bf4f4ef0e009dc2ee"
+          }
+        }
+      },
+      "target": {
+        "base_t": 10000,
+        "c_vdf_s_per_squaring": "0.0000115845188124",
+        "ci95_mean": [
+          0.11544635457654447,
+          0.11624402167145555
+        ],
+        "max": 0.120231496,
+        "mean": 0.115845188124,
+        "median": 0.116132349,
+        "min": 0.085492219,
+        "n": 250,
+        "p10": 0.113491927,
+        "p90": 0.118672628,
+        "p99": 0.120039741,
+        "reference_id": "vdf-d1-target-20261110-1",
+        "sem": 0.00020250118391201575,
+        "stddev": 0.003201824850213079
+      },
+      "time_matched": {
+        "efforts": [
+          12
+        ],
+        "rule": "owner decision L0 (2026-11-10): the arms are time-matched at W = base_t only; above it the model error is reported and does not affect the parallelism comparison",
+        "works": [
+          10000
+        ]
+      },
+      "time_model": {
+        "all_inside_ci95": false,
+        "all_inside_ci95_role": "information (C6)",
+        "anchored": {
+          "base_t": 10000,
+          "effort": 12,
+          "r_sol_per_s": "151.163186",
+          "rule": "solve_overhead_s = base_t x c_vdf - E / r_sol_per_s (C6, owner D2)",
+          "solve_overhead_s": "0.03646078"
+        },
+        "chi2": 64.514697191803,
+        "chi2_p": 5.419375321206696e-12,
+        "cov_overhead_tau": -3.284620311533443e-08,
+        "dof": 6,
+        "efforts": {
+          "10000": 12,
+          "100000": 170,
+          "1000000": 1746,
+          "10000000": 17506
+        },
+        "method": "weighted least squares over the measured means, weights 1/sem^2",
+        "model": "expected_time(E) = solve_overhead_s + E / r_sol_per_s",
+        "model_error_bound": 0.05,
+        "model_error_role": "information (owner decision L0)",
+        "model_errors": [
+          {
+            "effort": 1,
+            "measured_mean_s": 0.0329994725,
+            "n": 350,
+            "predicted_s": 0.043076147315690205,
+            "relative_error": 0.3053586634056107,
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "within_bound": false
+          },
+          {
+            "effort": 4,
+            "measured_mean_s": 0.05551019598571429,
+            "n": 350,
+            "predicted_s": 0.06292224926276084,
+            "relative_error": 0.13352597924449872,
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "within_bound": false
+          },
+          {
+            "effort": 12,
+            "measured_mean_s": 0.115951646392,
+            "n": 1250,
+            "predicted_s": 0.11584518778828252,
+            "relative_error": -0.0009181292981176314,
+            "runs": [
+              "cal-t10k-s3-20261110-1"
+            ],
+            "within_bound": true
+          },
+          {
+            "effort": 16,
+            "measured_mean_s": 0.12837097290571428,
+            "n": 350,
+            "predicted_s": 0.14230665705104337,
+            "relative_error": 0.10855790705555024,
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "within_bound": false
+          },
+          {
+            "effort": 64,
+            "measured_mean_s": 0.36768494262285717,
+            "n": 350,
+            "predicted_s": 0.45984428820417345,
+            "relative_error": 0.2506475922671825,
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "within_bound": false
+          },
+          {
+            "effort": 256,
+            "measured_mean_s": 1.954229202770588,
+            "n": 340,
+            "predicted_s": 1.729994812816694,
+            "relative_error": -0.11474313741499109,
+            "runs": [
+              "e8-lat-256-l40-20261110-1"
+            ],
+            "within_bound": false
+          },
+          {
+            "effort": 1024,
+            "measured_mean_s": 6.646560509894117,
+            "n": 85,
+            "predicted_s": 6.810596911266775,
+            "relative_error": 0.024679892875190346,
+            "runs": [
+              "e8-lat-1024-l40-20261110-1"
+            ],
+            "within_bound": true
+          },
+          {
+            "effort": 4096,
+            "measured_mean_s": 16.68672004595238,
+            "n": 21,
+            "predicted_s": 27.1330053050671,
+            "relative_error": 0.6260238818861605,
+            "runs": [
+              "e8-lat-4096-l40-20261110-1"
+            ],
+            "within_bound": false
+          }
+        ],
+        "model_errors_beyond_bound": [
+          1,
+          4,
+          16,
+          64,
+          256,
+          4096
+        ],
+        "n_points": 8,
+        "overhead_s": 0.026877113828679623,
+        "overhead_se_s": 0.0005213643892267926,
+        "per_run_view": {
+          "all_inside_ci95": false,
+          "chi2": 64.514697191803,
+          "chi2_p": 5.419375321206696e-12,
+          "dof": 6,
+          "points": [
+            {
+              "ci95_mean_s": [
+                0.03203368396524084,
+                0.033965261034759164
+              ],
+              "effort": 1,
+              "inside_ci95": true,
+              "mean_s": 0.0329994725,
+              "n": 350,
+              "predicted_s": 0.03349248116013044,
+              "residual_s": -0.0004930086601304395,
+              "run_id": "e8-lat-small-l40-20261110-1",
+              "runs": [
+                "e8-lat-small-l40-20261110-1"
+              ],
+              "sd_s": 0.009186694579899488,
+              "sem_s": 0.000491049480498815,
+              "z": -1.0039897804792184
+            },
+            {
+              "ci95_mean_s": [
+                0.052210234358944896,
+                0.05881015761248369
+              ],
+              "effort": 4,
+              "inside_ci95": true,
+              "mean_s": 0.05551019598571429,
+              "n": 350,
+              "predicted_s": 0.053338583154482894,
+              "residual_s": 0.0021716128312313995,
+              "run_id": "e8-lat-small-l40-20261110-1",
+              "runs": [
+                "e8-lat-small-l40-20261110-1"
+              ],
+              "sd_s": 0.031389624642912686,
+              "sem_s": 0.001677846013045937,
+              "z": 1.2942861349290842
+            },
+            {
+              "ci95_mean_s": [
+                0.11131869613110354,
+                0.12058459665289645
+              ],
+              "effort": 12,
+              "inside_ci95": false,
+              "mean_s": 0.115951646392,
+              "n": 1250,
+              "predicted_s": 0.10626152180608944,
+              "residual_s": 0.00969012458591055,
+              "run_id": "cal-t10k-s3-20261110-1",
+              "runs": [
+                "cal-t10k-s3-20261110-1"
+              ],
+              "sd_s": 0.08349173685833336,
+              "sem_s": 0.0023615029322228134,
+              "z": 4.103371820415028
+            },
+            {
+              "ci95_mean_s": [
+                0.11930469063535444,
+                0.13743725517607414
+              ],
+              "effort": 16,
+              "inside_ci95": true,
+              "mean_s": 0.12837097290571428,
+              "n": 350,
+              "predicted_s": 0.13272299113189273,
+              "residual_s": -0.00435201822617845,
+              "run_id": "e8-lat-small-l40-20261110-1",
+              "runs": [
+                "e8-lat-small-l40-20261110-1"
+              ],
+              "sd_s": 0.08623954747373688,
+              "sem_s": 0.00460969771195928,
+              "z": -0.9441005675681698
+            },
+            {
+              "ci95_mean_s": [
+                0.33392749625529244,
+                0.4014423889904219
+              ],
+              "effort": 64,
+              "inside_ci95": false,
+              "mean_s": 0.36768494262285717,
+              "n": 350,
+              "predicted_s": 0.450260623041532,
+              "residual_s": -0.08257568041867486,
+              "run_id": "e8-lat-small-l40-20261110-1",
+              "runs": [
+                "e8-lat-small-l40-20261110-1"
+              ],
+              "sd_s": 0.3211048158212903,
+              "sem_s": 0.017163774372091666,
+              "z": -4.811044390850482
+            },
+            {
+              "ci95_mean_s": [
+                1.7534987021333572,
+                2.154959703407819
+              ],
+              "effort": 256,
+              "inside_ci95": false,
+              "mean_s": 1.954229202770588,
+              "n": 340,
+              "predicted_s": 1.7204111506800892,
+              "residual_s": 0.23381805209049888,
+              "run_id": "e8-lat-256-l40-20261110-1",
+              "runs": [
+                "e8-lat-256-l40-20261110-1"
+              ],
+              "sd_s": 1.8817046394603925,
+              "sem_s": 0.10204976222940808,
+              "z": 2.2912160399244774
+            },
+            {
+              "ci95_mean_s": [
+                5.1406999916354765,
+                8.152421028152757
+              ],
+              "effort": 1024,
+              "inside_ci95": true,
+              "mean_s": 6.646560509894117,
+              "n": 85,
+              "predicted_s": 6.801013261234318,
+              "residual_s": -0.15445275134020076,
+              "run_id": "e8-lat-1024-l40-20261110-1",
+              "runs": [
+                "e8-lat-1024-l40-20261110-1"
+              ],
+              "sd_s": 6.981434428849757,
+              "sem_s": 0.757242883440653,
+              "z": -0.203967253727655
+            },
+            {
+              "ci95_mean_s": [
+                11.18620776898386,
+                22.187232322920902
+              ],
+              "effort": 4096,
+              "inside_ci95": false,
+              "mean_s": 16.68672004595238,
+              "n": 21,
+              "predicted_s": 27.123421703451232,
+              "residual_s": -10.436701657498851,
+              "run_id": "e8-lat-4096-l40-20261110-1",
+              "runs": [
+                "e8-lat-4096-l40-20261110-1"
+              ],
+              "sd_s": 12.083871317726638,
+              "sem_s": 2.6369169048375283,
+              "z": -3.9579182940320603
+            }
+          ]
+        },
+        "points": [
+          {
+            "ci95_mean_s": [
+              0.03203368396524084,
+              0.033965261034759164
+            ],
+            "effort": 1,
+            "inside_ci95": true,
+            "mean_s": 0.0329994725,
+            "n": 350,
+            "predicted_s": 0.03349248116013044,
+            "residual_s": -0.0004930086601304395,
+            "run_id": "e8-lat-small-l40-20261110-1",
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "sd_s": 0.009186694579899488,
+            "sem_s": 0.000491049480498815,
+            "z": -1.0039897804792184
+          },
+          {
+            "ci95_mean_s": [
+              0.052210234358944896,
+              0.05881015761248369
+            ],
+            "effort": 4,
+            "inside_ci95": true,
+            "mean_s": 0.05551019598571429,
+            "n": 350,
+            "predicted_s": 0.053338583154482894,
+            "residual_s": 0.0021716128312313995,
+            "run_id": "e8-lat-small-l40-20261110-1",
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "sd_s": 0.031389624642912686,
+            "sem_s": 0.001677846013045937,
+            "z": 1.2942861349290842
+          },
+          {
+            "ci95_mean_s": [
+              0.11131869613110354,
+              0.12058459665289645
+            ],
+            "effort": 12,
+            "inside_ci95": false,
+            "mean_s": 0.115951646392,
+            "n": 1250,
+            "predicted_s": 0.10626152180608944,
+            "residual_s": 0.00969012458591055,
+            "run_id": "cal-t10k-s3-20261110-1",
+            "runs": [
+              "cal-t10k-s3-20261110-1"
+            ],
+            "sd_s": 0.08349173685833336,
+            "sem_s": 0.0023615029322228134,
+            "z": 4.103371820415028
+          },
+          {
+            "ci95_mean_s": [
+              0.11930469063535444,
+              0.13743725517607414
+            ],
+            "effort": 16,
+            "inside_ci95": true,
+            "mean_s": 0.12837097290571428,
+            "n": 350,
+            "predicted_s": 0.13272299113189273,
+            "residual_s": -0.00435201822617845,
+            "run_id": "e8-lat-small-l40-20261110-1",
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "sd_s": 0.08623954747373688,
+            "sem_s": 0.00460969771195928,
+            "z": -0.9441005675681698
+          },
+          {
+            "ci95_mean_s": [
+              0.33392749625529244,
+              0.4014423889904219
+            ],
+            "effort": 64,
+            "inside_ci95": false,
+            "mean_s": 0.36768494262285717,
+            "n": 350,
+            "predicted_s": 0.450260623041532,
+            "residual_s": -0.08257568041867486,
+            "run_id": "e8-lat-small-l40-20261110-1",
+            "runs": [
+              "e8-lat-small-l40-20261110-1"
+            ],
+            "sd_s": 0.3211048158212903,
+            "sem_s": 0.017163774372091666,
+            "z": -4.811044390850482
+          },
+          {
+            "ci95_mean_s": [
+              1.7534987021333572,
+              2.154959703407819
+            ],
+            "effort": 256,
+            "inside_ci95": false,
+            "mean_s": 1.954229202770588,
+            "n": 340,
+            "predicted_s": 1.7204111506800892,
+            "residual_s": 0.23381805209049888,
+            "run_id": "e8-lat-256-l40-20261110-1",
+            "runs": [
+              "e8-lat-256-l40-20261110-1"
+            ],
+            "sd_s": 1.8817046394603925,
+            "sem_s": 0.10204976222940808,
+            "z": 2.2912160399244774
+          },
+          {
+            "ci95_mean_s": [
+              5.1406999916354765,
+              8.152421028152757
+            ],
+            "effort": 1024,
+            "inside_ci95": true,
+            "mean_s": 6.646560509894117,
+            "n": 85,
+            "predicted_s": 6.801013261234318,
+            "residual_s": -0.15445275134020076,
+            "run_id": "e8-lat-1024-l40-20261110-1",
+            "runs": [
+              "e8-lat-1024-l40-20261110-1"
+            ],
+            "sd_s": 6.981434428849757,
+            "sem_s": 0.757242883440653,
+            "z": -0.203967253727655
+          },
+          {
+            "ci95_mean_s": [
+              11.18620776898386,
+              22.187232322920902
+            ],
+            "effort": 4096,
+            "inside_ci95": false,
+            "mean_s": 16.68672004595238,
+            "n": 21,
+            "predicted_s": 27.123421703451232,
+            "residual_s": -10.436701657498851,
+            "run_id": "e8-lat-4096-l40-20261110-1",
+            "runs": [
+              "e8-lat-4096-l40-20261110-1"
+            ],
+            "sd_s": 12.083871317726638,
+            "sem_s": 2.6369169048375283,
+            "z": -3.9579182940320603
+          }
+        ],
+        "r_sol_per_s": 151.16318563986525,
+        "r_sol_se_per_s": 3.0512955250625278,
+        "tau_s_per_effort": 0.006615367331450819,
+        "tau_se_s_per_effort": 0.0001335341052099219
+      },
+      "validation": {
+        "abs_deviation": 0.0009189701335374823,
+        "bound": 0.05,
+        "ci95_delta": [
+          -0.03918176989775435,
+          0.041019710164829304
+        ],
+        "ci95_half_width_rel_target": 0.039992599916514195,
+        "ci95_target_fixed": [
+          -0.03907362978297672,
+          0.04091157005005168
+        ],
+        "deviation": 0.0009189701335374823,
+        "primary": {
+          "accepted": true,
+          "bound": 0.05,
+          "ci95_deviation": [
+            -0.009750419305346925,
+            0.03248999815852427
+          ],
+          "deviation": 0.011369789426588728,
+          "estimator": "count-normalized ratio: (sum wall / sum attempts) x 1/p_E (owner decision 3)",
+          "expected_attempts": 11.999999977648258,
+          "mean_attempts": 11.876,
+          "mean_s": 0.11716232351905345,
+          "n": 1250,
+          "per_attempt_s": 0.009763526978107107,
+          "rule": "95 % CI of the deviation inside +-5 % (owner decision 4)",
+          "se_s": 0.0012314113854359637,
+          "target_mean_s": 0.115845188124,
+          "target_sem_s": 0.00020250118391201575,
+          "verdict": "PASS"
+        },
+        "run_id": "cal-t10k-s3-20261110-1",
+        "stats": {
+          "ci95_mean": [
+            0.11131869613110354,
+            0.12058459665289645
+          ],
+          "max": 0.582327026,
+          "mean": 0.115951646392,
+          "median": 0.1013132225,
+          "min": 0.024439988,
+          "n": 1250,
+          "p10": 0.029569018,
+          "p90": 0.220694494,
+          "p99": 0.411964594,
+          "sem": 0.0023615029322228134,
+          "stddev": 0.08349173685833336
+        },
+        "within_bound": true
+      },
+      "validation_n": 1250
+    },
+    "failure_accounting": {
+      "definition": "plan 11.2: native_zero_returns / native_solves over the measured r_sol solves; a native error (r_sol) or a worker error (latency) aborts the probe, so a written record has 0 worker crashes",
+      "native_solves": 6000,
+      "native_zero_returns": 740,
+      "worker_crashes": 0
+    },
+    "host_class": "target",
+    "host_fingerprint": "9c02a4093b1fa1acd6bd91ae0c0630b66446584800245fe0e30d1509a408450a",
+    "in_node_record": "/home/gaonorya/DoS-VDF/experiments/results/pow-equix/l40-20261110-1/in-node-equix-e8probe-l40-20261110-1.json",
+    "in_node_records": {
+      "candidates": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-cal-t10k-s3-20261110-1.json",
+        "gate_evidence": {
+          "bytes": 29916,
+          "file": "gate-cal-t10k-s3-20261110-1.tar.gz",
+          "members": 6,
+          "sha256": "27bd0fc0f60f651650b591ed98e5f74299956701d1feace5745181bed9038377"
+        },
+        "run_id": "cal-t10k-s3-20261110-1",
+        "sha256": "2f4763f438ecc007e9b791fc52190d61d8b85e75bd3a8f9ccbd1ce4079a16b6b",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/calibration-t10k-s3-20261110/cal-t10k-s3-20261110-1/in-node/in-node-cal-t10k-s3-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/calibrate_pow_vs_vdf.py",
+        "untimed": false
+      },
+      "effort_check": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-e8-effort-check-l40-20261110-1.json",
+        "run_id": "e8-effort-check-l40-20261110-1",
+        "sha256": "93007609bde3a29bc1edc822e9601bca089ecaa6441c50722c5b32406bb7a63c",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/pow-equix/l40-20261110-1/in-node-e8-effort-check-l40-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/effort_check.py",
+        "untimed": true
+      },
+      "fit:e8-lat-1024-l40-20261110-1": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-e8-lat-1024-l40-20261110-1.json",
+        "gate_evidence": {
+          "bytes": 9121,
+          "file": "gate-e8-lat-1024-l40-20261110-1.tar.gz",
+          "members": 6,
+          "sha256": "1dff05cbd194c3f7e9fc66f97fc57b86319d961b7cc14c58fdbc64333754dbc2"
+        },
+        "run_id": "e8-lat-1024-l40-20261110-1",
+        "sha256": "3c685719311ca36499d23c362b48cfe983c31b6de237cd69099b67c70830d0ba",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/pow-equix/l40-20261110-1/fit-1024/in-node-e8-lat-1024-l40-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/calibrate_pow_vs_vdf.py",
+        "untimed": false
+      },
+      "fit:e8-lat-256-l40-20261110-1": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-e8-lat-256-l40-20261110-1.json",
+        "gate_evidence": {
+          "bytes": 15414,
+          "file": "gate-e8-lat-256-l40-20261110-1.tar.gz",
+          "members": 6,
+          "sha256": "36fef6650eb2684163842412804263679b4362cf441b117b682122d7c49d8a55"
+        },
+        "run_id": "e8-lat-256-l40-20261110-1",
+        "sha256": "74ebbf14c6a28b62e4aea3e3f1a53177b1b1274304d777f5eab367e4a160b753",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/pow-equix/l40-20261110-1/fit-256/in-node-e8-lat-256-l40-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/calibrate_pow_vs_vdf.py",
+        "untimed": false
+      },
+      "fit:e8-lat-4096-l40-20261110-1": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-e8-lat-4096-l40-20261110-1.json",
+        "gate_evidence": {
+          "bytes": 6176,
+          "file": "gate-e8-lat-4096-l40-20261110-1.tar.gz",
+          "members": 6,
+          "sha256": "03a2b157e48b4b870229969a9dc958cd5e67615a87b85cea6c9552004e61223e"
+        },
+        "run_id": "e8-lat-4096-l40-20261110-1",
+        "sha256": "62f44ca235e0c2a0cbc68a7ceb7db2b35eb1c97439f8e8cf16038f926faed62b",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/pow-equix/l40-20261110-1/fit-4096/in-node-e8-lat-4096-l40-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/calibrate_pow_vs_vdf.py",
+        "untimed": false
+      },
+      "fit:e8-lat-small-l40-20261110-1": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-e8-lat-small-l40-20261110-1.json",
+        "gate_evidence": {
+          "bytes": 32118,
+          "file": "gate-e8-lat-small-l40-20261110-1.tar.gz",
+          "members": 6,
+          "sha256": "2cf9188205a737e178567ca08a154ed0741d8eeedcd4b15ba98d62fc4faead17"
+        },
+        "run_id": "e8-lat-small-l40-20261110-1",
+        "sha256": "b518ae4969ee91fc6d99b33ab812ebb389e17ccea0e65bb399ecb5594b11427a",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/pow-equix/l40-20261110-1/fit-small/in-node-e8-lat-small-l40-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/calibrate_pow_vs_vdf.py",
+        "untimed": false
+      },
+      "probe": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-equix-e8probe-l40-20261110-1.json",
+        "gate_evidence": {
+          "bytes": 12802,
+          "file": "gate-equix-e8probe-l40-20261110-1.tar.gz",
+          "members": 6,
+          "sha256": "6f2ded89cd7bc21c166838598b01be1624d0b68bf8a4d32d38c8f263058773c9"
+        },
+        "run_id": "equix-e8probe-l40-20261110-1",
+        "sha256": "d43f1eeb745e043277fa2c2995c50d69fef055bb09ea48577b40868d7b91a211",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/pow-equix/l40-20261110-1/in-node-equix-e8probe-l40-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/pow_equix_probe.py",
+        "untimed": false
+      },
+      "validation": {
+        "cpus": [
+          10
+        ],
+        "file": "in-node-cal-t10k-s3-20261110-1.json",
+        "gate_evidence": {
+          "bytes": 29916,
+          "file": "gate-cal-t10k-s3-20261110-1.tar.gz",
+          "members": 6,
+          "sha256": "27bd0fc0f60f651650b591ed98e5f74299956701d1feace5745181bed9038377"
+        },
+        "run_id": "cal-t10k-s3-20261110-1",
+        "sha256": "2f4763f438ecc007e9b791fc52190d61d8b85e75bd3a8f9ccbd1ce4079a16b6b",
+        "source_path": "/home/gaonorya/DoS-VDF/experiments/results/calibration-t10k-s3-20261110/cal-t10k-s3-20261110-1/in-node/in-node-cal-t10k-s3-20261110-1.json",
+        "tool": "experiments/scripts/pow_equix/calibrate_pow_vs_vdf.py",
+        "untimed": false
+      }
+    },
+    "native_counters": {
+      "alloc_flags": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "allocations": 13,
+      "frees": 13,
+      "loads": 1,
+      "solve_calls": 174362,
+      "verify_calls": 130006
+    },
+    "native_threads": {
+      "child_loop": {
+        "count": 1,
+        "loop_s": 0.5,
+        "native_solves": 44,
+        "polls": 873,
+        "start_method": "spawn",
+        "threads_before": 1,
+        "threads_max": 1
+      },
+      "definition": "plan 11.2 / 16.1: 1 + the extra threads observed by (a) /proc/self/status Threads: read right after each of the in-process native solves, against the count before the first, and (b) /proc/<pid>/task of a spawned child (its adapter built from the adapter's worker spec) polled while it loops native solves, against the child's count before its loop; native_thread_count is the larger",
+      "in_process": {
+        "calls": 20,
+        "count": 1,
+        "threads_after_max": 1,
+        "threads_before": 1
+      },
+      "native_thread_count": 1
+    },
+    "owner_decisions": {
+      "C6": "owner decisions 3 and 4 and D2 (2026-11-10): the chosen integer E is accepted when the 95 % CI of its count-normalized deviation ((sum t / sum attempts) / p_E against the VDF reference's eval mean, delta method) lies inside +-5 % in the candidates and the validation run (one interleaved run may be both); the time model's r_sol is the weighted least-squares fit's and its overhead is set so the model maps W = base_t to the chosen E; its relative error at every fit point is reported against 5 % (owner decision L0). D3's nearest raw mean, its point bound and the half-width rule are information only.",
+      "D1": "25.1 c_vdf policy: equal time. Target = MEAN client VDF evaluation time at T=10000 (sequential evaluation only; not proof generation, network or server verification), one pinned core. Equi-X side = MEAN client solve time per challenge, one worker on the same core, from the challenge to a solution passing equix_verify and the effort check (not network, not server verification).",
+      "D2": "31.35 effort-check rule: exactly Tor hspow v1 (Equi-X + Blake2b): R = ntohl(blake2b_32(challenge || S)), valid iff R * E <= UINT32_MAX (64-bit), effort test before equix_verify, both must pass.",
+      "D3": "31.8 granularity: E is an integer; the E whose measured mean is nearest the target, accepted only if |mean_E - target| / target <= 5 %.",
+      "D4": "frozen records: a FROZEN.md registry by sha256 (docs/POW/equix/calibration-2026-10/FROZEN.md); the loader refuses unlisted records unless the explicit test flag is given; each record states its host class.",
+      "L0": "owner decision of 2026-11-10 (after job 592): the arms are time-matched at the campaign's starting point only, W = base_t (T = 10,000) with the chosen E; above it the comparison metric is each arm's speedup relative to k = 1, so equal times are not required there. The time model's error at the fit points (and at the campaign levels) is reported, not a refusal, and does not affect the parallelism comparison."
+    },
+    "pinned_core": 10,
+    "promotion": {
+      "promoted_utc": "2026-11-10T17:07:23Z",
+      "source_probe_record": {
+        "calibration_id": "equix-e8probe-l40-20261110-1",
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1.json",
+        "sha256": "e9209e20937fe0372bc71fa3162a3ef400b1d761b3d2bc59d3fb5bdc800d91e4"
+      },
+      "tool": "pow-equix-e8-record/1"
+    },
+    "raw_csv": {
+      "challenge_invalid": {
+        "path": "experiments/results/pow-equix/l40-20261110-1/probe/equix-e8probe-l40-20261110-1_challenge_invalid.csv",
+        "sha256": "1d8a2f976285b4c5f0b2cfb07d071907dd4e85279aa788b698c39ea99a381478"
+      },
+      "context_init": {
+        "path": "experiments/results/pow-equix/l40-20261110-1/probe/equix-e8probe-l40-20261110-1_context_init.csv",
+        "sha256": "6011b29dcb713de29e13f7ef40185793b899460f5a507c27e25384168607fccf"
+      },
+      "effort_check": {
+        "path": "experiments/results/pow-equix/l40-20261110-1/probe/equix-e8probe-l40-20261110-1_effort_check.csv",
+        "sha256": "5e441176fcd9c5689e85e6ca0da251d18fba0569410f6a86d39ad1391c0b47bf"
+      },
+      "latency": {
+        "path": "experiments/results/pow-equix/l40-20261110-1/probe/equix-e8probe-l40-20261110-1_latency.csv",
+        "sha256": "032bdff6912a9ccf410d6fce324d7e89c9773c40cd505de51a7423761eb3fae5"
+      },
+      "samples": {
+        "path": "experiments/results/pow-equix/l40-20261110-1/probe/equix-e8probe-l40-20261110-1_samples.csv",
+        "sha256": "762dd23ea8532b63d92fc47e3102684958c16fd1d4d93122058156b3e562c1d9"
+      },
+      "verify": {
+        "path": "experiments/results/pow-equix/l40-20261110-1/probe/equix-e8probe-l40-20261110-1_verify.csv",
+        "sha256": "4f06029c825dc85225a501559c264a8b98b1c715215afa4d44a5932107b3777a"
+      }
+    },
+    "raw_files": {
+      "candidates_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-cal-t10k-s3-20261110-1.tar.gz",
+        "sha256": "27bd0fc0f60f651650b591ed98e5f74299956701d1feace5745181bed9038377"
+      },
+      "candidates_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-cal-t10k-s3-20261110-1.json",
+        "sha256": "2f4763f438ecc007e9b791fc52190d61d8b85e75bd3a8f9ccbd1ce4079a16b6b"
+      },
+      "candidates_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_raw.csv",
+        "sha256": "bc6ce2a3aaa7c8b9c0e65ba4ed1fc369d563761381b29f7010cb872a2f6935f4"
+      },
+      "candidates_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_summary.json",
+        "sha256": "d4616ad67ad3cac9ccffbd9115b40d07c894b070eddb6a9d0d37a53b9b2f49ff"
+      },
+      "effort_check_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-effort-check-l40-20261110-1_effort_check.csv",
+        "sha256": "40353244200bb62bc3a4c9d83874b803223b1a015aefefb9ddc021369b165640"
+      },
+      "effort_check_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-e8-effort-check-l40-20261110-1.json",
+        "sha256": "93007609bde3a29bc1edc822e9601bca089ecaa6441c50722c5b32406bb7a63c"
+      },
+      "effort_check_result": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-effort-check-l40-20261110-1_effort_check.json",
+        "sha256": "0e3c8f7f678803a074d8739c0ba3d44d0bfe0c09865156ef59bee6a96c5f13c3"
+      },
+      "fit:e8-lat-1024-l40-20261110-1_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-e8-lat-1024-l40-20261110-1.tar.gz",
+        "sha256": "1dff05cbd194c3f7e9fc66f97fc57b86319d961b7cc14c58fdbc64333754dbc2"
+      },
+      "fit:e8-lat-1024-l40-20261110-1_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-e8-lat-1024-l40-20261110-1.json",
+        "sha256": "3c685719311ca36499d23c362b48cfe983c31b6de237cd69099b67c70830d0ba"
+      },
+      "fit:e8-lat-1024-l40-20261110-1_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-1024-l40-20261110-1_raw.csv",
+        "sha256": "d276323d1e8d5cbdbb7d0e7c33a7a041fbb45db41a3db1d815cf8ff209986cef"
+      },
+      "fit:e8-lat-1024-l40-20261110-1_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-1024-l40-20261110-1_summary.json",
+        "sha256": "948b7611afd8b78e557cc841070c4be14a130069d2f22ca117007c1ae8462769"
+      },
+      "fit:e8-lat-256-l40-20261110-1_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-e8-lat-256-l40-20261110-1.tar.gz",
+        "sha256": "36fef6650eb2684163842412804263679b4362cf441b117b682122d7c49d8a55"
+      },
+      "fit:e8-lat-256-l40-20261110-1_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-e8-lat-256-l40-20261110-1.json",
+        "sha256": "74ebbf14c6a28b62e4aea3e3f1a53177b1b1274304d777f5eab367e4a160b753"
+      },
+      "fit:e8-lat-256-l40-20261110-1_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-256-l40-20261110-1_raw.csv",
+        "sha256": "65845493f93b38e11c6ea021df0d43a08fe15a853f40ce0af4d474625dc1ef6c"
+      },
+      "fit:e8-lat-256-l40-20261110-1_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-256-l40-20261110-1_summary.json",
+        "sha256": "1665cbc03f8a3e63d1164b82adfd507627cafa276d0f2f0b0b47aaa6dd538588"
+      },
+      "fit:e8-lat-4096-l40-20261110-1_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-e8-lat-4096-l40-20261110-1.tar.gz",
+        "sha256": "03a2b157e48b4b870229969a9dc958cd5e67615a87b85cea6c9552004e61223e"
+      },
+      "fit:e8-lat-4096-l40-20261110-1_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-e8-lat-4096-l40-20261110-1.json",
+        "sha256": "62f44ca235e0c2a0cbc68a7ceb7db2b35eb1c97439f8e8cf16038f926faed62b"
+      },
+      "fit:e8-lat-4096-l40-20261110-1_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-4096-l40-20261110-1_raw.csv",
+        "sha256": "38bfd7b31c5799a6346ee1741ee18b195cf0fc15960c15f8707ba769fbc8f879"
+      },
+      "fit:e8-lat-4096-l40-20261110-1_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-4096-l40-20261110-1_summary.json",
+        "sha256": "1abfce133f6fa4f40fb013cac812376cd1c9917c90337d1b2b19791da44eef13"
+      },
+      "fit:e8-lat-small-l40-20261110-1_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-e8-lat-small-l40-20261110-1.tar.gz",
+        "sha256": "2cf9188205a737e178567ca08a154ed0741d8eeedcd4b15ba98d62fc4faead17"
+      },
+      "fit:e8-lat-small-l40-20261110-1_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-e8-lat-small-l40-20261110-1.json",
+        "sha256": "b518ae4969ee91fc6d99b33ab812ebb389e17ccea0e65bb399ecb5594b11427a"
+      },
+      "fit:e8-lat-small-l40-20261110-1_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-small-l40-20261110-1_raw.csv",
+        "sha256": "3d03c7150aa16f6eb1df8f47f2ca76bba17493323f6685d53209321f550af3fc"
+      },
+      "fit:e8-lat-small-l40-20261110-1_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/e8-lat-small-l40-20261110-1_summary.json",
+        "sha256": "c241573a0cab7d5072e098c6c16c75346919fb36bfe5ee37b6596c728cbb04ba"
+      },
+      "probe_challenge_invalid_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_challenge_invalid.csv",
+        "sha256": "1d8a2f976285b4c5f0b2cfb07d071907dd4e85279aa788b698c39ea99a381478"
+      },
+      "probe_context_init_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_context_init.csv",
+        "sha256": "6011b29dcb713de29e13f7ef40185793b899460f5a507c27e25384168607fccf"
+      },
+      "probe_effort_check_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_effort_check.csv",
+        "sha256": "5e441176fcd9c5689e85e6ca0da251d18fba0569410f6a86d39ad1391c0b47bf"
+      },
+      "probe_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-equix-e8probe-l40-20261110-1.tar.gz",
+        "sha256": "6f2ded89cd7bc21c166838598b01be1624d0b68bf8a4d32d38c8f263058773c9"
+      },
+      "probe_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-equix-e8probe-l40-20261110-1.json",
+        "sha256": "d43f1eeb745e043277fa2c2995c50d69fef055bb09ea48577b40868d7b91a211"
+      },
+      "probe_latency_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_latency.csv",
+        "sha256": "032bdff6912a9ccf410d6fce324d7e89c9773c40cd505de51a7423761eb3fae5"
+      },
+      "probe_record": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1.json",
+        "sha256": "e9209e20937fe0372bc71fa3162a3ef400b1d761b3d2bc59d3fb5bdc800d91e4"
+      },
+      "probe_report": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_probe_report.json",
+        "sha256": "b32ebc97cd50170777e61f1d308537d531682b78c2f8eab72a813770d632cd82"
+      },
+      "probe_samples_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_samples.csv",
+        "sha256": "762dd23ea8532b63d92fc47e3102684958c16fd1d4d93122058156b3e562c1d9"
+      },
+      "probe_verify_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_verify.csv",
+        "sha256": "4f06029c825dc85225a501559c264a8b98b1c715215afa4d44a5932107b3777a"
+      },
+      "validation_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-cal-t10k-s3-20261110-1.tar.gz",
+        "sha256": "27bd0fc0f60f651650b591ed98e5f74299956701d1feace5745181bed9038377"
+      },
+      "validation_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/in-node-cal-t10k-s3-20261110-1.json",
+        "sha256": "2f4763f438ecc007e9b791fc52190d61d8b85e75bd3a8f9ccbd1ce4079a16b6b"
+      },
+      "validation_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_raw.csv",
+        "sha256": "bc6ce2a3aaa7c8b9c0e65ba4ed1fc369d563761381b29f7010cb872a2f6935f4"
+      },
+      "validation_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_summary.json",
+        "sha256": "d4616ad67ad3cac9ccffbd9115b40d07c894b070eddb6a9d0d37a53b9b2f49ff"
+      },
+      "vdf_reference": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/vdf-d1-target-20261110-1.json",
+        "sha256": "73edb80a2aedada5b9372fd190e5102c8ef1dc17cd06e19be8925da7b7b95cea"
+      },
+      "vdf_reference_gate_evidence": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/gate-cal-t10k-s3-20261110-1.tar.gz",
+        "sha256": "27bd0fc0f60f651650b591ed98e5f74299956701d1feace5745181bed9038377"
+      },
+      "vdf_reference_in_node": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/vdf-d1-target-20261110-1_in-node.json",
+        "sha256": "2f4763f438ecc007e9b791fc52190d61d8b85e75bd3a8f9ccbd1ce4079a16b6b"
+      },
+      "vdf_reference_raw_csv": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_raw.csv",
+        "sha256": "bc6ce2a3aaa7c8b9c0e65ba4ed1fc369d563761381b29f7010cb872a2f6935f4"
+      },
+      "vdf_reference_summary": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/cal-t10k-s3-20261110-1_summary.json",
+        "sha256": "d4616ad67ad3cac9ccffbd9115b40d07c894b070eddb6a9d0d37a53b9b2f49ff"
+      }
+    },
+    "samples": 30,
+    "solves_per_sample": 200,
+    "tool": "pow-equix-probe/1",
+    "unmeasured_rates": {},
+    "verify_calls": 1000,
+    "verify_samples": 30,
+    "wall_s": 1280.3048623009818
+  },
+  "raw_samples_path": "docs/POW/equix/calibration-2026-10/equix-target-20261110-1/equix-e8probe-l40-20261110-1_samples.csv",
+  "raw_samples_sha256": "762dd23ea8532b63d92fc47e3102684958c16fd1d4d93122058156b3e562c1d9",
+  "schema": "pow-calibration/v1"
+}

@@ -1,0 +1,118 @@
+{
+  "schema_family": "pow-pilot-cells",
+  "schema_version": 1,
+  "environment_class": "local-development",
+  "cpuset_server": "0",
+  "cells": [
+    {
+      "cell_id": "hc-persist-w1",
+      "kind": "hashcash",
+      "lifecycle": "persistent",
+      "workers": 1,
+      "cpuset_client": "1-5",
+      "role": "primary baseline",
+      "group": "persistent",
+      "scaling": true
+    },
+    {
+      "cell_id": "hc-persist-w2",
+      "kind": "hashcash",
+      "lifecycle": "persistent",
+      "workers": 2,
+      "cpuset_client": "1-5",
+      "role": "scaling",
+      "group": "persistent",
+      "scaling": true
+    },
+    {
+      "cell_id": "hc-persist-w4",
+      "kind": "hashcash",
+      "lifecycle": "persistent",
+      "workers": 4,
+      "cpuset_client": "1-5",
+      "role": "scaling (four hashing processes plus the mostly-idle parent inside a five-CPU set; placement scheduler-controlled)",
+      "group": "persistent",
+      "scaling": true
+    },
+    {
+      "cell_id": "hc-perchal-w1",
+      "kind": "hashcash",
+      "lifecycle": "per-challenge",
+      "workers": 1,
+      "cpuset_client": "1-5",
+      "role": "overhead diagnostic (Phase 5B evidence, K-2)",
+      "group": "per-challenge",
+      "scaling": false
+    },
+    {
+      "cell_id": "hc-perchal-w4",
+      "kind": "hashcash",
+      "lifecycle": "per-challenge",
+      "workers": 4,
+      "cpuset_client": "1-5",
+      "role": "optional diagnostic (D-3)",
+      "group": "per-challenge",
+      "scaling": false
+    },
+    {
+      "cell_id": "hc-persist-w8-oversub",
+      "kind": "hashcash",
+      "lifecycle": "persistent",
+      "workers": 8,
+      "cpuset_client": "1-5",
+      "role": "oversubscription diagnostic: 8 hashing processes inside a five-CPU allowed set; excluded from every scaling claim",
+      "group": null,
+      "scaling": false
+    },
+    {
+      "cell_id": "hc-fail-deadline",
+      "kind": "failure",
+      "mode": "deadline",
+      "lifecycle": "persistent",
+      "workers": 1,
+      "cpuset_client": "1-5",
+      "count": 6,
+      "solve_timeout_s": 0.0005,
+      "role": "failure path: forced deadline"
+    },
+    {
+      "cell_id": "hc-fail-wrong-nonce",
+      "kind": "failure",
+      "mode": "wrong-nonce",
+      "lifecycle": "persistent",
+      "workers": 1,
+      "cpuset_client": "1-5",
+      "count": 6,
+      "role": "failure path: wrong-nonce attacker"
+    },
+    {
+      "cell_id": "hc-fail-killed-worker",
+      "kind": "failure",
+      "mode": "killed-worker",
+      "lifecycle": "persistent",
+      "workers": 2,
+      "cpuset_client": "1-5",
+      "count": 6,
+      "role": "failure path: killed worker"
+    },
+    {
+      "cell_id": "vdf-c1",
+      "kind": "vdf-control",
+      "cpuset_client": "1",
+      "role": "control"
+    },
+    {
+      "cell_id": "vdf-c2",
+      "kind": "vdf-control",
+      "cpuset_client": "1-2",
+      "role": "control"
+    },
+    {
+      "cell_id": "vdf-c4",
+      "kind": "vdf-control",
+      "cpuset_client": "1-4",
+      "role": "control"
+    }
+  ],
+  "notes": "Matrix of readiness plan section 20.1 (D-27: server allowed set {0}, client process-tree allowed set {1-5} for every Hashcash cell). Allowed sets apply to whole process trees; no per-worker pinning exists or is claimed. Development-only."
+}

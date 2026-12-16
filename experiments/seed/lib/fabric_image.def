@@ -1,0 +1,32 @@
+# The SEED fabric image (experiments/seed/lib/fabric_image.def): the tools the backend's fabric
+# function runs inside apptainer exec --fakeroot --net --network none (decision 2 of
+# the internal design notes). Base: ubuntu:24.04 pinned by its index digest
+# (resolved anonymously on cluster-l40, 2026-11-03). Minimal: no recommends, no apt lists.
+Bootstrap: docker
+From: ubuntu@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+
+%labels
+    org.dos-vdf.seed.image fabric
+    org.dos-vdf.seed.base ubuntu:24.04@sha256:fe81560990fae86dc4743202b2cb4d3df98d0bcf949173cecef15ce1127ef852
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends python3 iproute2 util-linux procps iptables
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+    dpkg-query -W -f='${Package} ${Version}\n' python3 iproute2 util-linux procps iptables \
+        > /etc/fabric-image-packages.txt
+
+%test
+    set -e
+    python3 --version
+    ip -V
+    tc -V
+    unshare --version
+    nsenter --version
+    setpriv --version
+    sysctl --version
+    iptables --version
+    test -s /etc/fabric-image-packages.txt

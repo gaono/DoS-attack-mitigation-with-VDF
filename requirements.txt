@@ -1,0 +1,3 @@
+pycryptodome==3.22.0
+# the server's --verifier gmpy2 only (A25-05); no client imports it; install from the wheel
+gmpy2==2.2.1

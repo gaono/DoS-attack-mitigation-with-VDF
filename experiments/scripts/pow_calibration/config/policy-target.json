@@ -1,0 +1,23 @@
+{
+  "schema_family": "pow-calibration-policy",
+  "schema_version": 1,
+  "policy_name": "target",
+  "environment_class": "target",
+  "allowed_labels": ["frozen experimental calibration"],
+  "freezable_label": "frozen experimental calibration",
+  "bounds": {
+    "n_warmup": 5,
+    "n_measured": 30,
+    "invalid_sample_count_max": 0,
+    "cv_max": 0.10,
+    "half_median_ratio": [0.95, 1.05],
+    "cpu_wall_ratio_median_min": 0.95,
+    "geometric_median_ratio": [0.85, 1.15],
+    "geometric_n_per_point_min": 30,
+    "reproducibility_rel_diff_max": 0.10
+  },
+  "c_vdf": {"policy": "target-measured", "scope": "official"},
+  "head_stage": "C1-C9",
+  "target_identity": null,
+  "notes": "Placeholder target policy. The bounds repeat the D-13 proposals and are NOT approved target values (D-13 target values, D-2 and D-17 remain open). target_identity is null until the target specification is approved, so every record is rejected with TARGET_IDENTITY_UNDEFINED; a local-development record is rejected with ENVIRONMENT_CLASS_NOT_TARGET regardless of the experimental flag."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_family": "pow-pilot-profile",
+  "schema_version": 1,
+  "profile_name": "local-readiness",
+  "environment_class": "local-development",
+  "inputs": {
+    "cells": "experiments/scripts/pow_pilot/config/cells-local-development.json",
+    "calibration_record": "docs/POW/hashcash/calibration-2026-10/hashcash-localdev-20261006-1.json",
+    "frozen_md": "docs/POW/hashcash/calibration-2026-10/FROZEN.md",
+    "vdf_params_file": "data/vdf_params.txt"
+  },
+  "work": {
+    "w": 5000,
+    "batch_size": 512
+  },
+  "workers": {
+    "hashcash_worker_counts": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "cores": {
+    "server_core_count": 1,
+    "client_core_count": 5
+  },
+  "affinity": {
+    "affinity_model": "process-tree-taskset",
+    "cpuset_server": "0",
+    "hashcash_client_cpusets": [
+      "1-5"
+    ],
+    "vdf_control_cpusets": [
+      "1",
+      "1-2",
+      "1-4"
+    ]
+  },
+  "samples": {
+    "warmup_count": 5,
+    "measured_count": 30
+  },
+  "timeouts": {
+    "solve_timeout_policy": "experiments/scripts/pow_pilot/config/timeout-policy-development.json",
+    "vdf_invocation_timeout_s": 300.0
+  },
+  "run": {
+    "seed": 1,
+    "cooldown_s": 2.0,
+    "vdf_client_impl": "per-invocation"
+  },
+  "output_root": "experiments/results/pow-hashcash",
+  "decisions": [
+    "D-4",
+    "D-5",
+    "D-7",
+    "D-14",
+    "D-15",
+    "D-27"
+  ],
+  "notes": "Local readiness: the Gate D settings of the local-development host (W 5000, batch 512, 5 warm-up and 30 measured requests per cell, seed 1, cooldown 2 s, the development timeout policy, the 12-cell local matrix), with the current frozen Hashcash record. Workers, cores and CPU sets restate the cells file, which run_pilot.py cross-checks. CPU-only: no path uses a GPU."
+}

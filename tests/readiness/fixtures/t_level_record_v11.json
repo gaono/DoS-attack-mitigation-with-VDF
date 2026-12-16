@@ -1,0 +1,27 @@
+{
+ "schema": "seed-t-level-record",
+ "schema_version": 1,
+ "record_id": "t-level-fixture-v11",
+ "host_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+ "measured_utc": "20261027T060000Z",
+ "c_ref_s_per_squaring": "0.0000009581",
+ "c_ref_evaluator": "gmpy2-powmod (gmpy2 2.2.1, GMP 6.3.0)",
+ "c_client_s_per_squaring": "0.0000096064",
+ "c_client_evaluator": "library (CPython 3.12.3)",
+ "equal_time": {
+  "level": "L2",
+  "t": 10437324,
+  "vdf_eval_mean_s": "100.265109",
+  "vdf_eval_n": 20,
+  "pow": {
+   "equix": {
+    "mean_s": "99.763783",
+    "n": 30
+   },
+   "hashcash": {
+    "mean_s": "101.26776",
+    "n": 30
+   }
+  }
+ }
+}

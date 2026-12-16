@@ -1,0 +1,276 @@
+{
+ "description": "E8 time model (owner decision, option C): mean end-to-end one-worker Equi-X solve time per effort, pooled over the fresh-challenge calibrate_pow_vs_vdf.py runs (core 5, compiled HashX, libequix 18623f29...c2ee), and the weighted least-squares fit of expected_time(E) = solve_overhead_s + E / r_sol_per_s. The probe's fixed-challenge latency sweep is excluded (it replays the same challenges in every run).",
+ "expected": {
+  "E_5000": 13,
+  "x_5000": 12.74869006330253
+ },
+ "fit": {
+  "all_inside_ci95": true,
+  "chi2": 2.3933954701634113,
+  "chi2_p": 0.9665167738952012,
+  "cov_overhead_tau": -2.3927594799751814e-09,
+  "dof": 8,
+  "method": "weighted least squares over run means, weights 1/sem^2",
+  "model": "expected_time(E) = solve_overhead_s + E / r_sol_per_s",
+  "n_points": 10,
+  "overhead_s": 0.004803303277852693,
+  "overhead_se_s": 0.0001507203741474835,
+  "r_sol_per_s": 295.0549636039221,
+  "r_sol_se_per_s": 2.614084670892332,
+  "tau_s_per_effort": 0.003389199042055049,
+  "tau_se_s_per_effort": 3.0027128349998414e-05
+ },
+ "points": [
+  {
+   "ci95_mean_s": [
+    0.007919714332415017,
+    0.00846608689615641
+   ],
+   "effort": 1,
+   "mean_s": 0.008192900614285714,
+   "n": 350,
+   "runs": [
+    "e8-lat-small-20261006T055821Z"
+   ],
+   "sd_s": 0.0025985801701303643,
+   "sem_s": 0.00013889995269560803
+  },
+  {
+   "ci95_mean_s": [
+    0.01699419610500363,
+    0.02016869558642494
+   ],
+   "effort": 4,
+   "mean_s": 0.018581445845714285,
+   "n": 350,
+   "runs": [
+    "e8-lat-small-20261006T055821Z"
+   ],
+   "sd_s": 0.015098106951093197,
+   "sem_s": 0.000807027762855155
+  },
+  {
+   "ci95_mean_s": [
+    0.04337774783969857,
+    0.048564245668301434
+   ],
+   "effort": 12,
+   "mean_s": 0.045970996754,
+   "n": 1000,
+   "runs": [
+    "e8-cand-20261005T215810Z"
+   ],
+   "sd_s": 0.04178973573852078,
+   "sem_s": 0.001321507477502644
+  },
+  {
+   "ci95_mean_s": [
+    0.04802733000683812,
+    0.0500758554791359
+   ],
+   "effort": 13,
+   "mean_s": 0.04905159274298701,
+   "n": 7700,
+   "runs": [
+    "e8-cand-20261005T215810Z",
+    "e8-valid-20261005T215810Z"
+   ],
+   "sd_s": 0.04585010805849691,
+   "sem_s": 0.0005225104745083
+  },
+  {
+   "ci95_mean_s": [
+    0.05081584122948803,
+    0.05294857732451196
+   ],
+   "effort": 14,
+   "mean_s": 0.051882209277,
+   "n": 8000,
+   "runs": [
+    "e8-cand-20261005T215810Z",
+    "e8-e14-20261005T215810Z",
+    "e8-scout-20261005T215810Z"
+   ],
+   "sd_s": 0.048656213234480127,
+   "sem_s": 0.0005439930016001124
+  },
+  {
+   "ci95_mean_s": [
+    0.05144495154396028,
+    0.06331953431889686
+   ],
+   "effort": 16,
+   "mean_s": 0.05738224293142857,
+   "n": 350,
+   "runs": [
+    "e8-lat-small-20261006T055821Z"
+   ],
+   "sd_s": 0.05647621673427759,
+   "sem_s": 0.0030187807645836546
+  },
+  {
+   "ci95_mean_s": [
+    0.21098287992983825,
+    0.25539547839587606
+   ],
+   "effort": 64,
+   "mean_s": 0.23318917916285714,
+   "n": 350,
+   "runs": [
+    "e8-lat-small-20261006T055821Z"
+   ],
+   "sd_s": 0.21122894035439418,
+   "sem_s": 0.01129066178539216
+  },
+  {
+   "ci95_mean_s": [
+    0.7875652879575009,
+    0.9753426018719108
+   ],
+   "effort": 256,
+   "mean_s": 0.8814539449147059,
+   "n": 340,
+   "runs": [
+    "e8-lat-256-20261006T055821Z"
+   ],
+   "sd_s": 0.880138896820494,
+   "sem_s": 0.047732233457819184
+  },
+  {
+   "ci95_mean_s": [
+    2.808768257411834,
+    4.281311587129343
+   ],
+   "effort": 1024,
+   "mean_s": 3.5450399222705884,
+   "n": 85,
+   "runs": [
+    "e8-lat-1024-20261006T055821Z"
+   ],
+   "sd_s": 3.4134850390895055,
+   "sem_s": 0.37024443614340996
+  },
+  {
+   "ci95_mean_s": [
+    7.498696771638589,
+    18.10945349102808
+   ],
+   "effort": 4096,
+   "mean_s": 12.804075131333335,
+   "n": 21,
+   "runs": [
+    "e8-lat-4096-20261006T055821Z"
+   ],
+   "sd_s": 11.655188855561537,
+   "sem_s": 2.543370722362689
+  }
+ ],
+ "record_strings": {
+  "r_sol_per_s": "295.054964",
+  "solve_overhead_s": "0.004803303"
+ },
+ "runs": [
+  {
+   "git_commit": "e64259b896dc3aaf25dc3fd1e59766d1dfd10ec8",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/candidates/e8-cand-20261005T215810Z_raw.csv",
+    "sha256": "3b562d46df3dc8785a74dd572a2d51e2ba8402ccee0567bfcf61b2121211db3d"
+   },
+   "run_id": "e8-cand-20261005T215810Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/candidates/e8-cand-20261005T215810Z_summary.json",
+    "sha256": "76b07cd2357cbab0db445a1742ec73af16131fa99824872642fdd064bcabe062"
+   }
+  },
+  {
+   "git_commit": "e64259b896dc3aaf25dc3fd1e59766d1dfd10ec8",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/decision-e14/e8-e14-20261005T215810Z_raw.csv",
+    "sha256": "9bac3b24106393d7e84a33624ac9bcf9a4a6f86e6913456e6c8de3ea55ac3159"
+   },
+   "run_id": "e8-e14-20261005T215810Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/decision-e14/e8-e14-20261005T215810Z_summary.json",
+    "sha256": "cd65042b8ede06a4866037634c689d6392f37e1e7421293285687cfd2a7837cb"
+   }
+  },
+  {
+   "git_commit": "e64259b896dc3aaf25dc3fd1e59766d1dfd10ec8",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/scouting/e8-scout-20261005T215810Z_raw.csv",
+    "sha256": "b224f12849cdba86d8cdb508edaca042e98d903b4e41add91cf9454cc24d63e7"
+   },
+   "run_id": "e8-scout-20261005T215810Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/scouting/e8-scout-20261005T215810Z_summary.json",
+    "sha256": "d99b03babda5414f628300d381e9bada9d10915d729a0cca64ff23bd34bd0979"
+   }
+  },
+  {
+   "git_commit": "e64259b896dc3aaf25dc3fd1e59766d1dfd10ec8",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/validation/e8-valid-20261005T215810Z_raw.csv",
+    "sha256": "e6b37332cc5ebe69578c6096e30b70a7231500ed2840342ca6cbab319c31c686"
+   },
+   "run_id": "e8-valid-20261005T215810Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/validation/e8-valid-20261005T215810Z_summary.json",
+    "sha256": "7ada15703c1d22f1a187bb7b9969e733f6b6cfdc2ef941be3b08b389e6f012e2"
+   }
+  },
+  {
+   "git_commit": "31a631084567193c52f54b97d11968f6bb83e5e0",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-1024-20261006T055821Z_raw.csv",
+    "sha256": "e3693275da1636a21f2db32dd980b90ee7e65d5dfe596b3bff475a486d9de40f"
+   },
+   "run_id": "e8-lat-1024-20261006T055821Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-1024-20261006T055821Z_summary.json",
+    "sha256": "58e2642af9e33041b0e691cc1209eff169ab6590ed09cf6afc4c7385d3999a7e"
+   }
+  },
+  {
+   "git_commit": "31a631084567193c52f54b97d11968f6bb83e5e0",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-256-20261006T055821Z_raw.csv",
+    "sha256": "348c0dcff52413af827562a925e906f3c85b025a32554f943d494d535560dd32"
+   },
+   "run_id": "e8-lat-256-20261006T055821Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-256-20261006T055821Z_summary.json",
+    "sha256": "fc8a8c0904d8f4b182e8f3952f4a82716823d264d32afcfb6e4969a2e0995093"
+   }
+  },
+  {
+   "git_commit": "31a631084567193c52f54b97d11968f6bb83e5e0",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-4096-20261006T055821Z_raw.csv",
+    "sha256": "1161d77fd0df975aaa478b28bf270a0844db22e1c073a741b37b54a33a3660a7"
+   },
+   "run_id": "e8-lat-4096-20261006T055821Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-4096-20261006T055821Z_summary.json",
+    "sha256": "07204f8d4d16a330c3d91814c892a996b0c0744aa6fbc492d123270ceaab779c"
+   }
+  },
+  {
+   "git_commit": "31a631084567193c52f54b97d11968f6bb83e5e0",
+   "raw_csv": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-small-20261006T055821Z_raw.csv",
+    "sha256": "e53ce7e712f870441533a179462ecee9cfb1d39db4b581647a788a843f4e8c0f"
+   },
+   "run_id": "e8-lat-small-20261006T055821Z",
+   "summary": {
+    "path": "experiments/results/pow-equix/e8-followup-20261006T055821Z/latency/e8-lat-small-20261006T055821Z_summary.json",
+    "sha256": "cd9dd5bc4b40dddbea45265a73528c382793319fd63d794a2ccb62a53126093d"
+   }
+  }
+ ],
+ "target": {
+  "base_t": 5000,
+  "c_vdf_s_per_squaring": "0.0000096022302184",
+  "mean_s": 0.048011151092,
+  "reference_id": "vdf-d1-localdev-20261005-1"
+ }
+}

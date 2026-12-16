@@ -1,0 +1,2045 @@
+{
+  "base_t": 10000,
+  "c_vdf_estimator": "mean(vdf_eval_s) / T over the measured, verified rows",
+  "c_vdf_s_per_squaring": "0.0000115845188124",
+  "cpu_topology": {
+    "schema": "cpu-topology/2",
+    "sha256": "0bb5a6001dcf28e3f141c7ea06025c6f9899156a5bdede3a0dc6519fd95cc5b6",
+    "snapshot": {
+      "cpus": {
+        "0": {
+          "core_id": 0,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            0,
+            64
+          ]
+        },
+        "1": {
+          "core_id": 1,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            1,
+            65
+          ]
+        },
+        "10": {
+          "core_id": 10,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            10,
+            74
+          ]
+        },
+        "100": {
+          "core_id": 4,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            36,
+            100
+          ]
+        },
+        "101": {
+          "core_id": 5,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            37,
+            101
+          ]
+        },
+        "102": {
+          "core_id": 6,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            38,
+            102
+          ]
+        },
+        "103": {
+          "core_id": 7,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            39,
+            103
+          ]
+        },
+        "104": {
+          "core_id": 8,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            40,
+            104
+          ]
+        },
+        "105": {
+          "core_id": 9,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            41,
+            105
+          ]
+        },
+        "106": {
+          "core_id": 10,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            42,
+            106
+          ]
+        },
+        "107": {
+          "core_id": 11,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            43,
+            107
+          ]
+        },
+        "108": {
+          "core_id": 12,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            44,
+            108
+          ]
+        },
+        "109": {
+          "core_id": 13,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            45,
+            109
+          ]
+        },
+        "11": {
+          "core_id": 11,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            11,
+            75
+          ]
+        },
+        "110": {
+          "core_id": 14,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            46,
+            110
+          ]
+        },
+        "111": {
+          "core_id": 15,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            47,
+            111
+          ]
+        },
+        "112": {
+          "core_id": 16,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            48,
+            112
+          ]
+        },
+        "113": {
+          "core_id": 17,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            49,
+            113
+          ]
+        },
+        "114": {
+          "core_id": 18,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            50,
+            114
+          ]
+        },
+        "115": {
+          "core_id": 19,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            51,
+            115
+          ]
+        },
+        "116": {
+          "core_id": 20,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            52,
+            116
+          ]
+        },
+        "117": {
+          "core_id": 21,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            53,
+            117
+          ]
+        },
+        "118": {
+          "core_id": 22,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            54,
+            118
+          ]
+        },
+        "119": {
+          "core_id": 23,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            55,
+            119
+          ]
+        },
+        "12": {
+          "core_id": 12,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            12,
+            76
+          ]
+        },
+        "120": {
+          "core_id": 24,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            56,
+            120
+          ]
+        },
+        "121": {
+          "core_id": 25,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            57,
+            121
+          ]
+        },
+        "122": {
+          "core_id": 26,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            58,
+            122
+          ]
+        },
+        "123": {
+          "core_id": 27,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            59,
+            123
+          ]
+        },
+        "124": {
+          "core_id": 28,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            60,
+            124
+          ]
+        },
+        "125": {
+          "core_id": 29,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            61,
+            125
+          ]
+        },
+        "126": {
+          "core_id": 30,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            62,
+            126
+          ]
+        },
+        "127": {
+          "core_id": 31,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            63,
+            127
+          ]
+        },
+        "13": {
+          "core_id": 13,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            13,
+            77
+          ]
+        },
+        "14": {
+          "core_id": 14,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            14,
+            78
+          ]
+        },
+        "15": {
+          "core_id": 15,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            15,
+            79
+          ]
+        },
+        "16": {
+          "core_id": 16,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            16,
+            80
+          ]
+        },
+        "17": {
+          "core_id": 17,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            17,
+            81
+          ]
+        },
+        "18": {
+          "core_id": 18,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            18,
+            82
+          ]
+        },
+        "19": {
+          "core_id": 19,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            19,
+            83
+          ]
+        },
+        "2": {
+          "core_id": 2,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            2,
+            66
+          ]
+        },
+        "20": {
+          "core_id": 20,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            20,
+            84
+          ]
+        },
+        "21": {
+          "core_id": 21,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            21,
+            85
+          ]
+        },
+        "22": {
+          "core_id": 22,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            22,
+            86
+          ]
+        },
+        "23": {
+          "core_id": 23,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            23,
+            87
+          ]
+        },
+        "24": {
+          "core_id": 24,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            24,
+            88
+          ]
+        },
+        "25": {
+          "core_id": 25,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            25,
+            89
+          ]
+        },
+        "26": {
+          "core_id": 26,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            26,
+            90
+          ]
+        },
+        "27": {
+          "core_id": 27,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            27,
+            91
+          ]
+        },
+        "28": {
+          "core_id": 28,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            28,
+            92
+          ]
+        },
+        "29": {
+          "core_id": 29,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            29,
+            93
+          ]
+        },
+        "3": {
+          "core_id": 3,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            3,
+            67
+          ]
+        },
+        "30": {
+          "core_id": 30,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            30,
+            94
+          ]
+        },
+        "31": {
+          "core_id": 31,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            31,
+            95
+          ]
+        },
+        "32": {
+          "core_id": 0,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            32,
+            96
+          ]
+        },
+        "33": {
+          "core_id": 1,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            33,
+            97
+          ]
+        },
+        "34": {
+          "core_id": 2,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            34,
+            98
+          ]
+        },
+        "35": {
+          "core_id": 3,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            35,
+            99
+          ]
+        },
+        "36": {
+          "core_id": 4,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            36,
+            100
+          ]
+        },
+        "37": {
+          "core_id": 5,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            37,
+            101
+          ]
+        },
+        "38": {
+          "core_id": 6,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            38,
+            102
+          ]
+        },
+        "39": {
+          "core_id": 7,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            39,
+            103
+          ]
+        },
+        "4": {
+          "core_id": 4,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            4,
+            68
+          ]
+        },
+        "40": {
+          "core_id": 8,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            40,
+            104
+          ]
+        },
+        "41": {
+          "core_id": 9,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            41,
+            105
+          ]
+        },
+        "42": {
+          "core_id": 10,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            42,
+            106
+          ]
+        },
+        "43": {
+          "core_id": 11,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            43,
+            107
+          ]
+        },
+        "44": {
+          "core_id": 12,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            44,
+            108
+          ]
+        },
+        "45": {
+          "core_id": 13,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            45,
+            109
+          ]
+        },
+        "46": {
+          "core_id": 14,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            46,
+            110
+          ]
+        },
+        "47": {
+          "core_id": 15,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            47,
+            111
+          ]
+        },
+        "48": {
+          "core_id": 16,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            48,
+            112
+          ]
+        },
+        "49": {
+          "core_id": 17,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            49,
+            113
+          ]
+        },
+        "5": {
+          "core_id": 5,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            5,
+            69
+          ]
+        },
+        "50": {
+          "core_id": 18,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            50,
+            114
+          ]
+        },
+        "51": {
+          "core_id": 19,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            51,
+            115
+          ]
+        },
+        "52": {
+          "core_id": 20,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            52,
+            116
+          ]
+        },
+        "53": {
+          "core_id": 21,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            53,
+            117
+          ]
+        },
+        "54": {
+          "core_id": 22,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            54,
+            118
+          ]
+        },
+        "55": {
+          "core_id": 23,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            55,
+            119
+          ]
+        },
+        "56": {
+          "core_id": 24,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            56,
+            120
+          ]
+        },
+        "57": {
+          "core_id": 25,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            57,
+            121
+          ]
+        },
+        "58": {
+          "core_id": 26,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            58,
+            122
+          ]
+        },
+        "59": {
+          "core_id": 27,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            59,
+            123
+          ]
+        },
+        "6": {
+          "core_id": 6,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            6,
+            70
+          ]
+        },
+        "60": {
+          "core_id": 28,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            60,
+            124
+          ]
+        },
+        "61": {
+          "core_id": 29,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            61,
+            125
+          ]
+        },
+        "62": {
+          "core_id": 30,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            62,
+            126
+          ]
+        },
+        "63": {
+          "core_id": 31,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            63,
+            127
+          ]
+        },
+        "64": {
+          "core_id": 0,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            0,
+            64
+          ]
+        },
+        "65": {
+          "core_id": 1,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            1,
+            65
+          ]
+        },
+        "66": {
+          "core_id": 2,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            2,
+            66
+          ]
+        },
+        "67": {
+          "core_id": 3,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            3,
+            67
+          ]
+        },
+        "68": {
+          "core_id": 4,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            4,
+            68
+          ]
+        },
+        "69": {
+          "core_id": 5,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            5,
+            69
+          ]
+        },
+        "7": {
+          "core_id": 7,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            7,
+            71
+          ]
+        },
+        "70": {
+          "core_id": 6,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            6,
+            70
+          ]
+        },
+        "71": {
+          "core_id": 7,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            7,
+            71
+          ]
+        },
+        "72": {
+          "core_id": 8,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            8,
+            72
+          ]
+        },
+        "73": {
+          "core_id": 9,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            9,
+            73
+          ]
+        },
+        "74": {
+          "core_id": 10,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            10,
+            74
+          ]
+        },
+        "75": {
+          "core_id": 11,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            11,
+            75
+          ]
+        },
+        "76": {
+          "core_id": 12,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            12,
+            76
+          ]
+        },
+        "77": {
+          "core_id": 13,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            13,
+            77
+          ]
+        },
+        "78": {
+          "core_id": 14,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            14,
+            78
+          ]
+        },
+        "79": {
+          "core_id": 15,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            15,
+            79
+          ]
+        },
+        "8": {
+          "core_id": 8,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            8,
+            72
+          ]
+        },
+        "80": {
+          "core_id": 16,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            16,
+            80
+          ]
+        },
+        "81": {
+          "core_id": 17,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            17,
+            81
+          ]
+        },
+        "82": {
+          "core_id": 18,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            18,
+            82
+          ]
+        },
+        "83": {
+          "core_id": 19,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            19,
+            83
+          ]
+        },
+        "84": {
+          "core_id": 20,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            20,
+            84
+          ]
+        },
+        "85": {
+          "core_id": 21,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            21,
+            85
+          ]
+        },
+        "86": {
+          "core_id": 22,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            22,
+            86
+          ]
+        },
+        "87": {
+          "core_id": 23,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            23,
+            87
+          ]
+        },
+        "88": {
+          "core_id": 24,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            24,
+            88
+          ]
+        },
+        "89": {
+          "core_id": 25,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            25,
+            89
+          ]
+        },
+        "9": {
+          "core_id": 9,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            9,
+            73
+          ]
+        },
+        "90": {
+          "core_id": 26,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            26,
+            90
+          ]
+        },
+        "91": {
+          "core_id": 27,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            27,
+            91
+          ]
+        },
+        "92": {
+          "core_id": 28,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            28,
+            92
+          ]
+        },
+        "93": {
+          "core_id": 29,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            29,
+            93
+          ]
+        },
+        "94": {
+          "core_id": 30,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            30,
+            94
+          ]
+        },
+        "95": {
+          "core_id": 31,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 0,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            31,
+            95
+          ]
+        },
+        "96": {
+          "core_id": 0,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            32,
+            96
+          ]
+        },
+        "97": {
+          "core_id": 1,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            33,
+            97
+          ]
+        },
+        "98": {
+          "core_id": 2,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            34,
+            98
+          ]
+        },
+        "99": {
+          "core_id": 3,
+          "cpuinfo_max_freq": null,
+          "die": 0,
+          "package": 1,
+          "scaling_driver": null,
+          "scaling_governor": null,
+          "siblings": [
+            35,
+            99
+          ]
+        }
+      },
+      "cpuset_effective": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "hypervisor": false,
+      "numa_nodes": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "1": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "online": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "schema": "cpu-topology/2",
+      "turbo": {
+        "cpufreq_boost": null,
+        "intel_pstate_no_turbo": null
+      }
+    }
+  },
+  "created_utc": "2026-11-10T12:57:06Z",
+  "host_fingerprint": "9c02a4093b1fa1acd6bd91ae0c0630b66446584800245fe0e30d1509a408450a",
+  "policy": "owner decision D1 (generic OPEN DECISION 25.1): equal time; the target is the MEAN client VDF evaluation time at T = 10000 (the sequential evaluation only: no proof generation, network or server verification), measured on one pinned core of this host; c_vdf_s_per_squaring = target / T",
+  "reference_id": "vdf-d1-target-20261110-1",
+  "schema_family": "pow-equix-vdf-reference",
+  "schema_version": 1,
+  "source": {
+    "git_commit": "9b81523e2e5ffabfe6701592a13485abb5370182",
+    "git_dirty": false,
+    "in_node_record": {
+      "cpus": [
+        10
+      ],
+      "file": "vdf-d1-target-20261110-1_in-node.json",
+      "gate_evidence": {
+        "bytes": 29916,
+        "file": "gate-cal-t10k-s3-20261110-1.tar.gz",
+        "members": 6,
+        "sha256": "27bd0fc0f60f651650b591ed98e5f74299956701d1feace5745181bed9038377"
+      },
+      "run_id": "cal-t10k-s3-20261110-1",
+      "sha256": "2f4763f438ecc007e9b791fc52190d61d8b85e75bd3a8f9ccbd1ce4079a16b6b",
+      "source_path": "/home/gaonorya/DoS-VDF/experiments/results/calibration-t10k-s3-20261110/cal-t10k-s3-20261110-1/in-node/in-node-cal-t10k-s3-20261110-1.json",
+      "tool": "experiments/scripts/pow_equix/calibrate_pow_vs_vdf.py",
+      "untimed": false
+    },
+    "loadavg": {
+      "end": [
+        0.0859375,
+        0.1201171875,
+        0.11181640625
+      ],
+      "start": [
+        0.00146484375,
+        0.03515625,
+        0.0087890625
+      ]
+    },
+    "pinned_core": 10,
+    "raw_csv": {
+      "path": "experiments/results/calibration-t10k-s3-20261110/cal-t10k-s3-20261110-1/cal-t10k-s3-20261110-1_raw.csv",
+      "sha256": "bc6ce2a3aaa7c8b9c0e65ba4ed1fc369d563761381b29f7010cb872a2f6935f4"
+    },
+    "run_efforts": [
+      12
+    ],
+    "run_id": "cal-t10k-s3-20261110-1",
+    "sampling": {
+      "distinct_inputs": {
+        "equix:12": {
+          "distinct": 1255,
+          "rows": 1255
+        },
+        "vdf:10000": {
+          "distinct": 255,
+          "rows": 255
+        }
+      },
+      "equix_challenge_id": "secrets.token_bytes(16) per sample",
+      "equix_n_per_effort": 1250,
+      "fresh_inputs": true,
+      "measured_rows": 1500,
+      "statistics_over": "measured rows that passed verification",
+      "vdf_input": "derive_vdf_input_x with a random 16-byte nonce id per sample",
+      "vdf_n": 250,
+      "warmup_per_point": 5,
+      "warmup_rows": 10
+    },
+    "summary": {
+      "path": "experiments/results/calibration-t10k-s3-20261110/cal-t10k-s3-20261110-1/cal-t10k-s3-20261110-1_summary.json",
+      "sha256": "d4616ad67ad3cac9ccffbd9115b40d07c894b070eddb6a9d0d37a53b9b2f49ff"
+    },
+    "timed_regions": {
+      "clock": "time.perf_counter (monotonic)",
+      "equix_value_s": "EquixBackend.solve(ctx, work, workers=1), from the built challenge to the returned solution; the verification is outside it",
+      "vdf_eval_s": "evaluate_vdf(N, x, T) only; deriving x, the proof and the verification are outside it"
+    },
+    "vdf_params_sha256": "96666d5cd0a23e9d5a84d8342c70737d215968680a0d1c0e4c16c2063d3694e7"
+  },
+  "statistics": {
+    "ci95_mean": [
+      0.11544635457654447,
+      0.11624402167145555
+    ],
+    "max": 0.120231496,
+    "mean": 0.115845188124,
+    "median": 0.116132349,
+    "min": 0.085492219,
+    "n": 250,
+    "p10": 0.113491927,
+    "p90": 0.118672628,
+    "p99": 0.120039741,
+    "sem": 0.00020250118391201575,
+    "stddev": 0.003201824850213079
+  },
+  "target_mean_s": 0.115845188124
+}

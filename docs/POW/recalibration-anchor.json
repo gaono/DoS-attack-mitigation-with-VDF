@@ -1,0 +1,11 @@
+{
+  "schema_family": "pow-recalibration-anchor",
+  "schema_version": 1,
+  "foundation_commit": "13fdae83fea57edc3d4f87e0056fc164605536c8",
+  "note": "Ancestry anchor of the 2026-10 recalibration records (validate_record.ANCHORS). null is the placeholder: every new record fails HEAD_CRITERION until this holds the full 40-hex hash of the commit frozen before recalibration. Steps: docs/POW/README.md, 'Ancestry anchors'.",
+  "vdf_reference": {
+    "reference_id": "vdf-d1-target-20261110-1",
+    "path": "docs/POW/equix/calibration-2026-10/vdf-d1-target-20261110-1/vdf-d1-target-20261110-1.json",
+    "sha256": "73edb80a2aedada5b9372fd190e5102c8ef1dc17cd06e19be8925da7b7b95cea"
+  }
+}

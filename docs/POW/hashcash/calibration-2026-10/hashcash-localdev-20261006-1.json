@@ -1,0 +1,228 @@
+{
+  "backend": "hashcash-sha256",
+  "backend_payload": {
+    "c_vdf_s_per_squaring": "0.0000096022302184",
+    "hash_fn": "sha256",
+    "inner_hash_preimage_bytes": 40,
+    "r_hash_per_s": "1032835.6363141409"
+  },
+  "calibration_id": "hashcash-localdev-20261006-1",
+  "cpu_affinity": {
+    "cpuset": "5",
+    "verified_by": "os.sched_getaffinity before/after; taskset -cp",
+    "verified_output": "sched_getaffinity before=[5] after=[5]; taskset before: pid <pid>'s current affinity list: 5; taskset after: pid <pid>'s current affinity list: 5"
+  },
+  "created_utc": "2026-10-06T14:05:13Z",
+  "experimental": true,
+  "git_commit": "23040b03a35d8ba437ca3a583943011006f39a30",
+  "hardware": {
+    "affinity": [
+      5
+    ],
+    "captured_utc": "2026-10-06T13:48:52Z",
+    "cgroup_version": 2,
+    "hostname_run_suffix": "b745bd1a",
+    "hostname_salted_sha256": "aef2dc511a92e3189a31405e0e8e030a8d58a44f1353bfb35614d3b45edb96a9",
+    "kernel": "6.18.33.2-microsoft-standard-WSL2",
+    "lscpu": {
+      "Architecture": "x86_64",
+      "CPU(s)": "6",
+      "Core(s) per socket": "6",
+      "Model name": "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+      "Socket(s)": "1",
+      "Thread(s) per core": "1"
+    },
+    "machine": "x86_64",
+    "memory_total_kib": 8099952,
+    "multiprocessing_start_method": "fork",
+    "nproc": 6,
+    "null_reasons": {},
+    "openssl_version": "OpenSSL 3.0.13 30 Jan 2024",
+    "os": "Ubuntu 24.04.4 LTS",
+    "proc_self_cpuset": "/init.scope",
+    "python_build": "main Aug 31 2026 10:18:26",
+    "python_implementation": "CPython",
+    "python_version": "3.12.3",
+    "schema_family": "pow-environment",
+    "schema_version": 1,
+    "sha256_implementation": "hashlib.sha256 (_hashlib)",
+    "tools": {
+      "lscpu": true,
+      "perf": false,
+      "pidstat": true,
+      "taskset": true
+    },
+    "virtualization": "wsl"
+  },
+  "implementation_version": {
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024",
+    "python": "3.12.3",
+    "src_pow_hashcash_backend_sha256": "f92f1fee17bbe8fdb94d53004c7d4b84842002fe67d6b6cd86cefc0fc49e6638"
+  },
+  "integrity_sha256": "2e6ee4d266fc460e19bb0609412f45cf42738fd2a6af24de6efad15ae8d4316d",
+  "label": "frozen experimental calibration",
+  "measurement": {
+    "attempts_per_sample": 1048576,
+    "calibration_manifest_sha256": "78a771b608eb2fdc91b4d32bb6d143f097507893769a7d1e60b9751ac526ed8c",
+    "cpu_accounting_method": "process_time",
+    "d1": {
+      "batch_size": 512,
+      "d1_run_manifest_sha256": "d2568dd7e81e004030058ed868c59de065baa0fb639ef4e6d2a3a1ce9b889fe9",
+      "policy": "owner decision D1 (E8 follow-up, 2026-10-06): equal mean time; c_vdf from the shared host reference; r_hash = attempts / mean wall time",
+      "r_hash": {
+        "attempts_per_sample": 1048576,
+        "ci95_half_width_rel": 0.003272494370116586,
+        "ci95_wall_s": [
+          1.0119175832014726,
+          1.0185623172443166
+        ],
+        "mean_wall_s": 1.0152399502228946,
+        "n": 30,
+        "r_hash_ci95_per_s": [
+          1029466.7122939364,
+          1036226.6822981262
+        ],
+        "r_hash_per_s": "1032835.6363141409",
+        "sd_wall_s": 0.008897462292040918,
+        "sem_wall_s": 0.0016244469339674762,
+        "t975": 2.0452296421327016
+      },
+      "run_id": "hc-d1-stage-20261006",
+      "validation": {
+        "W": 5000,
+        "batch_size": 512,
+        "ci95_half_width_rel_target": 0.020789676056159945,
+        "deviation": -0.04168092651879818,
+        "deviation_ci95_target_fixed": [
+          -0.06247060257495818,
+          -0.02089125046263829
+        ],
+        "intended_expected_hashes": 49588,
+        "mean_attempts_over_H": 1.0017516813543599,
+        "mean_solve_s": 0.04601000183125143,
+        "n_measured": 8000,
+        "n_warmup": 20,
+        "target_s": 0.048011151092,
+        "verify_failures": 0
+      },
+      "vdf_reference": {
+        "path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/vdf-d1-localdev-20261005-1.json",
+        "reference_id": "vdf-d1-localdev-20261005-1",
+        "sha256": "1b73f23f46217fb684c12caca040cfc7b96318063e73735f2af3abd133028187"
+      }
+    },
+    "dirty_tree": false,
+    "environment_class": "local-development",
+    "estimator": "attempts-per-mean-wall",
+    "geometric_check": {
+      "grid": [
+        16384,
+        65536,
+        262144
+      ],
+      "n_per_point": 1000,
+      "points": [
+        {
+          "expected_hashes": 16384,
+          "m_star": 11357,
+          "mean_attempts": 16927.191,
+          "mean_ratio": 1.0331537475585937,
+          "median_attempts": 11764.5,
+          "median_ratio": 1.0358809544774148,
+          "n": 1000,
+          "target_hex": "4000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "expected_hashes": 65536,
+          "m_star": 45426,
+          "mean_attempts": 66101.628,
+          "mean_ratio": 1.0086307983398437,
+          "median_attempts": 45375.5,
+          "median_ratio": 0.998888301853564,
+          "n": 1000,
+          "target_hex": "1000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "expected_hashes": 262144,
+          "m_star": 181705,
+          "mean_attempts": 261736.738,
+          "mean_ratio": 0.9984464187622071,
+          "median_attempts": 184578.5,
+          "median_ratio": 1.0158140942736853,
+          "n": 1000,
+          "target_hex": "400000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    "iteration": 1,
+    "measured_samples": 30,
+    "mode": "probe-only",
+    "r_hash_run_id": "hc-d1-r1-20261006",
+    "r_hash_run_manifest_sha256": "375c19acedca2f6eb8ccdefa09b94567b8482ac9570a02feaca5409fc8e4a117",
+    "r_hash_stats": {
+      "ci_median_95": {
+        "B": 10000,
+        "high": 1036404.3867217451,
+        "low": 1029784.1030198438,
+        "method": "percentile",
+        "seed": 16563555634125036549
+      },
+      "cv": 0.00871245233799844,
+      "invalid_sample_count": 0,
+      "max": 1045362.6534044801,
+      "mean": 1032911.8707040581,
+      "median": 1033223.7258327573,
+      "min": 1009917.8903970673,
+      "n_measured": 30,
+      "n_warmup": 5,
+      "p10": 1022833.4053675844,
+      "p90": 1043239.7425083701,
+      "std": 8999.195442861914
+    },
+    "raw_samples_storage": "committed",
+    "run_type": "calibration",
+    "solver_lifecycle": "n/a (in-process probe)",
+    "solver_workers": 1,
+    "timestamp_utc": "2026-10-06T13:49:28Z",
+    "vdf_reference": {
+      "content": {
+        "approval": {
+          "approved_by": "Orya Gaon",
+          "approved_utc": "2026-10-06T13:05:03Z",
+          "scope": "development-only",
+          "statement": "Owner decision of 2026-10-06 (E8 follow-up, item 1): c_vdf from the shared host reference vdf-d1-localdev-20261005-1 (equal time, owner decision D1); development-only"
+        },
+        "environment": {
+          "pinned_core": 5,
+          "raw_csv": {
+            "path": "experiments/results/pow-equix/e8-calibration-20261005T215810Z/vdf-reference/e8-vdfref-20261005T215810Z_raw.csv",
+            "sha256": "a29d71f349275fccc81ce367e4ec8aaa7ab0561ecfaaeb1e9c56e97719837cbd"
+          },
+          "reference_id": "vdf-d1-localdev-20261005-1",
+          "vdf_params_sha256": "96666d5cd0a23e9d5a84d8342c70737d215968680a0d1c0e4c16c2063d3694e7"
+        },
+        "extraction_method": "the reference's raw CSV: rows with arm == vdf, point == base_t, phase == measured and verified == true; c_vdf = mean(vdf_eval_s) / base_t (Decimal, mirrored from e8_record.py vdf-reference)",
+        "policy": "d1-shared-reference",
+        "recomputation_command": "experiments/scripts/pow_calibration/d1.py recompute_reference(<the reference>)",
+        "recomputed_value": "0.0000096022302184",
+        "samples_used": 500,
+        "selector_mode": "n/a: in-process evaluate_vdf, client evaluation only (D1)",
+        "source_git_commit": "e64259b896dc3aaf25dc3fd1e59766d1dfd10ec8",
+        "source_kind": "calibration-run",
+        "source_path": "docs/POW/equix/calibration-2026-10/equix-localdev-20261006-1/vdf-d1-localdev-20261005-1.json",
+        "source_run_id": "e8-vdfref-20261005T215810Z",
+        "source_run_type": "calibration",
+        "source_schema": "pow-equix-vdf-reference/1",
+        "source_sha256": "1b73f23f46217fb684c12caca040cfc7b96318063e73735f2af3abd133028187"
+      },
+      "provenance_file_path": "run://hc-d1-stage-20261006/c_vdf_provenance.json",
+      "provenance_file_sha256": "111af8558a3c2a393898660828623d6d7fb34d87bc558aeee82db1bbcf098e78"
+    },
+    "vdf_run_id": null,
+    "vdf_run_manifest_sha256": null,
+    "warmup_samples": 5
+  },
+  "raw_samples_path": "docs/POW/hashcash/calibration-2026-10/hashcash-localdev-20261006-1_samples.csv",
+  "raw_samples_sha256": "ee2891f691cb15070813e0919f912ffdd2f5b63870cab589c0fbd3232922c6ac",
+  "schema": "pow-calibration/v1"
+}
